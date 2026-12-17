@@ -1,0 +1,5 @@
+# 실명·연락처·영상이 들어가는 실행 결과 (저장소에 올리지 않음)
+logs/
+data/
+recordings/
+__pycache__/

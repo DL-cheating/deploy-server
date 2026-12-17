@@ -16,6 +16,20 @@
 - 기록: 시험 시작마다 main/logs/<날짜_시각>_<시험>.csv 를 만들고, 감지가 나올 때마다 바로 한 줄씩 추가
   (학생 정보 + 행동 정보, 엑셀에서 바로 열림. 실명이 들어가므로 외부에 올리지 말 것)
 
+웹캠 실시간 모드:  python server.py --live      (영상 대신 카메라. live.py 설명 참고)
+    · 브라우저가 웹캠 프레임을 POST /api/live/frame 으로 계속 보냄 → 서버가 책상을 스스로 찾고 바로 판정
+    POST /api/live/frame (JPEG)   프레임 입력
+    POST /api/live/rescan         책상 찾기 다시 시작
+    POST /api/live/seats {columns, rows, present}   찾은 책상 → 프론트 좌석 {ready, scanning, matched, seats}
+    GET  /api/live/snapshot.jpg   찾은 책상·사람을 그린 마지막 화면 (눈으로 확인용)
+
+관리자 ↔ 감독관 (12/17)
+    GET  /api/data/{exams|codes|rosters|seatmaps}         관리자가 설정한 값 (감독관 화면이 읽음). 저장 전에는 dummy 기본값
+    POST /api/data/{이름}  본문 = 전체 목록               관리자 화면이 저장 → main/data/ (store.py)
+    POST /api/live/record/start                            웹캠 녹화 시작 → {name}  (감독관 화면이 '촬영 시작' 때)
+    POST /api/live/record/{name}  본문 = 영상 조각         녹화 조각 이어붙이기 (main/recordings/{name}.webm)
+    POST /api/live/record/{name}/end                       녹화 끝 → 관리자 영상 검토가 /api/videos/{name} 으로 재생
+
 API
     GET  /api/status                        준비 상태, 영상 이름·길이
     GET  /api/video                         재생할 녹화 영상 (Range 지원)
@@ -49,11 +63,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths  # noqa: E402
 
 paths.add_paths()
-from front_seats import SeatLayout  # noqa: E402
+from front_seats import SeatLayout, rank_match  # noqa: E402
 from admin_log import admin_events  # noqa: E402  (관리자 '전체 기록' 형식으로 바꾸기)
+import store  # noqa: E402  (관리자가 설정한 시험·명단·코드)
 
 FRONT = paths.PROJECT / "yh-front"
 LOGS = Path(__file__).resolve().parent / "logs"
+RECORDINGS = Path(__file__).resolve().parent / "recordings"   # 웹캠 실시간 모드에서 감독관 화면이 보낸 녹화 영상
 LOG_COLS = ["기록시각", "구분", "시험", "좌석", "수험번호", "이름", "안경", "행동", "영상시각(초)", "행동 시작(초)", "행동 끝(초)", "모듈", "상세", "고사실", "행동코드"]
 # 행동 이름은 프론트(yh-front script.js WARNING_ACTIONS) 와 같게 — 같아야 경고 카드가 뜸 (12/17)
 ACTION = {"ear_touch": "귀 만지기", "tilt": "몸 기울기", "glasses_on": "안경 착용", "glasses_off": "안경 벗음",
@@ -64,6 +80,9 @@ ACTION = {"ear_touch": "귀 만지기", "tilt": "몸 기울기", "glasses_on": "
 
 def video_of(name):
     """영상 이름(T1_test3 등) → 녹화 영상 파일 (run_video 와 같은 규칙). 없으면 None"""
+    if re.fullmatch(r"live_[0-9_]+", name):                 # 웹캠 실시간 녹화
+        f = RECORDINGS / f"{name}.webm"
+        return f if f.exists() else None
     import run_video as RV
 
     class A:
@@ -139,6 +158,10 @@ class Replay:
         k = bisect.bisect_right(self.cj_idx, i) - 1
         return self.cj.frames[self.cj_idx[k]][1] if k >= 0 else []
 
+    def map_seats(self, seat_map, present_seats):
+        """cj 자리(D01…) → 프론트 좌석. 입실 체크한 좌석에 1:1 (12/17)"""
+        return SeatLayout(seat_map).assign_present(self.boxes, self.W, self.H, present_seats)
+
     # ------------------------------------------------------------ 시험
     def _log(self, kind, seat="", action="", t="", end="", module="", detail="", start="", code=""):
         s = self.session
@@ -151,9 +174,8 @@ class Replay:
             csv.writer(f).writerow(row)                     # 줄마다 바로 저장 → 시험 중에도 열어볼 수 있음
 
     def start(self, t, students, seat_map, exam="", room=""):
-        lay = SeatLayout(seat_map)
         present_seats = {s["seat"] for s in students if s.get("present")}
-        to_front = lay.assign_present(self.boxes, self.W, self.H, present_seats)   # 입실 체크한 좌석에 1:1 (12/17)
+        to_front = self.map_seats(seat_map, present_seats)
         present = {s["seat"] for s in students if s.get("present")}
         glasses = {s["seat"] for s in students if s.get("present") and s.get("glasses")}
         LOGS.mkdir(exist_ok=True)
@@ -168,8 +190,9 @@ class Replay:
                                 students={s["seat"]: s for s in students if s.get("present")})
             for seat in sorted(present):
                 self._log("입실", seat, t=float(t))
-            self._log("시험 시작", t=float(t), detail=f"영상 {self.name}")
-        threading.Thread(target=self._writing_model, daemon=True).start()   # 종료 후 작성 모델을 미리 불러 둠
+            self._log("시험 시작", t=float(t), detail=f"영상 {self.name}" if self.name else "")
+        if getattr(self, "preload_writing", True):
+            threading.Thread(target=self._writing_model, daemon=True).start()   # 종료 후 작성 모델을 미리 불러 둠
         judged = {k: v for k, v in to_front.items() if v in present}
         print(f"[시험 시작] 영상 {t:.1f}초, 자리 → 좌석 {to_front}, 판별 {sorted(judged.values())}, 안경 {sorted(glasses)}")
         return dict(ok=True, seats=to_front, judged=sorted(judged.values()), glasses=sorted(glasses))
@@ -290,6 +313,104 @@ class Replay:
                     box=None if b is None else [b[0] / self.W, b[1] / self.H, b[2] / self.W, b[3] / self.H])
 
 
+class Live(Replay):
+    """웹캠 실시간. 감지·기록·경고 전달은 Replay 와 같은 코드를 쓰고, 영상 대신 LiveEngine 이 만든 경고를 씀"""
+    live = True
+    preload_writing = False                                 # 종료 후 필기는 실시간 미지원 (프레임을 되감아 봐야 함)
+
+    def __init__(self, scan_sec=5.0, fingers=True):
+        from live import LiveEngine
+        self.engine = LiveEngine(scan_sec=scan_sec, fingers=fingers)
+        self.name, self.video, self.duration = "", None, 0
+        self.glasses = []
+        self.lock = threading.Lock()
+        self.session = None
+        self.writing_pred = None
+        self.wlock = threading.Lock()
+
+    # Replay 코드가 self.events / self.cancelled / self.boxes / self.W / self.H 를 그대로 읽음
+    events = property(lambda self: self.engine.events)
+    cancelled = property(lambda self: self.engine.cancelled)
+    W = property(lambda self: self.engine.W)
+    H = property(lambda self: self.engine.H)
+
+    @property
+    def boxes(self):
+        return {k: list(v) for k, v in self.engine.boxes.items()}
+
+    def now(self):
+        return self.engine.now()
+
+    # ---- 감독관 화면 녹화 → 관리자 영상 검토 (영상 시각 0 = 녹화 시작)
+    recording = None
+
+    def record_start(self):
+        RECORDINGS.mkdir(exist_ok=True)
+        name = "live_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        (RECORDINGS / f"{name}.webm").write_bytes(b"")
+        self.recording = name
+        self.engine.mark_recording()                        # 경고 시각을 이 녹화 영상의 시각으로 맞춤
+        print(f"[녹화] 시작 {name}", flush=True)
+        return name
+
+    def record_chunk(self, name, data):
+        with open(RECORDINGS / f"{name}.webm", "ab") as f:
+            f.write(data)
+
+    def record_end(self, name):
+        """녹화 끝. MediaRecorder 의 webm 은 길이·탐색 정보가 없어서, ffmpeg 가 있으면 한 번 다시 감싸 줌 (재인코딩 없음)"""
+        import shutil
+        import subprocess
+        f = RECORDINGS / f"{name}.webm"
+        fixed = False
+        if f.exists() and f.stat().st_size and shutil.which("ffmpeg"):
+            tmp = f.with_name(name + "_fix.webm")
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-c", "copy", str(tmp)])
+            if r.returncode == 0 and tmp.exists() and tmp.stat().st_size:
+                os.replace(tmp, f)
+                fixed = True
+            elif tmp.exists():
+                tmp.unlink()
+        if self.recording == name:
+            self.recording = None
+        print(f"[녹화] 끝 {name} ({f.stat().st_size / 1e6:.1f}MB{', ffmpeg 로 정리' if fixed else ''})", flush=True)
+        return dict(size=f.stat().st_size, fixed=fixed)
+
+    def map_seats(self, seat_map, present_seats):
+        """카메라가 찾은 책상 → 입실 좌석. 줄·열 순서로 짝짓고(구조가 맞을 때), 안 맞으면 찾은 책상으로 계산한 좌석 영역으로 가까운 쪽에 붙임"""
+        pts = self.engine.points()
+        by_rank = rank_match(pts, seat_map["columns"], seat_map["rows"], present_seats)
+        if by_rank is not None:
+            self.how = "줄·열 순서"
+            return by_rank
+        self.how = "좌석 영역(자동 계산)"
+        return SeatLayout(self.engine.auto_map(seat_map)).assign_present(self.boxes, self.W, self.H, present_seats)
+
+    def start(self, t, students, seat_map, exam="", room=""):
+        if not self.engine.status()["ready"]:
+            raise ValueError("책상을 아직 찾는 중입니다 (카메라 점검에서 좌석 인식을 먼저 하세요)")
+        self.name = self.recording or ""                    # 기록에 '영상 <이름>' 으로 남김 → 관리자 영상 검토가 이 녹화를 틀어 줌
+        return super().start(self.now(), students, seat_map, exam, room)   # 영상 시각 = 녹화 시작부터의 서버 시계
+
+    def end(self, t):
+        return super().end(self.now())
+
+    def _writing(self, end):
+        with self.lock:
+            if self.session and self.session["end"] == end:
+                self.session["writing_status"] = "실시간 미지원"
+                self._log("종료 후 판정", detail="실시간 모드는 종료 후 필기를 판정하지 않음")
+
+    def seat_check(self, seat_map, present):
+        """카메라가 찾은 책상 → 프론트 좌석. present = 입실 체크한 좌석"""
+        st = self.engine.status()
+        if not st["ready"]:
+            return dict(ready=False, scanning=True, people=st["people"], matched=[], seats=st["seats"])
+        to_front = self.map_seats(seat_map, set(present))
+        return dict(ready=True, scanning=False, people=st["people"], seats=st["seats"], toFront=to_front, how=self.how,
+                    matched=sorted({v for v in to_front.values() if v}))
+
+
 def make_handler(rp):
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -337,8 +458,21 @@ def make_handler(rp):
             u = urlparse(self.path)
             try:
                 if u.path == "/api/status":
+                    if getattr(rp, "live", False):          # video 가 없음 → 프론트는 웹캠을 연다
+                        return self._json(dict(rp.engine.status(), replay="live"))
                     return self._json(dict(replay=rp.name, duration=rp.duration, video="/api/video",
                                            seats=sorted(rp.boxes)))
+                if u.path == "/api/live/snapshot.jpg" and getattr(rp, "live", False):
+                    jpg = rp.engine.snapshot()
+                    if jpg is None:
+                        return self._json(dict(error="아직 프레임이 없습니다"), 404)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/jpeg")
+                    self.send_header("Content-Length", str(len(jpg)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(jpg)
+                    return
                 if u.path == "/api/video":
                     return self._file(rp.video, "video/mp4")
                 m = re.fullmatch(r"/api/videos/([^/]+)", unquote(u.path))
@@ -346,7 +480,13 @@ def make_handler(rp):
                     v = video_of(m.group(1))
                     if v is None:
                         return self._json(dict(error="영상이 없습니다"), 404)
-                    return self._file(v, "video/mp4")
+                    return self._file(v, "video/webm" if v.suffix == ".webm" else "video/mp4")
+                m = re.fullmatch(r"/api/data/(\w+)", u.path)
+                if m:                                       # 관리자가 설정한 정보 (감독관 화면·관리자 화면이 읽음)
+                    try:
+                        return self._json(store.load(m.group(1)))
+                    except KeyError:
+                        return self._json(dict(error="없는 데이터"), 404)
                 if u.path == "/api/exams/events":           # 관리자 '전체 기록': 시험별 실제 감지 기록
                     return self._json(admin_events(LOGS))
                 m = re.fullmatch(r"/api/exams/([^/]+)/events(\.csv)?", unquote(u.path))
@@ -361,6 +501,8 @@ def make_handler(rp):
                     q = parse_qs(u.query)
                     until = float(q.get("until", ["1e9"])[0])
                     now = float(q["now"][0]) if "now" in q else None
+                    if getattr(rp, "live", False):          # 실시간: 서버 시계가 곧 '지금' (프론트의 영상 시각은 안 씀)
+                        until = now = rp.now()
                     return self._json(rp.events_until(until, now))
                 p = (FRONT / unquote(u.path).lstrip("/")).resolve()
                 if p.is_dir():
@@ -371,10 +513,46 @@ def make_handler(rp):
             except Exception as e:
                 return self._json(dict(error=str(e)), 500)
 
+        def _live_frame(self, rp):
+            import cv2
+            body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            img = cv2.imdecode(np.frombuffer(body, np.uint8), cv2.IMREAD_COLOR)
+            if img is None:
+                return self._json(dict(error="이미지를 읽을 수 없습니다"), 400)
+            rp.engine.push(img)
+            self.send_response(204)
+            self.end_headers()
+
+        def _record(self, rp, name, end):
+            body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            if name == "start":
+                return self._json(dict(ok=True, name=rp.record_start()))
+            if end:
+                return self._json(dict(ok=True, **rp.record_end(name)))
+            rp.record_chunk(name, body)
+            self.send_response(204)
+            self.end_headers()
+
         def do_POST(self):
             u = urlparse(self.path)
             try:
+                if u.path == "/api/live/frame" and getattr(rp, "live", False):
+                    return self._live_frame(rp)             # 본문이 JSON 이 아니라 JPEG
+                m = re.fullmatch(r"/api/live/record/(start|live_[0-9_]+)(/end)?", u.path)
+                if m and getattr(rp, "live", False):
+                    return self._record(rp, m.group(1), bool(m.group(2)))
                 d = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                m = re.fullmatch(r"/api/data/(\w+)", u.path)
+                if m:                                       # 관리자 화면 저장 → 감독관 화면이 다음에 열 때 읽음
+                    try:
+                        return self._json(dict(ok=True, saved=store.save(m.group(1), d)))
+                    except KeyError:
+                        return self._json(dict(error="없는 데이터"), 404)
+                if u.path == "/api/live/rescan" and getattr(rp, "live", False):
+                    rp.engine.reset()
+                    return self._json(dict(ok=True))
+                if u.path == "/api/live/seats" and getattr(rp, "live", False):
+                    return self._json(rp.seat_check(d["seatMap"] if "seatMap" in d else d, d.get("present", [])))
                 if u.path == "/api/exam/start":
                     return self._json(rp.start(d.get("t", 0), d.get("students", []), d["seatMap"], d.get("examId", ""), d.get("room", "")))
                 if u.path == "/api/exam/end":
@@ -388,10 +566,13 @@ def make_handler(rp):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--replay", default="T1_test4", help="재생할 영상 (cj-eval/answers 이름)")
+    ap.add_argument("--live", action="store_true", help="영상 대신 웹캠 실시간 (책상을 카메라가 스스로 찾음)")
+    ap.add_argument("--scan-sec", type=float, default=5.0, help="--live: 책상 찾기 시간(초)")
+    ap.add_argument("--no-fingers", action="store_true", help="--live: 손가락 모델(MediaPipe) 없이 (설치·실행이 안 될 때. 귀 판정 정확도 낮아짐)")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8780)
     a = ap.parse_args()
-    rp = Replay(a.replay)
+    rp = Live(a.scan_sec, fingers=not a.no_fingers) if a.live else Replay(a.replay)
     print(f"[서버] http://{a.host}:{a.port}/  (종료: Ctrl+C)", flush=True)
     try:
         ThreadingHTTPServer((a.host, a.port), make_handler(rp)).serve_forever()

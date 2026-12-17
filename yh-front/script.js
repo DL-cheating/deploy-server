@@ -102,18 +102,27 @@ function escapeHTML(value) {
     return JSON.parse(xhr.responseText);
   }
 
-  // 관리자 화면에서 고친 감독관 명단(수정·추가·코드 재발급)이 있으면 그것을 씀 (localStorage "yh:codes")
-  // → 재발급 뒤에는 예전 코드로는 들어올 수 없음
+  // 관리자가 설정한 정보(시험·감독관 코드·수험자 명단·좌석 영역)는 서버(main/server.py, /api/data/*)에서 받음 → 관리자가 저장한 값이 그대로 옴.
+  // 서버 없이 열었을 때(파일·단순 정적 서버)만 예전처럼 dummy/ 파일 (+ 같은 브라우저에서 고친 감독관 명단)을 씀
+  function serverJSON(name) {
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", `/api/data/${name}`, false);
+      xhr.send();
+      if (xhr.status === 200) return JSON.parse(xhr.responseText);
+    } catch (e) {}
+    return null;
+  }
   const savedCodes = localStorage.getItem("yh:codes");
-  const codes = savedCodes ? JSON.parse(savedCodes) : loadJSON("code/codes.json");
-  const exams = loadJSON("exam/exams.json");
-  // 시험·고사실별 명단: 시험마다 파일 하나 (student1 = 582회 … student5 = 586회)
-  const rosters = [1, 2, 3, 4, 5].flatMap((n) => loadJSON(`examinee/student${n}.json`));
+  const codes = serverJSON("codes") || (savedCodes ? JSON.parse(savedCodes) : loadJSON("code/codes.json"));
+  const exams = serverJSON("exams") || loadJSON("exam/exams.json");
+  // 시험·고사실별 명단: [{examId, room, examinees}] (더미는 시험마다 파일 하나 student1~5.json)
+  const rosters = serverJSON("rosters") || [1, 2, 3, 4, 5].flatMap((n) => loadJSON(`examinee/student${n}.json`));
   const roomKey = (v) => String(v || "").replace(/\s|고사실/g, ""); // "21고사실" / "21" → "21"
   // 그 고사실 명단이 없으면 빈 명단 (다른 고사실의 명단은 쓰지 않음)
   const rosterOf = (examId, room) =>
     (rosters.find((r) => r.examId === examId && roomKey(r.room) === roomKey(room)) || { examinees: [] }).examinees;
-  const seatMaps = loadJSON("camera/seat-map.json");
+  const seatMaps = serverJSON("seatmaps") || loadJSON("camera/seat-map.json");
 
   // { "시험ID": { title, datetime, site, siteShort, room } }
   const EXAMS = Object.fromEntries(
@@ -294,6 +303,51 @@ function escapeHTML(value) {
     return replayPromise;
   }
 
+  /** 웹캠 실시간 모드(main/server.py --live)면 서버 상태, 아니면 null */
+  let livePromise = null;
+  function liveSource() {
+    if (!livePromise) {
+      livePromise = fetch("/api/status", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((st) => (st && st.live ? st : null))
+        .catch(() => null);
+    }
+    return livePromise;
+  }
+
+  /** 실시간 모드: 웹캠 화면을 서버로 계속 보냄 (서버가 책상을 찾고 행동을 판정). 이전 전송이 안 끝났으면 건너뜀 */
+  const uploaders = new Map();
+  function startUpload(video) {
+    if (uploaders.has(video)) return;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    let busy = false;
+    const timer = setInterval(() => {
+      if (busy || video.readyState < 2 || !video.videoWidth) return;
+      const w = Math.min(video.videoWidth, 960);
+      canvas.width = w;
+      canvas.height = Math.round((video.videoHeight * w) / video.videoWidth);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      busy = true;
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return (busy = false);
+          fetch("/api/live/frame", { method: "POST", body: blob })
+            .catch(() => {})
+            .finally(() => (busy = false));
+        },
+        "image/jpeg",
+        0.8
+      );
+    }, 120);
+    uploaders.set(video, timer);
+  }
+
+  function stopUpload() {
+    uploaders.forEach((timer) => clearInterval(timer));
+    uploaders.clear();
+  }
+
   /** video 요소에 스트림 연결. 성공 여부 반환 */
   async function attach(video) {
     const src = await replaySource();
@@ -312,11 +366,13 @@ function escapeHTML(value) {
     video.muted = true;
     video.playsInline = true;
     await video.play().catch(() => {});
+    if (await liveSource()) startUpload(video);
     return stream;
   }
 
   function stop(stream) {
     if (stream) stream.getTracks().forEach((t) => t.stop());
+    stopUpload();
   }
 
   function loadDetector() {
@@ -382,7 +438,7 @@ function escapeHTML(value) {
     }));
   }
 
-  window.SV_CAM = { open, attach, stop, track, loadDetector, detect, replaySource };
+  window.SV_CAM = { open, attach, stop, track, loadDetector, detect, replaySource, liveSource };
 })();
 
 /* ============================================================
@@ -501,7 +557,8 @@ function escapeHTML(value) {
    * onFrame(points): 프레임마다 사람 기준점 (미리보기 표시용)
    * 반환: { present: [좌석], ratio: { 좌석: 0~1 }, frames }
    */
-  async function check(video, map, examId, onFrame = () => {}) {
+  async function check(video, map, examId, onFrame = () => {}, seated = []) {
+    if (await SV_CAM.liveSource()) return checkByLive(map, seated);
     if (SEAT_CHECK_API) return checkByServer(video, examId);
 
     const detector = await SV_CAM.loadDetector();
@@ -535,6 +592,22 @@ function escapeHTML(value) {
     for (const seat in hits) ratio[seat] = hits[seat] / Math.max(frames, 1);
     const present = Object.keys(ratio).filter((seat) => ratio[seat] >= HIT_RATIO);
     return { present, ratio, frames };
+  }
+
+  /* 웹캠 실시간: 서버가 카메라에서 책상을 스스로 찾음 (사람이 그린 좌석 영역 안 씀).
+   * 책상 찾기를 처음부터 다시 하고(약 5초), 끝나면 입실 좌석에 찾은 사람을 맞춰 돌려받음 */
+  async function checkByLive(map, present) {
+    const post = (url, body) =>
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+    await post("/api/live/rescan", {});
+    const limit = performance.now() + 30000;
+    while (performance.now() < limit) {
+      await new Promise((r) => setTimeout(r, 700));
+      const res = await post("/api/live/seats", { seatMap: map, present });
+      if (res.error) throw new Error(res.error);
+      if (res.ready) return { present: res.matched, ratio: {}, frames: 1, seats: res.seats };
+    }
+    throw new Error("카메라에서 책상(사람)을 찾지 못했습니다");
   }
 
   /* 백엔드 판정: 현재 프레임을 JPEG 로 보내고 착석 좌석 목록을 받음 */
@@ -634,7 +707,7 @@ function escapeHTML(value) {
   const seenIds = new Set();
 
   function start(phase, getFaceCount, onDetect, opts = {}) {
-    if (!opts.replay) return () => {};
+    if (!opts.replay && !opts.live) return () => {};
     // 녹화 영상 재생 모드: 지금 영상 시각까지 나온 감지만 받음 (실시간처럼 미래는 안 봄) → 처음 보는 것만 알림
     const video = opts.video;
     // 이미 띄운 경고는 '시험 종료'로 감지를 다시 시작해도 또 띄우지 않음 (새 시험 시작 때만 비움)
@@ -644,7 +717,8 @@ function escapeHTML(value) {
     const poll = async () => {
       if (!running) return;
       try {
-        const r = await fetch(`/api/events?until=${video.currentTime}`, { cache: "no-store" });
+        // 실시간: 서버 시계가 '지금'이라 until 은 서버가 정함
+        const r = await fetch(`/api/events?until=${opts.live ? 0 : video.currentTime}`, { cache: "no-store" });
         const d = await r.json();
         (d.events || []).forEach((e) => {
           if (seen.has(e.id)) return;
@@ -1049,7 +1123,8 @@ const PAGES = {
 
         setCheck("face", "running");
         try {
-          const result = await SV_SEATCAM.check(video, seatMap, examId);
+          const result = await SV_SEATCAM.check(video, seatMap, examId, () => {},
+            state.students.filter((s) => s.present).map((s) => s.seat));
           const detected = new Set(result.present);
           const missing = state.students
             .filter((s) => s.present && !detected.has(s.seat))
@@ -1186,6 +1261,7 @@ const PAGES = {
     const flags = new Map(); // faceIndex → { action, until }
     const seatFlags = new Map(); // (재생 모드) 좌석 → { action, until, box(영상 기준 0~1) }
     let replay = null; // 재생 모드 상태 (/api/status)
+    let live = null; // 웹캠 실시간 모드 상태 (main/server.py --live)
     const FLAG_MS = 4000;
 
     const currentBoxes = () => liveBoxes || []; // 카메라가 없으면 박스 없음
@@ -1210,7 +1286,7 @@ const PAGES = {
 
     // 재생 모드: 백엔드가 준 사람 박스(영상 기준 0~1)를 화면(object-fit: cover) 좌표로 그림
     function seatFlagHTML(now) {
-      if (!replay || !video.videoWidth) return "";
+      if (!(replay || live) || !video.videoWidth) return "";
       const vw = video.videoWidth, vh = video.videoHeight;
       const cw = view.clientWidth, ch = view.clientHeight;
       const scale = Math.max(cw / vw, ch / vh);
@@ -1229,6 +1305,7 @@ const PAGES = {
     }
 
     const camReady = SV_BEHAVIOR.replayStatus().then((st) => {
+      if (st && st.live) live = st; // 영상 없음 → 아래 웹캠 경로 (attach 가 프레임을 서버로 보냄)
       if (st && st.video) {
         // 녹화 영상 재생 모드: 웹캠 대신 영상, '촬영 시작'에 재생
         replay = st;
@@ -1265,11 +1342,27 @@ const PAGES = {
     let recorder = null;
     let recordedBytes = 0;
 
-    function startRecording() {
+    // 실시간(웹캠) 모드: 녹화 조각을 서버로 보내 main/recordings 에 쌓음 → 관리자 영상 검토에서 그 영상을 봄
+    let recName = null;
+    let uploadChain = Promise.resolve();
+
+    async function startRecording() {
       if (!stream || !window.MediaRecorder) return;
       try {
-        recorder = new MediaRecorder(stream);
-        recorder.ondataavailable = (e) => (recordedBytes += e.data.size);
+        if (live) {
+          const r = await fetch("/api/live/record/start", { method: "POST" }).then((x) => x.json());
+          recName = r.name || null;
+        }
+        recorder = new MediaRecorder(stream, { videoBitsPerSecond: 1500000 });
+        recorder.ondataavailable = (e) => {
+          recordedBytes += e.data.size;
+          if (recName && e.data.size) {
+            // 조각 순서가 바뀌지 않도록 하나씩 차례로
+            uploadChain = uploadChain.then(() =>
+              fetch(`/api/live/record/${recName}`, { method: "POST", body: e.data }).catch(() => {})
+            );
+          }
+        };
         recorder.start(1000);
       } catch (e) {
         recorder = null;
@@ -1279,7 +1372,14 @@ const PAGES = {
     function stopRecording() {
       return new Promise((resolve) => {
         if (!recorder || recorder.state === "inactive") return resolve();
-        recorder.onstop = () => resolve();
+        recorder.onstop = async () => {
+          if (recName) {
+            await uploadChain; // 남은 조각을 다 보낸 뒤 끝 알림
+            await fetch(`/api/live/record/${recName}/end`, { method: "POST" }).catch(() => {});
+            recName = null;
+          }
+          resolve();
+        };
         recorder.stop();
       });
     }
@@ -1367,7 +1467,7 @@ const PAGES = {
 
     function startDetector(phase) {
       stopDetector();
-      stopDetector = SV_BEHAVIOR.start(phase, () => currentBoxes().length, onDetect, { replay: !!replay, video });
+      stopDetector = SV_BEHAVIOR.start(phase, () => currentBoxes().length, onDetect, { replay: !!replay, live: !!live, video });
     }
 
     /* ---------- 알림 사이드바 ---------- */
@@ -1407,11 +1507,11 @@ const PAGES = {
         await camReady;
         startClock();
         if (replay) video.play().catch(() => {});
-        else startRecording();
+        else await startRecording();
         step = 1;
       } else if (step === 1) {
-        // 시험 시작: 행동 감지 시작 (재생 모드: 입실 학생·좌석 배치·안경 여부를 백엔드로)
-        if (replay) {
+        // 시험 시작: 행동 감지 시작 (재생·실시간 모드: 입실 학생·좌석 배치·안경 여부를 백엔드로)
+        if (replay || live) {
           const examId = state.supervisor.examId;
           const res = await SV_BEHAVIOR.post("/api/exam/start", {
             t: video.currentTime,
@@ -1426,7 +1526,7 @@ const PAGES = {
         step = 2;
       } else if (step === 2) {
         // 시험 종료: 종료 후 행동 감지
-        if (replay) await SV_BEHAVIOR.post("/api/exam/end", { t: video.currentTime });
+        if (replay || live) await SV_BEHAVIOR.post("/api/exam/end", { t: video.currentTime });
         startDetector("after");
         step = 3;
       } else {
@@ -1469,13 +1569,134 @@ const PAGES = {
       $("leave").hidden = false;
       setTimeout(() => {
         SV_CAM.stop(stream);
-        location.href = "transfer.html";
+        location.href = "behavior-log.html"; // 행동 누적 기록 확인 → 데이터 전송
       }, 3000);
     }
 
     renderControl();
     renderAlerts();
     window.addEventListener("pagehide", () => SV_CAM.stop(stream));
+  },
+
+  /* ---------- 수험생별 행동 누적 기록 (촬영 종료 → 이 화면 → 데이터 전송) ---------- */
+  /* 관리자 화면 '수험생별 행동 누적 기록'(admin.js BEHAVIORS·점수 규칙)과 같은 표를, 이 감독관 고사실의 학생만 */
+  "behavior-log"() {
+    const state = SV.load();
+    const session = state.session || {};
+    // 행동 이름(경고 카드·알림 목록에 쓰는 말) → 표 열 키. 귀 만지기는 상세(왼/오른)로 나눔. admin_log.py 와 같은 규칙
+    const KEY = {
+      "두리번거리기": "look", "자리 비움": "away", "안경 착용": "glasses", "안경 벗음": "glasses", "몸 기울기": "tilt",
+      "손 책상 아래": "wrist", "쪽지 사용 의심": "note", "물건 건네기": "pass", "물건 건네기 의심": "pass",
+      "휴대폰 사용": "phone", "종료 후 작성": "write", "손 내리고 숙임 (휴대폰 등 의심)": "posture",
+    };
+    // 표에 보이는 7개 열 (관리자 표와 같음) + 점수에만 들어가는 나머지 (per = 1회당, once = 한 번이라도 있으면)
+    const SHOWN = [
+      { key: "look", label: "두리번거리기", per: 1 },
+      { key: "away", label: "자리비움", once: 10 },
+      { key: "glasses", label: "안경유무", once: 10 },
+      { key: "earL", label: "왼쪽 귀", per: 1 },
+      { key: "earR", label: "오른쪽 귀", per: 1 },
+      { key: "tilt", label: "몸 기울기 변화", per: 1 },
+      { key: "wrist", label: "손목 책상 위 X", per: 2 },
+    ];
+    const HIDDEN = [
+      { key: "note", once: 10 }, { key: "pass", once: 10 }, { key: "phone", once: 10 }, { key: "write", once: 10 },
+      { key: "posture", per: 2 },
+    ];
+    const points = (b, n) => (!n ? 0 : b.once ? b.once : n * b.per);
+    const keyOf = (a) => (a.action === "귀 만지기" ? (/right_ear/.test(a.why || "") ? "earR" : "earL") : KEY[a.action]);
+
+    // 이 고사실 학생(state.students = 관리자가 저장한 이 고사실 명단)별 횟수 =
+    //   더미 기록(dummy/report/events.json, 수험번호로 맞춤) + 이번 시험에서 감독관 화면이 실제로 감지한 경고(session.alerts)
+    const room = state.exam.room;
+    const esc = escapeHTML;
+    const dummyEvents = () =>
+      fetch("../dummy/report/events.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : []))
+        .then((list) => (list.find((e) => e.examId === state.supervisor.examId) || {}).events || [])
+        .catch(() => []);
+
+    function build(dummy) {
+      return state.students
+        .map((st) => {
+          const counts = {};
+          if (!st.present) return { st, counts, total: 0 }; // 결시: 행동 기록이 없음
+          const add = (k) => k && (counts[k] = (counts[k] || 0) + 1);
+          dummy.forEach((e) => e.examNo === st.examNo && add(e.behavior)); // 더미
+          (session.alerts || []).forEach((a) => {
+            // 실제 경고: 수험번호가 있으면 수험번호로, 없으면 좌석으로 그 학생 것인지 맞춤
+            if (a.examNo && st.examNo ? a.examNo === st.examNo : a.seat === st.seat) add(keyOf(a));
+          });
+          const total = [...SHOWN, ...HIDDEN].reduce((sum, b) => sum + points(b, counts[b.key] || 0), 0);
+          return { st, counts, total };
+        })
+        .sort((a, b) => b.total - a.total || a.st.seat.localeCompare(b.st.seat, "ko", { numeric: true }));
+    }
+    // 확인 표시: 수험번호별 '확인필요' / '이상없음' (서버 marks 에 저장 → 관리자 표에도 같이 보임. 서버가 없으면 이 브라우저에만)
+    const examId = state.supervisor.examId;
+    const getMarks = () =>
+      fetch("/api/data/marks", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((m) => m || JSON.parse(localStorage.getItem("yh:marks") || "[]"));
+    let markQueue = Promise.resolve(); // 저장은 눌린 순서대로 하나씩 (연달아 눌러도 서로 덮어쓰지 않게)
+    const saveMark = (examNo, status) =>
+      (markQueue = markQueue.then(async () => {
+        const list = (await getMarks()).filter((m) => !(m.examId === examId && m.examNo === examNo)); // 최신 목록에 덮어쓰기
+        if (status) list.push({ examId, examNo, status });
+        localStorage.setItem("yh:marks", JSON.stringify(list));
+        await fetch("/api/data/marks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(list) }).catch(() => {});
+      }));
+    Promise.all([dummyEvents(), getMarks()]).then(([dummy, marks]) => {
+      const status = Object.fromEntries(marks.filter((m) => m.examId === examId).map((m) => [m.examNo, m.status]));
+      draw(build(dummy), status);
+    });
+
+    function draw(rows, status) {
+      const absent = rows.filter((r) => !r.st.present).length;
+      document.getElementById("sub").textContent = `${room} · 수험자 ${rows.length}명${absent ? ` (결시 ${absent}명)` : ""}`;
+      document.getElementById("head").innerHTML = ["고사실", "좌석", "이름", "수험번호", ...SHOWN.map((b) => b.label), "누적 점수", "확인"]
+        .map((h) => `<span>${esc(h)}</span>`)
+        .join("");
+      const flag = (examNo) => {
+        const check = status[examNo] === "check";
+        return `<button type="button" class="badge ${check ? "badge--check" : "badge--ok"}" data-no="${esc(examNo)}" aria-pressed="${check}">${check ? "확인필요" : "이상없음"}</button>`;
+      };
+      // 숫자 4단계 색: 그 학생 안에서 점수 기여 순위 1위 t1(가장 진하고 굵게) … 4위 이하 t4(회색). 0 은 zero
+      const tier = (ranks, p) => "t" + Math.min(ranks.indexOf(p) + 1, 4);
+      document.getElementById("rows").innerHTML = rows.length
+        ? rows
+            .map(({ st, counts, total }) => {
+              if (!st.present) {
+                const dash = SHOWN.map(() => `<span class="zero">-</span>`).join("");
+                return `<div class="blog-row absent"><span>${esc(room)}</span><span>${esc(st.seat)}</span><span>${esc(st.name)}</span><span>${esc(st.examNo)}</span>${dash}<span class="zero">-</span><span class="zero">결시</span></div>`;
+              }
+              const pts = SHOWN.map((b) => points(b, counts[b.key] || 0));
+              const ranks = [...new Set(pts.filter((p) => p > 0))].sort((a, c) => c - a);
+              const cells = SHOWN.map((b, i) => {
+                const n = counts[b.key] || 0;
+                return n
+                  ? `<span class="${tier(ranks, pts[i])}" title="${esc(b.label)} ${n}회 → ${pts[i]}점">${n}</span>`
+                  : `<span class="zero">0</span>`;
+              }).join("");
+              return `<div class="blog-row"><span>${esc(room)}</span><span>${esc(st.seat)}</span><span>${esc(st.name)}</span><span>${esc(st.examNo)}</span>${cells}<span class="total" title="두리번거리기·왼쪽 귀·오른쪽 귀·몸 기울기 변화 1회당 1점, 손목 책상 위 X·손 내리고 숙임 1회당 2점, 자리비움·안경유무·쪽지·물건 건네기·휴대폰·종료 후 작성은 1번이라도 있으면 10점">${total}점</span>${flag(st.examNo)}</div>`;
+            })
+            .join("")
+        : `<p class="blog__empty">이 고사실의 수험자 명단이 없습니다.</p>`;
+    }
+
+    document.getElementById("rows").addEventListener("click", (e) => {
+      const btn = e.target.closest(".badge");
+      if (!btn) return;
+      const check = btn.getAttribute("aria-pressed") !== "true"; // 누를 때마다 확인필요 ↔ 이상없음
+      btn.setAttribute("aria-pressed", String(check));
+      btn.classList.toggle("badge--check", check);
+      btn.classList.toggle("badge--ok", !check);
+      btn.textContent = check ? "확인필요" : "이상없음";
+      saveMark(btn.dataset.no, check ? "check" : null);
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => (location.href = "transfer.html"));
   },
 
   /* ---------- 데이터 전송 ---------- */

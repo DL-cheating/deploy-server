@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수험생별 행동 누적 기록</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+  <style>
+    /* 촬영 종료 → (이 화면) → 데이터 전송.
+       틀은 '수험생 정보 확인'(student-info.html)과 같음: 패널 + 오른쪽 다음 화살표(말풍선 포함). 표 모양도 그 페이지의 student-table 을 따름.
+       관리자 '수험생별 행동 누적 기록'과 같은 내용을 이 감독관의 고사실 학생만 */
+    .blog__panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between; /* 제목(위 끝) · 설명(가운데) · 표(아래 끝): 제목 ↔ 표 간격 = 수험생 정보 확인과 같음(46.5), 설명은 그 사이 가운데 */
+      flex-shrink: 0;
+      width: 573px;
+      height: 327px;
+    }
+
+    /* 제목(다른 화면과 같은 .title 22px) + 설명(절반 11px) */
+    .blog__sub {
+      margin: 0;
+      font-size: 11px; /* 제목(22px)의 절반 */
+      line-height: 13px;
+      position: relative;
+      top: -8.375px; /* 제목 ↔ 설명 16.75 → 8.375 (절반), 설명 ↔ 표 16.75 → 25.125. 제목 ↔ 표 46.5 는 그대로 */
+      color: #a3a3a3; /* 데이터 전송 화면의 보조 글자와 같음 */
+    }
+
+    /* 본문만 0.85배 (데이터 전송·시험정보확인과 동일). 폭 573 을 0.85 로 나눠 맞춤.
+       표 디자인 = 관리자 '수험생별 행동 누적 기록' 표(시안)와 같음:
+       바깥 테두리 1px #d4d5d7 · 둥근 모서리 · 배경 #fcfcfc / 머리글 띠 #f5f6f8 · 글자 #555e6b(500) /
+       행 사이 구분선 1px #e5e7ea / 본문 글자 #101214 / 숫자는 4단계 색 / 스크롤 막대 #c1c5ca */
+    .blog-table {
+      zoom: 0.85;
+      display: flex;
+      flex-direction: column;
+      flex: none;
+      height: calc(254px / 0.85); /* 표 높이 = 수험생 정보 확인 본문 높이(254) */
+      width: calc(573px / 0.85);
+      background: #fcfcfc;
+      border: 1px solid #d4d5d7;
+      border-radius: 8px; /* 시안 11px 을 이 화면 글자 크기 비율로 줄임 */
+      overflow: hidden;
+      color: #101214;
+    }
+
+    /* 칸 폭 = 머리글·내용 글자 폭 + 여유, 남는 폭은 칸 사이에 고르게 (머리글은 무조건 한 줄).
+       고사실만 왼쪽 정렬(시안), 나머지는 머리글·내용 모두 가운데 정렬 */
+    .blog-row {
+      display: grid;
+      grid-template-columns: 46px 20px 40px 40px 60px 43px 43px 37px 46px 65px 69px 38px 52px; /* 확인 칸 = 배지 폭(52) */
+      justify-content: space-between;
+      align-items: center;
+      justify-items: center;
+      padding: 0 12px 0 16px;
+      font-size: 11px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .blog-row > :first-child {
+      justify-self: start;
+    }
+
+    /* 머리글 띠 */
+    .blog-head {
+      flex-shrink: 0;
+      height: 32px;
+      padding-right: 16px; /* 12 + 아래 목록 스크롤 막대 4 → 칸 위치가 아래와 같음 */
+      background: #f5f6f8;
+      font-size: 10px;
+      font-weight: 500;
+      color: #555e6b;
+    }
+
+    /* 행 목록: 7명까지 보이고 나머지는 세로 스크롤 */
+    .blog-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: scroll; /* 스크롤 막대는 아래 4px (scrollbar-width 를 쓰면 크롬이 더 두껍게 그려 머리글과 칸이 어긋남) */
+    }
+
+    .blog-body .blog-row {
+      flex-shrink: 0;
+      height: calc(266px / 7); /* 행 목록 높이 266 (표 높이 254 - 머리글) 에 딱 7명이 보이게. 8번째부터 스크롤 */
+      border-bottom: 1px solid #e5e7ea; /* 행 사이 구분선 */
+    }
+
+    .blog-body .blog-row:last-child {
+      border-bottom: 0;
+    }
+
+    .blog-body::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .blog-body::-webkit-scrollbar-thumb {
+      background: #c1c5ca;
+      border-radius: 3px;
+    }
+
+    /* 숫자 4단계 (그 학생 안에서 점수 기여가 클수록 진하고 굵게) + 0 */
+    .blog-row .t1 { color: #101214; font-weight: 700; }
+    .blog-row .t2 { color: #30353b; font-weight: 700; }
+    .blog-row .t3 { color: #59616b; }
+    .blog-row .t4 { color: #77808c; }
+    .blog-row .zero { color: #8a929e; }
+
+    .blog-row.absent,
+    .blog-row.absent .zero {
+      color: #b4bac2; /* 결시: 행동 기록 없음 */
+    }
+
+    .blog-row .total {
+      font-weight: 700;
+    }
+
+    .blog__empty {
+      margin: 0;
+      padding: 60px 0;
+      text-align: center;
+      font-size: 12px;
+      color: #8a929e;
+    }
+
+    /* 확인필요 / 이상없음: 관리자 표와 같은 배지 (눌러서 바꿈) */
+    .badge--check,
+    .badge--ok {
+      width: 52px;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .badge--check {
+      background: #ffebec;
+      color: #c13332;
+    }
+
+    .badge--ok {
+      background: #eceef6;
+      color: #555d67;
+    }
+
+    .badge--check:hover,
+    .badge--ok:hover {
+      filter: brightness(0.96);
+    }
+  </style>
+</head>
+<body data-page="behavior-log">
+  <main class="stage student-info" id="stage">
+    <!-- 수험생 정보 확인과 위치를 똑같이: 그 화면 왼쪽 단계 점(폭 15 + 간격 20) 자리를 보이지 않게 비워 둠 -->
+    <div class="phase" aria-hidden="true" style="visibility: hidden">
+      <span class="phase__dot"></span>
+      <span class="phase__dot"></span>
+      <span class="phase__dot"></span>
+    </div>
+
+    <section class="blog__panel">
+      <h1 class="title">수험생별 행동 누적 기록</h1>
+      <p class="blog__sub" id="sub"></p>
+
+      <div class="blog-table">
+        <div class="blog-row blog-head" id="head"></div>
+        <div class="blog-body" id="rows"></div>
+      </div>
+    </section>
+
+    <div class="next-col">
+      <div class="hint-next">
+        <span class="hint-bubble">확인 후 클릭</span>
+        <button type="button" class="nav-arrow nav-arrow--next" id="next-btn" aria-label="다음 (데이터 전송)">
+          <img src="../icon/arrow-up.svg" alt="" />
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

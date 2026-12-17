@@ -132,8 +132,23 @@
   /* 감독관 명단·코드 저장: 관리자가 수정·추가·재발급한 명단 전체를 브라우저 저장소(localStorage "yh:codes")에
      → 같은 주소의 감독관 앱(script.js)도 이 명단을 먼저 읽음 (재발급 뒤에는 새 코드로만 로그인) */
   const CODES_KEY = "yh:codes";
-  const saveCodes = () =>
-    localStorage.setItem(CODES_KEY, JSON.stringify(DATA.codes.map(({ code, role, name, examId, room, phone, gender }) => ({ code, role, name, examId, room, phone, gender }))));
+
+  /* 서버 저장소 (main/server.py, /api/data/*): 관리자가 설정한 시험·감독관 코드·수험자 명단을 서버에 저장 → 감독관 화면이 거기서 읽음.
+     서버 없이 열면(파일·정적 서버) 저장은 이 브라우저(localStorage)에만 되고 감독관 화면과는 이어지지 않음 */
+  const serverGet = (name) =>
+    fetch(`/api/data/${name}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+  const serverSave = (name, list) =>
+    fetch(`/api/data/${name}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(list) })
+      .then((r) => r.ok)
+      .catch(() => false);
+  const strip = ({ code, role, name, examId, room, phone, gender }) => ({ code, role, name, examId, room, phone, gender });
+  const saveCodes = () => {
+    const list = DATA.codes.map(strip);
+    localStorage.setItem(CODES_KEY, JSON.stringify(list));
+    return serverSave("codes", list);
+  };
 
   function newCode() {
     const used = new Set(DATA.codes.map((c) => c.code));
@@ -476,20 +491,24 @@
   function loadData() {
     // 진행·성적·리포트는 없어도 나머지 화면은 뜨도록 빈 목록으로
     const optional = (path) => getJSON(path).catch(() => []);
+    let codesFromServer = false;
     return Promise.all([
-      getJSON("exam/exams.json"),
-      getJSON("code/codes.json"),
-      Promise.all([1, 2, 3, 4, 5].map((n) => optional(`examinee/student${n}.json`))).then((files) => files.flat()),
+      serverGet("exams").then((v) => v || getJSON("exam/exams.json")),
+      serverGet("codes").then((v) => ((codesFromServer = !!v), v || getJSON("code/codes.json"))),
+      serverGet("rosters").then(
+        (v) => v || Promise.all([1, 2, 3, 4, 5].map((n) => optional(`examinee/student${n}.json`))).then((files) => files.flat())
+      ),
       optional("progress/progress.json"),
       optional("score/scores.json"),
       optional("report/reports.json"), // [백엔드] 검토 상태 → 아래 "검토 완료" 주석의 API 로 교체
       optional("report/events.json"), // [백엔드] 행동 기록 원본(타임스탬프) → 아래 "전체 기록" 주석의 API 로 교체
-    ]).then(([exams, codes, rosters, progress, scores, reports, events]) => {
+      serverGet("marks").then((v) => v || JSON.parse(localStorage.getItem("yh:marks") || "[]")), // 확인필요/이상없음 표시 (감독관 화면과 같은 값)
+    ]).then(([exams, codes, rosters, progress, scores, reports, events, marks]) => {
       const list = exams.map(enrichExam);
-      // 관리자가 고친 감독관 명단이 있으면 그것으로
+      // 서버가 없을 때만: 같은 브라우저에서 고친 감독관 명단이 있으면 그것으로 (서버가 있으면 서버 값이 기준)
       const saved = localStorage.getItem(CODES_KEY);
-      if (saved) codes = JSON.parse(saved);
-      DATA = { exams: list, byId: Object.fromEntries(list.map((x) => [x.examId, x])), rosters, codes, progress, scores, reports, events };
+      if (!codesFromServer && saved) codes = JSON.parse(saved);
+      DATA = { exams: list, byId: Object.fromEntries(list.map((x) => [x.examId, x])), rosters, codes, progress, scores, reports, events, marks };
       // [백엔드 연결] main/server.py 로 열었을 때: 감독관 화면이 실제로 남긴 행동 기록(main/logs)을
       //   더미와 따로 '실제 기록' 시험으로 추가 (12/17: 더미는 그대로 두고 우리 기록을 따로 봄)
       //   GET /api/exams/events → [{ examId, startedAt, endedAt, events: [{ time, behavior, seat, name, examNo, room }], files }]
@@ -633,7 +652,7 @@
       menu.innerHTML = Array.from({ length: n }, (_, i) => `<button class="dd__opt">${i + 1}고사실</button>`).join("");
     });
 
-    if (form) {
+    if (form && !new URLSearchParams(location.search).has("new")) { // 새로 등록할 때는 비워 두지 않고 화면 기본값 그대로
       const set = (name, v) => form.elements[name] && (form.elements[name].value = v);
       set("title", x.title);
       set("site", x.site);
@@ -1279,6 +1298,22 @@
     });
   }
 
+  // 확인필요/이상없음 표시: 시험(실제 기록 복사본 '-live' 는 원래 시험)·수험번호별. 감독관 화면에서 누른 것도 같은 서버 값
+  const baseId = (x) => String(x.examId).replace(/-live$/, "");
+  const markOf = (x, examNo) => ((DATA.marks || []).find((m) => m.examId === baseId(x) && m.examNo === examNo) || {}).status || "";
+  let markQueue = Promise.resolve(); // 저장은 눌린 순서대로 하나씩 (연달아 눌러도 서로 덮어쓰지 않게)
+  function setMark(x, examNo, status) {
+    markQueue = markQueue.then(async () => {
+      const latest = (await serverGet("marks")) || DATA.marks || []; // 최신 목록에 덮어쓰기 (감독관이 방금 누른 것을 지우지 않게)
+      DATA.marks = latest.filter((m) => !(m.examId === baseId(x) && m.examNo === examNo));
+      if (status) DATA.marks.push({ examId: baseId(x), examNo, status });
+      localStorage.setItem("yh:marks", JSON.stringify(DATA.marks));
+      await serverSave("marks", DATA.marks);
+    });
+    return markQueue;
+  }
+
+  const LOG_COLUMNS = 7; // 행동 누적 표에 보이는 행동 칸 수 (report.html 머리글과 같아야 함)
   let logExam = null;
   function renderLog(x) {
     logExam = x;
@@ -1292,9 +1327,11 @@
         .map((r) => {
           // 12/17: 이 학생 점수에 많이 기여한 행동 순서대로 진하게 (1위 검정·굵게 → 낮은 순위일수록 연하게)
           // 같은 점수는 같은 순위
-          const pts = BEHAVIORS.map((b) => behaviorPoints(b, r.counts[b.key]));
+          // 표에는 앞의 7개 행동만 칸으로 보임 (나머지는 누적 점수에는 그대로 더해짐)
+          const shown = BEHAVIORS.slice(0, LOG_COLUMNS);
+          const pts = shown.map((b) => behaviorPoints(b, r.counts[b.key]));
           const ranks = [...new Set(pts.filter((p) => p > 0))].sort((a, c) => c - a);
-          const cells = BEHAVIORS.map((b, bi) => {
+          const cells = shown.map((b, bi) => {
             const n = r.counts[b.key];
             if (!n) return `<span class="log-zero">0</span>`;
             const p = pts[bi];
@@ -1305,8 +1342,10 @@
             const weight = idx === 0 ? 700 : idx === 1 ? 600 : 400;
             return `<span style="color:${color};font-weight:${weight}" title="${esc(b.label)} ${n}회 → ${p}점 (기여 ${idx + 1}위)">${n}</span>`;
           }).join("");
+          const st = markOf(x, r.examNo);
           return `<div class="divider"></div><div class="tr"><div>
               <span>${esc(r.room)}</span><span class="seat">${esc(r.seat)}</span><span>${esc(r.name)}</span><span>${esc(r.examNo)}</span>${cells}<span class="log-total">${r.total}점</span>
+              <button type="button" class="badge log-flag ${st === "check" ? "badge--red" : "badge--gray"}" data-no="${esc(r.examNo)}" aria-pressed="${st === "check"}" aria-label="${esc(r.name)} ${st === "check" ? "확인필요 (누르면 이상없음)" : "이상없음 (누르면 확인필요)"}">${st === "check" ? "확인필요" : "이상없음"}</button>
             </div></div>`;
         })
         .join("")
@@ -1319,6 +1358,19 @@
       table.style.setProperty("--sbh", box.offsetHeight - box.clientHeight + "px");
       head.scrollLeft = box.scrollLeft;
     };
+    if (!box.dataset.markBound) {
+      box.dataset.markBound = "1";
+      box.addEventListener("click", (e) => {
+        const btn = e.target.closest(".log-flag");
+        if (!btn || !logExam) return;
+        const check = btn.getAttribute("aria-pressed") !== "true"; // 누를 때마다 확인필요 ↔ 이상없음
+        btn.setAttribute("aria-pressed", String(check));
+        btn.classList.toggle("badge--red", check);
+        btn.classList.toggle("badge--gray", !check);
+        btn.textContent = check ? "확인필요" : "이상없음";
+        setMark(logExam, btn.dataset.no, check ? "check" : null);
+      });
+    }
     fitHead();
     requestAnimationFrame(fitHead); // --sbh 반영 후 한 번 더
     if (!table.dataset.fit) {
@@ -1507,6 +1559,16 @@
         if (src) player.src = src;
         else player.removeAttribute("src");
         player.load();
+        // 브라우저가 녹화한 webm 은 길이 정보가 없어 duration 이 Infinity → 끝까지 한 번 건너뛰어 길이를 알아냄
+        player.addEventListener(
+          "loadedmetadata",
+          () => {
+            if (player.duration !== Infinity) return;
+            player.currentTime = 1e101;
+            player.addEventListener("timeupdate", () => ((player.currentTime = 0), drawTime()), { once: true });
+          },
+          { once: true }
+        );
       }
     }
     drawTime();
@@ -1821,14 +1883,151 @@
     });
   }
 
-  /* 명단 파일을 고르면 그 파일 이름을 표시 */
+  /* 명단 파일을 고르면 읽어서 미리보기에 보여주고, '등록'을 누르면 서버에 저장 (감독관 화면이 이 명단·좌석 배치를 씀) */
+  const ROSTER_HEAD = {
+    seat: ["좌석", "좌석번호", "seat"],
+    examNo: ["수험번호", "수험 번호", "examno", "번호"],
+    name: ["이름", "성명", "name"],
+    phone: ["휴대전화", "휴대폰", "전화", "전화번호", "연락처", "phone"],
+    gender: ["성별", "gender"],
+    birth: ["생년월일", "생일", "birth"],
+    school: ["학교", "소속", "school"],
+  };
+  let pendingRoster = null; // 올린 파일에서 읽은 명단 (아직 저장 전)
+
+  // CSV·TSV 한 줄씩 → 칸 배열 (따옴표 안의 쉼표·줄바꿈 처리)
+  function parseDelimited(text) {
+    const delim = text.split("\n", 1)[0].includes("\t") ? "\t" : ",";
+    const rows = [];
+    let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') (cell += '"'), i++;
+        else if (c === '"') q = false;
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === delim) (row.push(cell), (cell = ""));
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell);
+        rows.push(row);
+        (row = []), (cell = "");
+      } else cell += c;
+    }
+    if (cell || row.length) (row.push(cell), rows.push(row));
+    return rows;
+  }
+
+  async function readTable(file) {
+    if (/\.(xlsx|xls)$/i.test(file.name)) {
+      const XLSX = await import("https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs");
+      const wb = XLSX.read(await file.arrayBuffer());
+      return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
+    }
+    const buf = await file.arrayBuffer();
+    let text = new TextDecoder("utf-8").decode(buf);
+    if (text.includes("\ufffd")) text = new TextDecoder("euc-kr").decode(buf); // 엑셀에서 저장한 한글 CSV
+    return parseDelimited(text.replace(/^\ufeff/, ""));
+  }
+
+  function rosterFromTable(rows) {
+    const head = (rows[0] || []).map((h) => String(h).trim().toLowerCase());
+    const col = {};
+    for (const [key, names] of Object.entries(ROSTER_HEAD)) col[key] = head.findIndex((h) => names.includes(h));
+    if (col.seat < 0 || col.name < 0) throw new Error("첫 줄에 '좌석', '이름' 칸이 있어야 합니다. (수험번호·휴대전화·성별·생년월일·학교는 선택)");
+    const get = (r, k) => (col[k] >= 0 ? String(r[col[k]] ?? "").trim() : "");
+    const seen = new Set();
+    const examinees = [];
+    for (const r of rows.slice(1)) {
+      const seat = get(r, "seat").toUpperCase();
+      if (!/^[A-Z]\d+$/.test(seat) || !get(r, "name") || seen.has(seat)) continue; // 좌석 형식(A1)이 아니거나 이름이 없거나 좌석이 겹치는 줄은 건너뜀
+      seen.add(seat);
+      examinees.push({ seat, name: get(r, "name"), examNo: get(r, "examNo"), gender: get(r, "gender") || "남", birth: get(r, "birth"), school: get(r, "school"), phone: get(r, "phone") });
+    }
+    if (!examinees.length) throw new Error("읽을 수 있는 수험자가 없습니다. (좌석은 A1 형식)");
+    return examinees;
+  }
+
   function bindRosterFile() {
     document.querySelectorAll("input[data-roster-file]").forEach((input) =>
-      input.addEventListener("table-file", (e) => {
-        const name = document.querySelector('[data-exam-field="rosterFile"]');
-        if (name) name.textContent = e.detail.name;
+      input.addEventListener("table-file", async (e) => {
+        const file = e.detail;
+        const x = pageExam();
+        try {
+          const examinees = rosterFromTable(await readTable(file));
+          pendingRoster = { examId: x.examId, room: roomOfPage(x), examinees };
+          DATA.rosters = DATA.rosters.filter((r) => !(r.examId === x.examId && roomKey(r.room) === roomKey(pendingRoster.room))).concat(pendingRoster);
+          const name = document.querySelector('[data-exam-field="rosterFile"]');
+          if (name) name.textContent = file.name;
+          renderExamInfo();
+          document.querySelectorAll(".roster-table").forEach(clearRows);
+          renderRoster();
+          bindSeatCharts();
+          bindRosterMore();
+        } catch (err) {
+          pendingRoster = null;
+          alert(err.message || "명단 파일을 읽지 못했습니다.");
+        }
       })
     );
+    // '등록': 올린 명단을 서버에 저장한 뒤 시험 상세로
+    document.querySelectorAll('a.btn--primary[href="exam-detail.html"]').forEach((a) => {
+      if (!document.querySelector("input[data-roster-file]")) return;
+      a.addEventListener("click", async (e) => {
+        e.preventDefault();
+        if (pendingRoster) {
+          const raw = ((await serverGet("rosters")) || DATA.rosters.filter((r) => !String(r.examId).endsWith("-live"))).filter(
+            (r) => !(r.examId === pendingRoster.examId && roomKey(r.room) === roomKey(pendingRoster.room))
+          );
+          if (!(await serverSave("rosters", raw.concat(pendingRoster)))) {
+            alert("서버에 저장하지 못했습니다. main/server.py 로 열었는지 확인하세요.");
+            return;
+          }
+        }
+        location.href = "exam-detail.html";
+      });
+    });
+  }
+
+  /* 시험 등록 · 시험 정보 수정: 서버에 저장 → 감독관 화면이 이 시험 정보를 씀 */
+  function bindExamForm() {
+    const form = document.querySelector("[data-exam-form]");
+    if (!form) return;
+    const isNew = new URLSearchParams(location.search).has("new");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : "");
+      const m = v("date").match(/(\d{4})\.(\d{1,2})\.(\d{1,2})\((.)\)/);
+      if (!m) {
+        alert("날짜를 2026.12.27(일) 형식으로 입력하세요.");
+        return;
+      }
+      const datetime = `${m[1]}년 ${+m[2]}월 ${+m[3]}일(${m[4]}) ${v("start")}`;
+      const raw = (await serverGet("exams")) || DATA.exams.filter((x) => !x.live).map(({ date, time, status, live, ...r }) => r);
+      const old = isNew ? null : raw.find((x) => x.examId === (pageExam() || {}).examId);
+      const site = v("site");
+      const next = {
+        ...(old || { rooms: 30, scoreReleaseAt: "" }),
+        examId: old ? old.examId : `exam-${Date.now().toString(36)}`,
+        title: v("title"),
+        datetime,
+        site,
+        siteShort: old && old.site === site ? old.siteShort : site.replace(/\s*고사장$/, ""),
+        room: v("room"),
+        region: v("region"),
+        duration: v("duration"),
+        rows: Number(v("rows")) || undefined,
+        cols: Number(v("cols")) || undefined,
+      };
+      const list = old ? raw.map((x) => (x.examId === next.examId ? next : x)) : [next, ...raw];
+      if (!(await serverSave("exams", list))) {
+        alert("서버에 저장하지 못했습니다. main/server.py 로 열었는지 확인하세요.");
+        return;
+      }
+      sessionStorage.setItem("exam", next.examId);
+      location.href = "exam-detail.html";
+    });
   }
 
   /* 표 파일만 업로드: <input type="file" data-table-file>
@@ -1963,6 +2162,7 @@
         bindRefresh();
         bindSupervisors();
         bindRosterFile();
+        bindExamForm();
         bindSeatCharts();
         fit();
       });

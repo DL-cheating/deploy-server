@@ -104,3 +104,28 @@ class SeatLayout:
         out.update(best[1])
         return out
 
+
+
+def rank_match(points, columns, rows, present):
+    """카메라가 찾은 책상 → 입실 좌석을 '줄·열 순서'로 짝지음 (좌석 영역을 몰라도 됨, 12/17 웹캠 실시간용).
+    points = {책상: (x, y)} 영상 대비 0~1 / columns = 화면 왼→오 열 이름 / rows = 화면 위→아래 줄 이름 / present = 입실 좌석
+    입실 좌석의 줄마다 인원수를 알므로, 찾은 책상을 위에서부터 그 줄 수만큼 y 가 크게 벌어지는 곳에서 끊어 줄로 나누고
+    줄 안에서는 왼쪽부터 짝지음. 줄 수·줄별 인원이 입실 좌석과 다르면 None (호출한 쪽이 다른 방법을 씀)"""
+    cell = [(j, i, f"{c}{r}") for j, r in enumerate(rows) for i, c in enumerate(columns) if f"{c}{r}" in present]
+    want = [[s for j2, i, s in sorted(cell, key=lambda x: x[1]) if j2 == j] for j in sorted({j for j, _, _ in cell})]
+    if not want or len(points) != len(cell):
+        return None
+    ids = sorted(points, key=lambda k: points[k][1])
+    k = len(want)
+    cuts = sorted(sorted(range(1, len(ids)), key=lambda n: points[ids[n]][1] - points[ids[n - 1]][1], reverse=True)[:k - 1])
+    groups, prev = [], 0
+    for c in cuts + [len(ids)]:
+        groups.append(ids[prev:c])
+        prev = c
+    if len(groups) != k or any(len(g) != len(w) for g, w in zip(groups, want)):
+        return None
+    out = {}
+    for g, w in zip(groups, want):
+        for sid, seat in zip(sorted(g, key=lambda s: points[s][0]), w):
+            out[sid] = seat
+    return out

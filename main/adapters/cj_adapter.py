@@ -55,26 +55,29 @@ class _VerifyCache:
 
 
 class CjAdapter:
-    def __init__(self, name, video, stride, ans=None):
+    def __init__(self, name, video, stride, ans=None, live=False, fingers=True):
         import paths
         from adapters.frame_cache import FrameCache
-        self.name, self.video = name, video
-        self.data = R.load_data(name, video, stride, ans)          # 포즈·자리 (캐시 없으면 YOLO로 새로 계산)
-        self.start = self.data.get("start", 0.0)
-        self.frames = {i: (t, rows) for i, t, rows in self.data["frames"]}
+        self.name, self.video, self.live = name, video, live
+        if live:                                                   # 웹캠 실시간: 포즈·자리는 live.py 가 프레임마다 채움 (캐시·영상 없음)
+            self.data, self.start, self.frames = {"frames": []}, 0.0, {}
+        else:
+            self.data = R.load_data(name, video, stride, ans)      # 포즈·자리 (캐시 없으면 YOLO로 새로 계산)
+            self.start = self.data.get("start", 0.0)
+            self.frames = {i: (t, rows) for i, t, rows in self.data["frames"]}
         strict = FrameCache.STRICT
         if strict:                                                 # --cache-only: 검증 모델의 이미지 특징 추출기는 안 불러옴
             import verifier as V
             V.Embedder = lambda: None
-        self.ear = EarDetector(verify=True, finger_conf=R.FINGER_CONF, fingers=not strict)
+        self.ear = EarDetector(verify=True, finger_conf=R.FINGER_CONF, fingers=fingers and not strict)
         self.cf = None
         suf = "" if R.FINGER_CONF == 0.3 else "_c" + str(R.FINGER_CONF).replace(".", "")
-        if self.ear.finder is not None or strict:
+        if (self.ear.finder is not None or strict) and not live:   # 실시간은 프레임 번호가 영상과 무관 → 캐시 안 씀
             self.cf = R.CachedFinder(self.ear.finder or _StrictFinder(),
                                      R.EVAL / "cache" / f"{name}_{R.POSE.stem}_{R.IMGSZ}_s{stride}_fingers{suf}.pkl")
             self.ear.finder = self.cf
         self.vc = None
-        if self.ear.verifier is not None:
+        if self.ear.verifier is not None and not live:
             th = f"{self.ear.verifier.threshold:.2f}".replace(".", "")
             self.vc = _VerifyCache(self.ear.verifier, paths.MAIN / "cache" / "cj_verify" / f"{name}_s{stride}_c{suf}_th{th}.pkl")
             self.ear.verifier = self.vc

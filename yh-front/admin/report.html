@@ -64,7 +64,7 @@
        행은 8개까지 보임: 8행 × 40 + 행 사이 구분선 7 = 327 (머리글 바로 아래 구분선은 없음)
        가로 스크롤바가 생기면 그 높이(--sbh)만큼 더해서 8행이 그대로 보이게 함 */
     .log-table {
-      --tw: 1380px; /* 표 내용 최소 폭: 이보다 좁으면 가로 스크롤 */
+      --tw: 1120px; /* 표 내용 최소 폭: 이보다 좁으면 가로 스크롤 */
       overflow: hidden;
     }
 
@@ -103,8 +103,8 @@
     .log-table .thead > div,
     .log-table .tr > div {
       display: grid;
-      grid-template-columns: 64px 40px 72px 92px repeat(12, minmax(56px, 1fr)) 64px; /* 이름 한글 5자 · 수험번호 10자리까지 */
-      column-gap: 8px;
+      grid-template-columns: 64px 40px minmax(72px, 1fr) minmax(92px, 1fr) 87px 61px 61px 52px 65px 94px 94px 64px 132px; /* 행동 7칸: 머리글 글자 폭(77·51·51·42·55·84·84) + 같은 여백 → 한 줄, 글자 사이 간격이 모두 같음. 남는 폭은 이름·수험번호 칸이 가져감 */ /* 이름 한글 5자 · 수험번호 10자리까지 */
+      column-gap: 6px;
       align-items: center;
       padding: 11px 22px;
       text-align: center;
@@ -124,10 +124,25 @@
 
     .log-table .thead > div {
       font-size: 12px;
+      line-height: 15px;
     }
+
+
 
     .log-table .tr {
       flex-shrink: 0;
+    }
+
+    /* 확인필요 / 이상없음: 성적·검토 대상의 '포함/제외' 배지와 같은 방식 (눌러서 바꿈, 감독관 화면과 같은 값) */
+    .log-flag {
+      justify-self: center;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .log-flag:hover {
+      filter: brightness(0.96);
     }
 
     .log-rows > .divider:first-child {
@@ -591,12 +606,8 @@
                   <span>오른쪽 귀</span>
                   <span>몸 기울기 변화</span>
                   <span>손목 책상 위 X</span>
-                  <span>쪽지</span>
-                  <span>물건 건네기</span>
-                  <span>휴대폰</span>
-                  <span>종료 후 작성</span>
-                  <span>손 내리고 숙임</span>
                   <span>누적 점수</span>
+                  <span>확인</span>
                 </div>
               </div>
               <div class="log-rows" data-log-rows></div><!-- 행은 admin.js(renderLog) 가 채움 -->
