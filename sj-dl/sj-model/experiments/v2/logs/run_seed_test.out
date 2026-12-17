@@ -1,0 +1,7 @@
+## N20_convnext_ft_s5_crop224_r4_seed7
+test_new                                 acc=0.5195 macroF1=0.4913 wF1=0.5522 FPR=0.456 FNR=0.174
+test_old                                 acc=0.9431 macroF1=0.9272 wF1=0.9432 FPR=0.107 FNR=0.009
+## N21_vit_ft_s5_crop224_r4_seed7
+test_new                                 acc=0.3442 macroF1=0.3463 wF1=0.3322 FPR=0.647 FNR=0.384
+test_old                                 acc=0.8787 macroF1=0.8504 wF1=0.8748 FPR=0.147 FNR=0.073
+DONE

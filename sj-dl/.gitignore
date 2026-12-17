@@ -1,0 +1,51 @@
+# 영상: 직접 촬영본을 포함해 어떤 영상도 올리지 않는다
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.m4v
+# 이미지: 영상에서 뽑은 프레임 · 크롭 · 검수 시트에 얼굴이 보인다
+*.jpg
+*.jpeg
+*.png
+*.JPG
+*.PNG
+*.webp
+*.heic
+# 데이터 본체 (명세 · 라벨 · 분할 CSV 만 올린다)
+sj-model/sj-data/raw/
+sj-model/sj-data/images/
+sj-model/sj-data/videos/
+sj-model/sj-data/processed/
+sj-model/sj-data/labels/reviews/excluded_images/
+sj-model/sj-data/independent_eval/images/
+sj-model/sj-data/independent_eval/videos/
+# 참가자 이름이 들어 있는 파일
+**/students.csv
+**/eval_set/
+**/Independent Evaluation Set.py
+# 가중치 · 예측값 (GitHub 파일당 100MB 제한)
+sj-model/weights/**
+!sj-model/weights/final/
+!sj-model/weights/final/final_model.json
+*.pt
+*.pth
+*.npy
+# 예외: 최종 모델 가중치 (100MB 가 넘는 파일은 조각으로 나눠 올린다)
+!sj-model/weights/final/vit_s_384.pt
+!sj-model/weights/final/convnext_t_384.pt.part_*
+sj-model/reports/gradcam/
+# 미사용 보관 파일
+sj-model/archive/unused/
+# 환경 · 자동 생성
+.venv/
+__pycache__/
+.DS_Store
+webcam/logs/
+webcam/saved_frames/
+# 인물 사진이 문서 안에 들어 있는 보고서
+new_data_experiment_report.html
+# Roboflow 원본 (이동 전 위치)
+*.yolov8*/

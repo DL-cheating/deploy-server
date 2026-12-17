@@ -1,0 +1,12 @@
+[E09_v_384_t1] train=[2003, 873, 701, 771, 982] (new x4, extra=-) view=person img=384 up=None loss=ce balance=none seed=42
+  init: {'full': 'all', 'pos_embed_resampled': True}
+       val_t1 recall=[0.98, 0.0, 0.0, 0.0, None] fpr=0.018
+  ep01 loss=0.8114 | new f1=0.4830 fpr=0.651 fnr=0.204 | old f1=0.8973 (408s)
+       val_t1 recall=[0.99, 0.0, 0.0, 0.0, None] fpr=0.013
+  ep02 loss=0.1964 | new f1=0.4655 fpr=0.524 fnr=0.370 | old f1=0.9115 (790s)
+       val_t1 recall=[0.97, 0.15, 0.0, 0.0, None] fpr=0.028
+  ep03 loss=0.1161 | new f1=0.4300 fpr=0.730 fnr=0.111 | old f1=0.8788 (1164s)
+       val_t1 recall=[0.98, 0.0, 0.0, 0.0, None] fpr=0.015
+  ep04 loss=0.0709 | new f1=0.5527 fpr=0.238 fnr=0.389 | old f1=0.9068 (1539s)
+       val_t1 recall=[0.98, 0.0, 0.0, 0.0, None] fpr=0.015
+  ep05 loss=0.0375 | new f1=0.4751 fpr=0.667 fnr=0.204 | old f1=0.9185 (1911s)

@@ -1,0 +1,2 @@
+[E09b_c_384_t1v2] train=[2008, 781, 701, 771, 982] (new x4, extra=-) view=person img=384 up=None loss=ce balance=none seed=42
+  init: {'full': 182, 'partial_head': 0, 'skipped': 0, 'from_names': ['normal', 'note', 'passing', 'looking_around', 'phone_use']}

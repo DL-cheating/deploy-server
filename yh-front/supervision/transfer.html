@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>데이터 전송</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="transfer">
+  <main class="stage transfer" id="stage" data-status="ready">
+    <section class="transfer__panel">
+      <div class="transfer__top">
+        <h1 class="title">시험 종료 후, 데이터를 전송해주세요</h1>
+
+        <div class="transfer__progress">
+          <div class="transfer__status">
+            <div class="transfer__head">
+              <div class="transfer__desc">
+                <div class="transfer__icon">
+                  <img src="../icon/cloud-upload-3d.png" alt="" />
+                </div>
+                <div class="transfer__text">
+                  <p class="transfer__label" id="label">시험 데이터 전송 전</p>
+                  <p class="transfer__sub" id="sub">녹화 영상과 운영 로그를 서버로 전송해주세요.</p>
+                </div>
+              </div>
+              <p class="transfer__percent" id="percent">0&nbsp;%</p>
+            </div>
+
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+              <div class="progress__fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="transfer__meta">
+            <div class="transfer__meta-item transfer__meta-item--muted">
+              <span id="meta-state">전송 대기</span>
+              <span id="meta-size"></span>
+            </div>
+            <div class="transfer__meta-item">
+              <span class="transfer__meta-key" id="meta-key">예상 소요</span>
+              <span id="meta-value"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transfer__actions">
+        <!-- 전송 전: 새로고침(서버 연결 다시 확인) + 데이터 전송 -->
+        <button type="button" class="btn" id="refresh-btn" data-show="ready">
+          <img class="btn__icon" id="refresh-icon" src="../icon/refresh-white.png" alt="" />
+          전송 상태 새로고침
+        </button>
+        <button type="button" class="btn btn--primary" id="send-btn" data-show="ready">
+          <img class="btn__icon" src="../icon/upload-cloud.svg" alt="" />
+          데이터 전송
+        </button>
+        <!-- 전송 시작 후: 감독 종료만 (전송 완료 전에는 비활성) -->
+        <button type="button" class="btn" id="end-btn" data-show="after">
+          <img class="btn__icon" src="../icon/engineer.png" alt="" />
+          감독 종료
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

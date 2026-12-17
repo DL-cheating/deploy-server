@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>감독관 명단 및 코드 발급</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .sv-body {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-height: 434px;
+    }
+
+    .sv-table .thead,
+    .sv-table .tr {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+    }
+
+    .sv-table .thead {
+      height: 36px;
+    }
+
+    /* 감독관이 늘어나도 화면 안에서: 표 안에서 세로 스크롤 */
+    .sv-table {
+      max-height: 189px; /* 머리 36 + 4행 × 38 + 여유 1 */
+      overflow-y: auto;
+    }
+
+    .sv-table .thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    html[data-mode="mobile"] .sv-table {
+      max-height: none;
+    }
+
+    /* 명단 수정: 입력칸 / 성별 버튼 */
+    .sv-input {
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 6px;
+      border: 1px solid #d7d7d7;
+      border-radius: 6px;
+      background: #fefefe;
+      font: inherit;
+      font-size: 13px;
+      color: #000;
+      text-align: center;
+    }
+
+    .sv-input:focus {
+      border-color: #3a77e8;
+      outline: none;
+    }
+
+    .sv-input.is-invalid {
+      border-color: #c13332;
+    }
+
+    .sv-error {
+      font-size: 12px;
+      line-height: 17px;
+      color: #c13332;
+    }
+
+    .sv-error[hidden] {
+      display: none;
+    }
+
+    .sv-gender {
+      cursor: pointer;
+    }
+
+    .sv-delete {
+      height: 28px;
+      padding: 0 12px;
+      border-color: #e6a5a5;
+      color: #c13332;
+    }
+
+    .sv-table .tr {
+      height: 38px;
+      border-top: 1px solid #e8eaed;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .w48 { width: 48px; }
+    .w90 { width: 90px; }
+    .w92 { width: 92px; }
+    .w100 { width: 100px; }
+    .w112 { width: 112px; }
+    .w116 { width: 116px; }
+    .w160 { width: 160px; }
+
+    .code {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code button img {
+      width: 16px;
+      height: 16px;
+    }
+
+    .center {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reissue {
+      height: 28px;
+      padding: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="exams"></aside>
+
+    <main class="screen">
+      <div class="screen__body">
+        <a class="back" href="exams.html"><img src="../icon/chevron-left.svg" alt="" />시험 목록</a>
+
+        <div class="stack-15">
+          <h1 class="page-title">감독관 명단 및 코드 발급</h1>
+
+          <div class="sv-body">
+            <div class="card card--r9 target">
+              <div class="target__info">
+                <p class="target__title" data-exam-field="title"></p>
+                <p class="muted-12" data-exam-field="summary"></p>
+              </div>
+              <span class="badge badge--navy" data-exam-field="roomSeats"></span>
+            </div>
+
+            <section class="card card--r9 upload">
+              <div class="row-between">
+                <h2 class="section-title">명단 파일 업로드</h2>
+              </div>
+              <div class="upload__file">
+                <div class="upload__name">
+                  <p class="target__title" data-exam-field="svFile"></p>
+                  <p class="muted-12">지원 형식: XLSX, CSV</p>
+                </div>
+                <label class="btn btn--h34 btn--muted" style="cursor: pointer">
+                  <img src="../icon/upload-slate.svg" alt="" />파일 업로드
+                  <input type="file" accept=".xlsx,.csv" hidden />
+                </label>
+              </div>
+            </section>
+
+            <section style="display: flex; flex-direction: column; gap: 8px">
+              <div class="row-between">
+                <div style="display: flex; align-items: flex-end; gap: 10px; white-space: nowrap">
+                  <h2 class="section-title">감독관 명단</h2>
+                  <p class="muted-12" data-exam-field="svSummary"></p>
+                  <p class="sv-error" data-sv-error role="alert" hidden></p>
+                </div>
+                <div class="actions__group">
+                  <button class="btn btn--h34 btn--muted" type="button" data-sv-edit>명단 수정</button>
+                  <button class="btn btn--h34 btn--muted pre" type="button" data-sv-add>+  감독관 추가</button>
+                </div>
+              </div>
+
+              <div class="table sv-table">
+                <div class="thead">
+                  <span class="cell w48">NO.</span>
+                  <span class="cell-c w90">배정 수험실</span>
+                  <span class="cell-c w90">이름</span>
+                  <span class="cell-c w160">휴대전화</span>
+                  <span class="cell-c w90">성별</span>
+                  <span class="cell-c w116">인증코드</span>
+                  <span class="cell-c w112">발급 상태</span>
+                  <span class="cell-c w100">관리</span>
+                </div>
+                <!-- 행: dummy/code/codes.json (+ 관리자가 고친 명단) 으로 채움 (admin.js renderSupervisors) -->
+              </div>
+            </section>
+          </div>
+
+          <div class="actions">
+            <p class="muted-13">발급된 코드는 배정된 감독관에게만 전달하세요.</p>
+            <button class="btn btn--h40 btn--primary" type="button">인증코드 전송</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

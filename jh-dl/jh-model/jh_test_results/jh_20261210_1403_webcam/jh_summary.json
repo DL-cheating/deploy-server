@@ -1,0 +1,75 @@
+{
+  "start": "2026-12-10 14:03:15",
+  "duration_sec": 108.3,
+  "source": "0",
+  "seats": [
+    {
+      "seat_id": "S1",
+      "exam_no": "",
+      "name": "",
+      "absent": 0,
+      "absent_count": 0,
+      "absent_sec": 0.0,
+      "wrist_off_count": 0,
+      "wrist_off_sec": 0.0,
+      "touch_count": 4,
+      "touch_sec": 25.2,
+      "objects_sec": {
+        "exam_paper": 35.1,
+        "pen": 46.8,
+        "correction_tape": 0.0
+      }
+    },
+    {
+      "seat_id": "S2",
+      "exam_no": "",
+      "name": "",
+      "absent": 0,
+      "absent_count": 0,
+      "absent_sec": 0.0,
+      "wrist_off_count": 0,
+      "wrist_off_sec": 0.0,
+      "touch_count": 0,
+      "touch_sec": 0.0,
+      "objects_sec": {
+        "exam_paper": 0.0,
+        "pen": 0.0,
+        "correction_tape": 0.0
+      }
+    },
+    {
+      "seat_id": "S3",
+      "exam_no": "",
+      "name": "",
+      "absent": 1,
+      "absent_count": 1,
+      "absent_sec": 108.1,
+      "wrist_off_count": 0,
+      "wrist_off_sec": 0.0,
+      "touch_count": 0,
+      "touch_sec": 0.0,
+      "objects_sec": {
+        "exam_paper": 0.0,
+        "pen": 0.0,
+        "correction_tape": 0.0
+      }
+    },
+    {
+      "seat_id": "S4",
+      "exam_no": "",
+      "name": "",
+      "absent": 1,
+      "absent_count": 1,
+      "absent_sec": 108.1,
+      "wrist_off_count": 0,
+      "wrist_off_sec": 0.0,
+      "touch_count": 0,
+      "touch_sec": 0.0,
+      "objects_sec": {
+        "exam_paper": 0.0,
+        "pen": 0.0,
+        "correction_tape": 0.0
+      }
+    }
+  ]
+}

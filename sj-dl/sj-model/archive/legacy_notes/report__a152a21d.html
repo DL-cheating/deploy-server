@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시험 응시자 행동 인식 — 모델별 단계 누적 학습 성능 평가</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --muted: #c9c9c9; --muted-hover: #8a8a8a;
+  --good: #006c10; --critical: #dc3c3d; --warning-bg: #fff6e5; --warning-ink: #6b4a00;
+  --chip: #f1f1f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --muted: #474747; --muted-hover: #8f8f8f;
+    --good: #53c556; --critical: #eb6263; --warning-bg: #2b2210; --warning-ink: #f2c66b;
+    --chip: #262626;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --muted: #474747; --muted-hover: #8f8f8f;
+  --good: #53c556; --critical: #eb6263; --warning-bg: #2b2210; --warning-ink: #f2c66b;
+  --chip: #262626;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15px; line-height: 1.6; }
+main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; font-weight: 650; }
+h2 { font-size: 19px; margin: 48px 0 6px; font-weight: 650; }
+h3 { font-size: 15px; margin: 0 0 4px; font-weight: 650; }
+p { margin: 6px 0; }
+.sub { color: var(--text-secondary); }
+.small { font-size: 13px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-top: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 13px; }
+.tile .value { font-size: 26px; font-weight: 600; line-height: 1.25; margin-top: 2px; }
+.tile .note { color: var(--text-secondary); font-size: 12.5px; }
+.banner { display: flex; gap: 12px; align-items: flex-start; background: var(--warning-bg); color: var(--warning-ink);
+  border-radius: 12px; padding: 14px 16px; margin-top: 16px; border: 1px solid var(--border); }
+.banner .icon { flex: none; width: 22px; height: 22px; }
+.banner strong { color: inherit; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
+th:first-child, td:first-child { text-align: left; }
+td.txt, th.txt { text-align: left; white-space: normal; }
+.tablewrap { overflow-x: auto; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.seg { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.seg[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.seg:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 2px 0 6px; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .line { width: 18px; height: 2px; border-radius: 2px; display: inline-block; }
+svg text { font-family: inherit; }
+.heatgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.heat td { text-align: center; padding: 6px 4px; border-bottom: 2px solid var(--surface-1); border-right: 2px solid var(--surface-1); font-size: 12.5px; }
+.heat td:first-child { text-align: left; border-right: none; color: var(--text-primary); background: transparent !important; padding-right: 8px; }
+.heat th { text-align: center; }
+.heat th:first-child { text-align: left; }
+.scale { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.scale .bar { flex: 1; height: 8px; border-radius: 4px; }
+.grade { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--text-primary); }
+.grade .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+details { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+summary .sub { font-weight: 400; }
+.tooltip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); opacity: 0; transition: opacity .08s; max-width: 280px; }
+.tooltip .row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tooltip .row.hl { font-weight: 650; }
+.tooltip .sw { display: inline-block; width: 10px; height: 2px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } .heatgrid, .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>모델별 단계 누적 학습 성능 평가</h1>
+  <p class="sub">이미지 기반 시험 응시자 행동 인식 · 9개 모델 × 5단계 · 검증(val) 데이터 기준 · 작성일 2026-12-10</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="banner" role="note">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2zm0 6 1 0 .4 7h-2.8L11 8h1zm0 9.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg>
+    <div><strong>주의 — 아래 수치는 학습 데이터와 같은 출처에서 나온 검증 데이터 기준입니다.</strong>
+    학습에 쓰지 않은 외부 영상(다른 교실, 약 3m 거리, 새로운 인물 8명)에서는 9개 모델 모두 정상 클립을 정상으로 인식하지 못했습니다(0%).
+    실제 웹캠 환경 성능은 이 보고서의 수치보다 크게 낮을 가능성이 높으며, 다음 개선 단계의 최우선 과제입니다. (8절 참고)</div>
+  </div>
+
+  <h2>1. 평가 기준</h2>
+  <div class="two">
+    <div class="card">
+      <h3>지표 정의</h3>
+      <ul class="small">
+        <li><b>정확도</b> = 전체 검증 이미지 중 행동을 정확히 맞힌 비율 (경고 행동끼리 헷갈린 것도 오답).</li>
+        <li><b>오탐률</b> = 정상 이미지를 경고 행동(쪽지·건네기·두리번·휴대폰)으로 판단한 비율. <span class="sub">낮을수록 좋음</span></li>
+        <li><b>미탐률</b> = 경고 행동 이미지를 정상으로 놓친 비율. <span class="sub">낮을수록 좋음</span></li>
+        <li><b>종합 순위</b> = 5개 단계 × 3개 지표(정확도·오탐률·미탐률) 각각의 순위(1~9위)를 평균한 값. <span class="sub">낮을수록 좋음</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>학습 방식과 데이터</h3>
+      <ul class="small">
+        <li>각 모델을 1단계부터 순서대로 학습. 2단계부터는 <b>같은 모델의 이전 단계 가중치에서 시작</b>해 새 행동을 추가하고, 지금까지 쌓인 모든 행동 데이터로 다시 학습.</li>
+        <li>모든 모델·단계에 동일 설정: 224px, 비율 유지 패딩, 강한 증강, 12 epoch (SimpleCNN 25 epoch), seed 42.</li>
+        <li>데이터는 중복·유사 이미지를 그룹으로 묶어 train/val/test 로 나눔 (누수 방지). test 는 최종 평가용으로 아직 사용하지 않음.</li>
+      </ul>
+      <div class="tablewrap"><table id="stageTable"></table></div>
+    </div>
+  </div>
+
+  <h2>2. 단계별 추이</h2>
+  <p class="sub small">상위 2개 모델은 색, 나머지 7개 모델은 회색. 선 위에 마우스를 올리면 해당 단계의 전체 모델 값이 보입니다.</p>
+  <div class="card">
+    <div class="controls" role="group" aria-label="지표 선택" id="metricBtns"></div>
+    <div class="legend" id="lineLegend"></div>
+    <div id="lineChart"></div>
+  </div>
+
+  <h2>3. 모델 × 단계 한눈에 보기</h2>
+  <p class="sub small">색이 진할수록 값이 큽니다. 정확도는 진할수록 좋고, 오탐률·미탐률은 진할수록 나쁩니다. 각 칸에 마우스를 올리면 장수가 보입니다.</p>
+  <div class="heatgrid">
+    <div class="card"><h3>정확도</h3><div id="heatAcc"></div></div>
+    <div class="card"><h3>오탐률 (정상 → 경고)</h3><div id="heatFpr"></div></div>
+    <div class="card"><h3>미탐률 (경고 → 정상)</h3><div id="heatFnr"></div></div>
+  </div>
+
+  <h2>4. 종합 성능 평가</h2>
+  <p class="sub small">종합 순위 오름차순. 5단계 값은 5개 행동을 모두 학습한 최종 상태입니다. 추론 시간은 Apple M1 Pro GPU(MPS), 이미지 1장 기준.</p>
+  <div class="card tablewrap"><table id="overall"></table></div>
+
+  <h2>5. 모델별 평가</h2>
+  <div id="verdicts"></div>
+
+  <h2>6. 단계별 상세 결과</h2>
+  <p class="sub small">단계를 펼치면 행동별 F1 과 오탐·미탐 장수를 볼 수 있습니다.</p>
+  <div id="stageDetails"></div>
+
+  <h2>7. 단계별로 관찰된 점</h2>
+  <div class="card">
+    <ul>
+      <li><b>1단계 (정상 vs 의심)</b> — 사전학습이 결정적. 사전학습 없는 SimpleCNN 은 오탐률 57.9%. 대규모(21k/22k) 사전학습 모델 ConvNeXt-T·ViT-S 가 가장 우수.</li>
+      <li><b>2단계 (+쪽지)</b> — 클래스가 2개뿐이고 1단계에서 쪽지를 이미 '의심'으로 학습해 쉬운 문제. 상위 모델 차이가 이미지 1~2장 수준이라 순위 신뢰도 낮음.</li>
+      <li><b>3단계 (+건네기)</b> — 정상을 건네기로 판단하는 오류가 늘어남. 건네기 데이터에 필기만 하는 것처럼 보이는 프레임(라벨 노이즈)이 섞여 있음.</li>
+      <li><b>4단계 (+두리번)</b> — 전 모델 크게 하락. 원인은 거의 전부 <b>정상 ↔ 두리번 상호 혼동</b>. 같은 영상 클립 프레임이 두 클래스에 나뉘어 있고, 고개 회전 정도가 연속적이라 경계가 모호. 쪽지·건네기 성능은 유지되어 이전 행동을 잊지는 않음.</li>
+      <li><b>5단계 (+휴대폰)</b> — 휴대폰 F1 이 대부분 모델에서 약 1.0. 휴대폰 이미지만 다른 데이터셋(Roboflow)에서 와서 행동이 아니라 <b>사진 출처</b>를 구분했을 가능성이 높음 (외부 영상 휴대폰 클립 정답률 0~1.6%).</li>
+    </ul>
+  </div>
+
+  <h2>8. 외부 영상 진단 (새로운 환경 일반화)</h2>
+  <div class="card">
+    <p>학습에 쓰지 않은 영상 37개(다른 교실, Canon 70D, 약 3m 거리, 피험자 8명)에서 사람을 검출해 자른 이미지로 확인했습니다. 라벨은 클립 단위이며 모델 선정에는 사용하지 않은 진단용입니다.</p>
+    <div class="tablewrap"><table id="videoTable"></table></div>
+    <p class="small sub" style="margin-top:10px">같은 크롭을 학습 이미지처럼 상반신 위주로 다시 잘라 넣으면 예측이 쪽지 → 휴대폰으로 크게 바뀌지만 정상은 여전히 0% → 모델이 행동보다 <b>사진의 스타일·출처(프레이밍, 촬영 거리, 데이터셋 특성)</b>에 의존하고 있음.</p>
+  </div>
+
+  <h2>9. 결론과 다음 단계</h2>
+  <div class="card">
+    <ul>
+      <li><b>최종 선정: ConvNeXt-T</b> — 종합 순위 1위(평균 2.2위), 5단계 정확도·미탐률 1위, 단계가 바뀌어도 가장 꾸준함.</li>
+      <li><b>보조 후보: ViT-S</b> — 종합 2위, 5단계 오탐률 최저(13.2%). ConvNeXt-T 와 차이가 작아 앙상블 후보.</li>
+      <li><b>경량 후보: MobileNetV3-L</b> — 4.2M 파라미터·0.22 GMACs 로 가장 가볍고, 5단계 오탐률 3번째로 낮음.</li>
+      <li><b>다음 단계 (우선순위)</b>: ① 학습·웹캠 이미지를 같은 사람 검출기와 같은 여백으로 잘라 프레이밍 통일 → ② 외부 영상 프레임 일부를 인물 단위로 나눠 학습에 추가 → ③ 자세(키포인트) 기반 모델 결합 → ④ 정상↔두리번 경계 개선, 건네기 라벨 정리 → ⑤ test 최종 평가 (1회).</li>
+    </ul>
+  </div>
+  <p class="small sub" style="margin-top:24px">출처: <span class="kbd">sj-model/models/s{단계}_{모델}/metrics.json</span>, <span class="kbd">models/stage5_comparison.json</span> · 실험 기록 전체는 <span class="kbd">sj-model/notes.md</span></p>
+</main>
+<div class="tooltip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const D = __DATA__;
+const STAGES = ["1단계", "2단계", "3단계", "4단계", "5단계"];
+const STAGE_DESC = D.stages.map(s => s.desc);
+const CLASS_KO = { normal: "정상", suspicious: "의심", note: "쪽지", passing: "건네기", looking_around: "두리번", phone_use: "휴대폰" };
+const HL = { convnext_t: "--series-1", vit_s: "--series-2" };
+const models = D.models.slice().sort((a, b) => a.rank_all - b.rank_all);
+const byKey = Object.fromEntries(D.models.map(m => [m.key, m]));
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+const isDark = () => css("--surface-1").toLowerCase() === "#191919";
+const pct = (x, d = 1) => (x * 100).toFixed(d) + "%";
+const tip = document.getElementById("tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+
+/* ---------- tiles ---------- */
+(function tiles() {
+  const c = byKey.convnext_t, s5 = c.stages[4];
+  const t = [
+    ["종합 1위 모델", "ConvNeXt-T", `종합 순위 평균 ${c.rank_all}위 (9개 중)`],
+    ["5단계 정확도", pct(s5.acc), `검증 ${s5.n}장 · 5개 단계 평균 ${pct(c.mean_acc)}`],
+    ["5단계 오탐률", pct(s5.fpr), `정상 ${s5.n_normal}장 중 ${s5.fp}장을 경고로 판단`],
+    ["5단계 미탐률", pct(s5.fnr), `경고 ${s5.n_warn}장 중 ${s5.fn}장을 정상으로 놓침`],
+  ];
+  document.getElementById("tiles").innerHTML = t.map(([l, v, n]) =>
+    `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
+})();
+
+/* ---------- stage table ---------- */
+(function stageTable() {
+  const m = D.models[0];
+  let h = "<tr><th>단계</th><th class='txt'>학습 행동</th><th>검증 장수</th><th>정상</th><th>경고</th></tr>";
+  m.stages.forEach((s, i) => { h += `<tr><td>${STAGES[i]}</td><td class="txt">${STAGE_DESC[i]}</td><td>${s.n}</td><td>${s.n_normal}</td><td>${s.n_warn}</td></tr>`; });
+  document.getElementById("stageTable").innerHTML = h;
+})();
+
+/* ---------- line chart ---------- */
+const METRICS = {
+  acc: { label: "정확도", better: "높을수록 좋음" },
+  fpr: { label: "오탐률", better: "낮을수록 좋음" },
+  fnr: { label: "미탐률", better: "낮을수록 좋음" },
+};
+let curMetric = "acc";
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= step0);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, out = [];
+  for (let v = a; v <= b + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function drawLine() {
+  const W = 1000, H = 360, m = { l: 56, r: 128, t: 16, b: 52 };
+  const vals = D.models.flatMap(md => md.stages.map(s => s[curMetric]));
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (curMetric === "acc") { lo = Math.max(0, lo - 0.02); hi = Math.min(1, hi + 0.01); } else { lo = 0; hi = hi * 1.08; }
+  const ticks = niceTicks(lo, hi); lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const x = i => m.l + (W - m.l - m.r) * i / 4;
+  const y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="단계별 ${METRICS[curMetric].label} 추이">`;
+  ticks.forEach(t => {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/>`;
+    s += `<text x="${m.l - 10}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--text-secondary)" style="font-variant-numeric:tabular-nums">${(t * 100).toFixed(t * 100 % 1 ? 1 : 0)}%</text>`;
+  });
+  STAGES.forEach((st, i) => {
+    s += `<text x="${x(i)}" y="${H - m.b + 22}" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">${st}</text>`;
+    s += `<text x="${x(i)}" y="${H - m.b + 38}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${["정상 vs 의심", "+쪽지", "+건네기", "+두리번", "+휴대폰"][i]}</text>`;
+  });
+  s += `<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)" stroke-width="1" opacity="0"/>`;
+  const order = D.models.slice().sort((a, b) => (HL[a.key] ? 1 : 0) - (HL[b.key] ? 1 : 0));
+  order.forEach(md => {
+    const pts = md.stages.map((st, i) => `${x(i)},${y(st[curMetric])}`).join(" ");
+    const col = HL[md.key] ? `var(${HL[md.key]})` : "var(--muted)";
+    s += `<polyline class="ln" data-k="${md.key}" points="${pts}" fill="none" stroke="${col}" stroke-width="${HL[md.key] ? 2 : 1.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (HL[md.key]) md.stages.forEach((st, i) => {
+      s += `<circle cx="${x(i)}" cy="${y(st[curMetric])}" r="4.5" fill="${col}" stroke="var(--surface-1)" stroke-width="2"/>`;
+    });
+  });
+  // direct end labels for highlighted series (with collision handling)
+  const ends = ["convnext_t", "vit_s"].map(k => ({ k, v: byKey[k].stages[4][curMetric], yy: y(byKey[k].stages[4][curMetric]) }));
+  ends.sort((a, b) => a.yy - b.yy);
+  const lab = ends.map(e => ({ ...e, ly: e.yy }));
+  if (lab[1].ly - lab[0].ly < 16) { const mid = (lab[0].ly + lab[1].ly) / 2; lab[0].ly = mid - 9; lab[1].ly = mid + 9; }
+  lab.forEach(e => {
+    const lx = x(4) + 14;
+    if (Math.abs(e.ly - e.yy) > 1) s += `<line x1="${x(4) + 6}" y1="${e.yy}" x2="${lx - 2}" y2="${e.ly}" stroke="var(--axis)" stroke-width="1"/>`;
+    s += `<text x="${lx}" y="${e.ly + 4}" font-size="12.5" fill="var(--text-primary)">${byKey[e.k].name} ${pct(e.v)}</text>`;
+  });
+  s += `<rect id="hit" x="${m.l - 30}" y="${m.t}" width="${W - m.l - m.r + 60}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  s += `</svg>`;
+  const box = document.getElementById("lineChart");
+  box.innerHTML = s;
+  const svg = box.querySelector("svg"), xh = svg.querySelector("#xh"), hit = svg.querySelector("#hit");
+  function onMove(ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(4, Math.round((p.x - m.l) / ((W - m.l - m.r) / 4))));
+    // nearest line to cursor at this stage
+    let near = null, best = 1e9;
+    D.models.forEach(md => { const d = Math.abs(y(md.stages[i][curMetric]) - p.y); if (d < best) { best = d; near = md.key; } });
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("opacity", 1);
+    svg.querySelectorAll(".ln").forEach(l => {
+      const k = l.dataset.k;
+      if (!HL[k]) l.setAttribute("stroke", k === near ? "var(--muted-hover)" : "var(--muted)");
+      l.setAttribute("stroke-width", k === near ? 2.5 : (HL[k] ? 2 : 1.5));
+    });
+    const asc = curMetric !== "acc";
+    const rows = D.models.slice().sort((a, b) => asc ? a.stages[i][curMetric] - b.stages[i][curMetric] : b.stages[i][curMetric] - a.stages[i][curMetric]);
+    let h = `<b>${STAGES[i]}</b> <span style="color:var(--text-secondary)">${STAGE_DESC[i]} · ${METRICS[curMetric].label} (${METRICS[curMetric].better})</span>`;
+    rows.forEach(md => {
+      const col = HL[md.key] ? `var(${HL[md.key]})` : "var(--muted-hover)";
+      h += `<div class="row ${md.key === near ? "hl" : ""}"><span><span class="sw" style="background:${col}"></span>${md.name}</span><span>${pct(md.stages[i][curMetric])}</span></div>`;
+    });
+    showTip(h, ev);
+  }
+  hit.addEventListener("mousemove", onMove);
+  hit.addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("opacity", 0); drawLine(); });
+}
+(function lineControls() {
+  const btns = document.getElementById("metricBtns");
+  btns.innerHTML = Object.entries(METRICS).map(([k, v]) => `<button class="seg" data-m="${k}" aria-pressed="${k === curMetric}">${v.label}</button>`).join("");
+  btns.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    curMetric = b.dataset.m;
+    btns.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === curMetric));
+    drawLine();
+  });
+  document.getElementById("lineLegend").innerHTML =
+    `<span class="key"><span class="line" style="background:var(--series-1)"></span>ConvNeXt-T</span>` +
+    `<span class="key"><span class="line" style="background:var(--series-2)"></span>ViT-S</span>` +
+    `<span class="key"><span class="line" style="background:var(--muted)"></span>그 외 7개 모델</span>`;
+  drawLine();
+})();
+
+/* ---------- heatmaps (sequential, one hue each) ---------- */
+const BLUE = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"];
+const ORANGE = ["#fde9dd", "#fcd8c3", "#fbc6a8", "#f9b28b", "#f79c6c", "#f5864d", "#f47230", "#e3621f", "#cc5418", "#b34713", "#993b10", "#7f300d", "#66260a"];
+function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function lum(h) { const c = hex2rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+function rampColor(ramp, t) {
+  // dark mode: near-zero sits toward the dark surface (selected, not an automatic flip)
+  const r = isDark() ? ramp.slice(3).reverse() : ramp;
+  const i = Math.max(0, Math.min(r.length - 1, Math.round(t * (r.length - 1))));
+  return r[i];
+}
+function drawHeat(id, metric, ramp) {
+  const all = D.models.flatMap(m => m.stages.map(s => s[metric]));
+  const lo = Math.min(...all), hi = Math.max(...all);
+  let h = `<table class="heat"><tr><th>모델</th>${STAGES.map((s, i) => `<th>${i + 1}</th>`).join("")}</tr>`;
+  models.forEach(m => {
+    h += `<tr><td>${m.name}</td>`;
+    m.stages.forEach((s, i) => {
+      const v = s[metric], t = (v - lo) / (hi - lo || 1), bg = rampColor(ramp, t);
+      const ink = lum(bg) > 0.35 ? "#0b0b0b" : "#ffffff";
+      const detail = metric === "acc" ? `정답 ${Math.round(s.acc * s.n)} / ${s.n}장`
+        : metric === "fpr" ? `정상 ${s.n_normal}장 중 ${s.fp}장을 경고로 판단` : `경고 ${s.n_warn}장 중 ${s.fn}장을 정상으로 놓침`;
+      h += `<td style="background:${bg};color:${ink}" data-tip="<b>${m.name} · ${STAGES[i]}</b><br>${METRICS[metric].label} ${pct(v)}<br><span style='color:var(--text-secondary)'>${detail}</span>">${(v * 100).toFixed(1)}</td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</table>`;
+  const r = isDark() ? ramp.slice(3).reverse() : ramp;
+  h += `<div class="scale"><span>${pct(lo)}</span><span class="bar" style="background:linear-gradient(90deg,${r.join(",")})"></span><span>${pct(hi)}</span></div>`;
+  const el = document.getElementById(id); el.innerHTML = h;
+  el.querySelectorAll("td[data-tip]").forEach(td => {
+    td.addEventListener("mousemove", ev => showTip(td.dataset.tip, ev));
+    td.addEventListener("mouseleave", hideTip);
+  });
+}
+function drawHeats() { drawHeat("heatAcc", "acc", BLUE); drawHeat("heatFpr", "fpr", ORANGE); drawHeat("heatFnr", "fnr", ORANGE); }
+drawHeats();
+
+/* ---------- overall table ---------- */
+const VERDICT = {
+  convnext_t: { g: "최종 선정", c: "--series-1", pros: "1·3·4·5단계 정확도 1위, 5개 단계 평균 오탐률·미탐률 최저. 단계가 바뀌어도 가장 꾸준함.", cons: "27.8M 파라미터로 무거운 편이고, 이 장비 CPU 에서는 추론이 느림(GPU 13ms). 5단계 오탐률 17.1% 는 여전히 높음." },
+  vit_s: { g: "보조 후보", c: "--series-2", pros: "5단계 오탐률 13.2% 로 최저, 정확도 2위. ConvNeXt-T 와 차이가 작아 앙상블 후보.", cons: "4단계에서 하락 폭이 큼(정확도 88.1%). 2단계에서 미탐 2장으로 상대적으로 많음." },
+  swin_t: { g: "보류", c: "", pros: "2단계 정확도 공동 1위(96.4%), 5개 단계 평균 정확도 3위.", cons: "단계별 기복이 큼. 5단계 오탐률 36.8% 로 최하위권." },
+  densenet121: { g: "보류", c: "", pros: "5단계 정확도 3위(90.6%), 미탐률이 낮은 편(5개 단계 평균 3.3%).", cons: "오탐률이 높은 편(5단계 30.3%). 정상과 경고 경계가 약함." },
+  resnet18: { g: "보류", c: "", pros: "가볍고 가장 빠른 축(GPU 4.8ms), 2단계 정확도 상위.", cons: "5단계 오탐률 34.2% 로 높음." },
+  resnet50: { g: "보류", c: "", pros: "전 단계 중위권으로 무난하고 미탐률이 낮은 편.", cons: "뚜렷한 강점 없음. 5단계 오탐률 25.0%." },
+  mbv3l: { g: "경량 후보", c: "", pros: "4.2M 파라미터·0.22 GMACs 로 가장 가벼움. 5단계 오탐률 23.7% 로 3번째로 낮음.", cons: "미탐률이 상대적으로 높음(5단계 4.4%). 이 장비 CPU 추론은 느림." },
+  simplecnn: { g: "기준선", c: "", pros: "사전학습 없는 기준선. 2단계(2클래스)에서는 상위권.", cons: "1단계 오탐률 57.9%, 4단계 정확도 79.9% 로 복잡한 단계에서 약함." },
+  effb0: { g: "보류", c: "", pros: "작은 모델(4.0M), AUROC 는 중간 이상.", cons: "종합 최하위. 오탐률이 전 단계에서 높음(평균 27.6%)." },
+};
+(function overall() {
+  let h = `<tr><th>순위</th><th class="txt">모델</th><th class="txt">사전학습</th><th>종합 순위</th><th>평균 정확도</th><th>평균 오탐률</th><th>평균 미탐률</th>
+    <th>5단계 정확도</th><th>5단계 오탐률</th><th>5단계 미탐률</th><th>파라미터</th><th>GPU 추론</th><th>외부 영상 정상 인식</th><th class="txt">평가</th></tr>`;
+  models.forEach((m, i) => {
+    const s5 = m.stages[4], v = VERDICT[m.key];
+    const dot = v.c ? `<span class="dot" style="background:var(${v.c})"></span>` : "";
+    h += `<tr><td>${i + 1}</td><td class="txt"><b>${m.name}</b></td><td class="txt">${m.pretrain}</td><td>${m.rank_all.toFixed(2)}</td>
+      <td>${pct(m.mean_acc)}</td><td>${pct(m.mean_fpr)}</td><td>${pct(m.mean_fnr)}</td>
+      <td>${pct(s5.acc)}</td><td>${pct(s5.fpr)}</td><td>${pct(s5.fnr)}</td>
+      <td>${m.cost.params_m.toFixed(1)}M</td><td>${m.cost.latency_ms_mps.toFixed(1)}ms</td><td>${m.video.normal_as_normal.toFixed(1)}%</td>
+      <td class="txt"><span class="grade">${dot}${v.g}</span></td></tr>`;
+  });
+  document.getElementById("overall").innerHTML = h;
+})();
+
+/* ---------- verdict cards ---------- */
+(function verdicts() {
+  document.getElementById("verdicts").innerHTML = `<div class="heatgrid">` + models.map((m, i) => {
+    const v = VERDICT[m.key], s5 = m.stages[4];
+    const dot = v.c ? `<span class="dot" style="background:var(${v.c})"></span>` : "";
+    return `<div class="card" style="margin-top:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <h3>${i + 1}. ${m.name}</h3><span class="grade">${dot}${v.g}</span></div>
+      <p class="small sub">종합 순위 ${m.rank_all.toFixed(2)} · 5단계 정확도 ${pct(s5.acc)} · 오탐 ${pct(s5.fpr)} · 미탐 ${pct(s5.fnr)}</p>
+      <p class="small"><b>강점</b> ${v.pros}</p><p class="small"><b>약점</b> ${v.cons}</p></div>`;
+  }).join("") + `</div>`;
+})();
+
+/* ---------- stage details ---------- */
+(function details() {
+  let out = "";
+  D.stages.forEach((st, si) => {
+    const cls = st.classes;
+    let h = `<details ${si === 4 ? "open" : ""}><summary>${STAGES[si]} <span class="sub">— ${st.desc} · 검증 ${D.models[0].stages[si].n}장</span></summary><div class="tablewrap"><table>
+      <tr><th>모델</th><th>정확도</th><th>Macro-F1</th><th>AUROC</th><th>오탐률</th><th>오탐 장수</th><th>미탐률</th><th>미탐 장수</th>${cls.map(c => `<th>F1 ${CLASS_KO[c]}</th>`).join("")}<th>최고 epoch</th></tr>`;
+    const rows = D.models.slice().sort((a, b) => b.stages[si].acc - a.stages[si].acc);
+    rows.forEach(m => {
+      const s = m.stages[si];
+      h += `<tr><td>${m.name}</td><td>${pct(s.acc)}</td><td>${s.macro_f1.toFixed(3)}</td><td>${s.auroc.toFixed(3)}</td>
+        <td>${pct(s.fpr)}</td><td>${s.fp}/${s.n_normal}</td><td>${pct(s.fnr)}</td><td>${s.fn}/${s.n_warn}</td>
+        ${cls.map(c => `<td>${(s.per_class[c] ?? 0).toFixed(3)}</td>`).join("")}<td>${s.best_epoch}</td></tr>`;
+    });
+    h += `</table></div></details>`;
+    out += h;
+  });
+  document.getElementById("stageDetails").innerHTML = out;
+})();
+
+/* ---------- video table ---------- */
+(function video() {
+  let h = `<tr><th>모델</th><th>정상 클립 → 정상</th><th>→ 쪽지</th><th>→ 건네기</th><th>→ 두리번</th><th>→ 휴대폰</th></tr>`;
+  models.forEach(m => {
+    const d = m.video.dist_normal_clip;
+    h += `<tr><td>${m.name}</td><td><b>${d.normal.toFixed(1)}%</b></td><td>${d.note.toFixed(1)}%</td><td>${d.passing.toFixed(1)}%</td><td>${d.looking_around.toFixed(1)}%</td><td>${d.phone_use.toFixed(1)}%</td></tr>`;
+  });
+  document.getElementById("videoTable").innerHTML = `<caption class="small sub" style="text-align:left;caption-side:top;padding-bottom:6px">5단계 모델 · 정상 클립(c5) 크롭 326장의 예측 분포</caption>` + h;
+})();
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawLine(); drawHeats(); });
+</script>
+</body>
+</html>

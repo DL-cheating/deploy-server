@@ -1,0 +1,31 @@
+# 파이썬 자동 생성 파일
+__pycache__/
+*.pyc
+
+# 공식 사전학습 가중치 (실행하면 models/ 로 자동 다운로드되므로 올리지 않음)
+# ※ 직접 학습한 leftear_cls.pt, rightear_cls.pt, classes.txt 는 올라감 (팀 병합에 필요)
+**/models/yolo11*-pose.pt
+**/models/yolo11*-cls.pt
+**/models/hand_landmarker.task
+
+# 실행 기록·스냅샷 (얼굴 사진 포함 → 저장소에 올리지 않기)
+**/outputs/
+
+# 학습 데이터·학습 과정 파일 (얼굴 사진, 용량 큼 → 필요하면 팀에 따로 공유)
+**/cj-data/images/
+**/cj-data/yolo/
+**/runs/
+
+# webcam 테스트에서 저장한 프레임
+**/saved_frames/
+
+# OS·에디터
+Thumbs.db
+desktop.ini
+.vscode/
+
+# 채점용 캐시 (자세 인식·손가락 검색 결과, 용량 큼)
+cj-eval/cache/*
+!cj-eval/cache/*_yolo11n-pose_960_s3.pkl
+!cj-eval/cache/*_yolo11n-pose_960_s3_fingers_c02.pkl
+# ↑ main/run_video.py --cache-only 용 (test3·test4·부정행위5인 자세·손가락 캐시, 사진 없음)

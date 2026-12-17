@@ -1,0 +1,929 @@
+{
+ "simplecnn": {
+  "val_macro_f1": 0.8471805786367099,
+  "val_acc": 0.8822115384615384,
+  "val_auroc": 0.9376160990712075,
+  "val_fpr": 0.27631578947368424,
+  "val_fnr": 0.041176470588235294,
+  "per_class_f1": {
+   "normal": 0.759,
+   "note": 0.884,
+   "passing": 0.924,
+   "looking_around": 0.68,
+   "phone_use": 0.99
+  },
+  "cm": [
+   [
+    55,
+    4,
+    2,
+    12,
+    3
+   ],
+   [
+    1,
+    57,
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    4,
+    73,
+    2,
+    0
+   ],
+   [
+    12,
+    3,
+    2,
+    35,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    147
+   ]
+  ],
+  "best_epoch": 20,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 95.3,
+   "passing": 0.4,
+   "looking_around": 0.0,
+   "phone_use": 0.0
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "note": {
+    "normal": 0.0,
+    "note": 95.3,
+    "passing": 4.7,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "passing": {
+    "normal": 3.9,
+    "note": 95.7,
+    "passing": 0.4,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.0,
+    "note": 92.6,
+    "passing": 7.4,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   }
+  },
+  "cost": {
+   "params_m": 3.388517,
+   "gmacs": 3.020195712,
+   "latency_ms_mps": 4.461832999368198,
+   "latency_ms_cpu": 13.005374989006668
+  }
+ },
+ "resnet18": {
+  "val_macro_f1": 0.8494697294214818,
+  "val_acc": 0.8774038461538461,
+  "val_auroc": 0.9455882352941176,
+  "val_fpr": 0.34210526315789475,
+  "val_fnr": 0.03529411764705882,
+  "per_class_f1": {
+   "normal": 0.725,
+   "note": 0.951,
+   "passing": 0.938,
+   "looking_around": 0.661,
+   "phone_use": 0.973
+  },
+  "cm": [
+   [
+    50,
+    1,
+    4,
+    19,
+    2
+   ],
+   [
+    0,
+    58,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    76,
+    2,
+    1
+   ],
+   [
+    11,
+    1,
+    1,
+    39,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    4,
+    142
+   ]
+  ],
+  "best_epoch": 11,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 97.8,
+   "passing": 1.6,
+   "looking_around": 0.2,
+   "phone_use": 0.7
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "note": {
+    "normal": 0.4,
+    "note": 97.8,
+    "passing": 0.5,
+    "looking_around": 1.3,
+    "phone_use": 0.0
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 98.0,
+    "passing": 1.6,
+    "looking_around": 0.4,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.2,
+    "note": 97.1,
+    "passing": 2.5,
+    "looking_around": 0.2,
+    "phone_use": 0.0
+   },
+   "phone_use": {
+    "normal": 0.1,
+    "note": 97.5,
+    "passing": 0.6,
+    "looking_around": 1.1,
+    "phone_use": 0.7
+   }
+  },
+  "cost": {
+   "params_m": 11.179077,
+   "gmacs": 1.813563904,
+   "latency_ms_mps": 4.840124995098449,
+   "latency_ms_cpu": 11.881604514201172
+  }
+ },
+ "resnet50": {
+  "val_macro_f1": 0.8735630670328893,
+  "val_acc": 0.8990384615384616,
+  "val_auroc": 0.9424148606811146,
+  "val_fpr": 0.25,
+  "val_fnr": 0.041176470588235294,
+  "per_class_f1": {
+   "normal": 0.776,
+   "note": 0.967,
+   "passing": 0.917,
+   "looking_around": 0.725,
+   "phone_use": 0.983
+  },
+  "cm": [
+   [
+    57,
+    2,
+    6,
+    10,
+    1
+   ],
+   [
+    1,
+    59,
+    1,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    77,
+    1,
+    0
+   ],
+   [
+    10,
+    0,
+    4,
+    37,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    2,
+    144
+   ]
+  ],
+  "best_epoch": 11,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 94.4,
+   "passing": 0.0,
+   "looking_around": 4.2,
+   "phone_use": 1.6
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 90.2,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 9.8
+   },
+   "note": {
+    "normal": 0.0,
+    "note": 94.4,
+    "passing": 0.0,
+    "looking_around": 1.6,
+    "phone_use": 4.0
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 95.7,
+    "passing": 0.0,
+    "looking_around": 1.6,
+    "phone_use": 2.8
+   },
+   "looking_around": {
+    "normal": 0.0,
+    "note": 95.5,
+    "passing": 0.0,
+    "looking_around": 4.2,
+    "phone_use": 0.3
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 97.9,
+    "passing": 0.0,
+    "looking_around": 0.6,
+    "phone_use": 1.6
+   }
+  },
+  "cost": {
+   "params_m": 23.518277,
+   "gmacs": 4.087146496,
+   "latency_ms_mps": 11.504374982905574,
+   "latency_ms_cpu": 25.196728500304744
+  }
+ },
+ "effb0": {
+  "val_macro_f1": 0.8534976992177494,
+  "val_acc": 0.8846153846153846,
+  "val_auroc": 0.9495162538699691,
+  "val_fpr": 0.2894736842105263,
+  "val_fnr": 0.047058823529411764,
+  "per_class_f1": {
+   "normal": 0.74,
+   "note": 0.912,
+   "passing": 0.927,
+   "looking_around": 0.706,
+   "phone_use": 0.983
+  },
+  "cm": [
+   [
+    54,
+    3,
+    6,
+    11,
+    2
+   ],
+   [
+    1,
+    57,
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    2,
+    76,
+    1,
+    0
+   ],
+   [
+    13,
+    2,
+    0,
+    36,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    145
+   ]
+  ],
+  "best_epoch": 3,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 96.9,
+   "passing": 2.4,
+   "looking_around": 5.4,
+   "phone_use": 0.4
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 89.9,
+    "passing": 3.4,
+    "looking_around": 6.7,
+    "phone_use": 0.0
+   },
+   "note": {
+    "normal": 0.4,
+    "note": 96.9,
+    "passing": 0.5,
+    "looking_around": 2.2,
+    "phone_use": 0.0
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 96.1,
+    "passing": 2.4,
+    "looking_around": 1.6,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.0,
+    "note": 92.6,
+    "passing": 1.5,
+    "looking_around": 5.4,
+    "phone_use": 0.5
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 97.7,
+    "passing": 0.6,
+    "looking_around": 1.3,
+    "phone_use": 0.4
+   }
+  },
+  "cost": {
+   "params_m": 4.013953,
+   "gmacs": 0.384541152,
+   "latency_ms_mps": 11.829000490251929,
+   "latency_ms_cpu": 239.3999170017196
+  }
+ },
+ "mbv3l": {
+  "val_macro_f1": 0.8766043252779572,
+  "val_acc": 0.9014423076923077,
+  "val_auroc": 0.9430534055727554,
+  "val_fpr": 0.23684210526315788,
+  "val_fnr": 0.04411764705882353,
+  "per_class_f1": {
+   "normal": 0.779,
+   "note": 0.921,
+   "passing": 0.949,
+   "looking_around": 0.745,
+   "phone_use": 0.99
+  },
+  "cm": [
+   [
+    58,
+    3,
+    2,
+    13,
+    0
+   ],
+   [
+    1,
+    58,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    3,
+    74,
+    2,
+    0
+   ],
+   [
+    10,
+    1,
+    0,
+    41,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    144
+   ]
+  ],
+  "best_epoch": 8,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 97.1,
+   "passing": 3.5,
+   "looking_around": 0.2,
+   "phone_use": 0.6
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 88.0,
+    "passing": 0.0,
+    "looking_around": 0.6,
+    "phone_use": 11.3
+   },
+   "note": {
+    "normal": 0.2,
+    "note": 97.1,
+    "passing": 0.4,
+    "looking_around": 0.0,
+    "phone_use": 2.4
+   },
+   "passing": {
+    "normal": 0.4,
+    "note": 95.3,
+    "passing": 3.5,
+    "looking_around": 0.4,
+    "phone_use": 0.4
+   },
+   "looking_around": {
+    "normal": 0.5,
+    "note": 98.1,
+    "passing": 0.0,
+    "looking_around": 0.2,
+    "phone_use": 1.2
+   },
+   "phone_use": {
+    "normal": 0.1,
+    "note": 98.0,
+    "passing": 0.7,
+    "looking_around": 0.6,
+    "phone_use": 0.6
+   }
+  },
+  "cost": {
+   "params_m": 4.208437,
+   "gmacs": 0.21531616,
+   "latency_ms_mps": 10.92079101363197,
+   "latency_ms_cpu": 116.91570800030604
+  }
+ },
+ "densenet121": {
+  "val_macro_f1": 0.8826878159775899,
+  "val_acc": 0.90625,
+  "val_auroc": 0.9600038699690402,
+  "val_fpr": 0.3026315789473684,
+  "val_fnr": 0.03235294117647059,
+  "per_class_f1": {
+   "normal": 0.757,
+   "note": 0.959,
+   "passing": 0.962,
+   "looking_around": 0.746,
+   "phone_use": 0.99
+  },
+  "cm": [
+   [
+    53,
+    1,
+    2,
+    18,
+    2
+   ],
+   [
+    2,
+    58,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    76,
+    3,
+    0
+   ],
+   [
+    7,
+    1,
+    0,
+    44,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    146
+   ]
+  ],
+  "best_epoch": 10,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 88.8,
+   "passing": 0.4,
+   "looking_around": 8.1,
+   "phone_use": 1.3
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 88.3,
+    "passing": 0.0,
+    "looking_around": 8.0,
+    "phone_use": 3.7
+   },
+   "note": {
+    "normal": 0.0,
+    "note": 88.8,
+    "passing": 0.0,
+    "looking_around": 5.3,
+    "phone_use": 6.0
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 89.4,
+    "passing": 0.4,
+    "looking_around": 10.2,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.0,
+    "note": 91.6,
+    "passing": 0.0,
+    "looking_around": 8.1,
+    "phone_use": 0.3
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 93.6,
+    "passing": 0.0,
+    "looking_around": 5.1,
+    "phone_use": 1.3
+   }
+  },
+  "cost": {
+   "params_m": 6.958981,
+   "gmacs": 2.833142784,
+   "latency_ms_mps": 26.29612550663296,
+   "latency_ms_cpu": 32.5652085011825
+  }
+ },
+ "convnext_t": {
+  "val_macro_f1": 0.907381411628043,
+  "val_acc": 0.9302884615384616,
+  "val_auroc": 0.9706849845201238,
+  "val_fpr": 0.17105263157894737,
+  "val_fnr": 0.026470588235294117,
+  "per_class_f1": {
+   "normal": 0.851,
+   "note": 0.952,
+   "passing": 0.975,
+   "looking_around": 0.759,
+   "phone_use": 1.0
+  },
+  "cm": [
+   [
+    63,
+    2,
+    1,
+    10,
+    0
+   ],
+   [
+    0,
+    59,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    77,
+    3,
+    0
+   ],
+   [
+    9,
+    2,
+    0,
+    41,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    147
+   ]
+  ],
+  "best_epoch": 8,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 94.7,
+   "passing": 0.0,
+   "looking_around": 0.0,
+   "phone_use": 1.1
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 97.2,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 2.8
+   },
+   "note": {
+    "normal": 0.0,
+    "note": 94.7,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 5.3
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 98.9,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 1.1
+   }
+  },
+  "cost": {
+   "params_m": 27.823973,
+   "gmacs": 4.454767104,
+   "latency_ms_mps": 13.01610449445434,
+   "latency_ms_cpu": 465.17729200422764
+  }
+ },
+ "vit_s": {
+  "val_macro_f1": 0.9007148205247194,
+  "val_acc": 0.9206730769230769,
+  "val_auroc": 0.9688467492260062,
+  "val_fpr": 0.13157894736842105,
+  "val_fnr": 0.03235294117647059,
+  "per_class_f1": {
+   "normal": 0.863,
+   "note": 0.934,
+   "passing": 0.95,
+   "looking_around": 0.774,
+   "phone_use": 0.983
+  },
+  "cm": [
+   [
+    66,
+    1,
+    1,
+    7,
+    1
+   ],
+   [
+    1,
+    57,
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    1,
+    76,
+    2,
+    0
+   ],
+   [
+    8,
+    2,
+    1,
+    41,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    2,
+    143
+   ]
+  ],
+  "best_epoch": 2,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 100.0,
+   "passing": 0.0,
+   "looking_around": 1.3,
+   "phone_use": 0.0
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 97.9,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 2.1
+   },
+   "note": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 99.6,
+    "passing": 0.0,
+    "looking_around": 0.4,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.2,
+    "note": 98.5,
+    "passing": 0.0,
+    "looking_around": 1.3,
+    "phone_use": 0.0
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 99.7,
+    "passing": 0.0,
+    "looking_around": 0.3,
+    "phone_use": 0.0
+   }
+  },
+  "cost": {
+   "params_m": 21.667589,
+   "gmacs": 4.598500224,
+   "latency_ms_mps": 11.767166506615467,
+   "latency_ms_cpu": 25.18383300048299
+  }
+ },
+ "swin_t": {
+  "val_macro_f1": 0.8639155291009617,
+  "val_acc": 0.8918269230769231,
+  "val_auroc": 0.9642995356037152,
+  "val_fpr": 0.3684210526315789,
+  "val_fnr": 0.023529411764705882,
+  "per_class_f1": {
+   "normal": 0.727,
+   "note": 0.959,
+   "passing": 0.905,
+   "looking_around": 0.735,
+   "phone_use": 0.993
+  },
+  "cm": [
+   [
+    48,
+    1,
+    8,
+    19,
+    0
+   ],
+   [
+    1,
+    59,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    76,
+    2,
+    0
+   ],
+   [
+    5,
+    1,
+    3,
+    43,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    145
+   ]
+  ],
+  "best_epoch": 12,
+  "video_normal_as_normal": 0.0,
+  "video_clip_correct": {
+   "normal": 0.0,
+   "note": 100.0,
+   "passing": 0.0,
+   "looking_around": 0.0,
+   "phone_use": 0.0
+  },
+  "video_dist": {
+   "normal": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "note": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "passing": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "looking_around": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   },
+   "phone_use": {
+    "normal": 0.0,
+    "note": 100.0,
+    "passing": 0.0,
+    "looking_around": 0.0,
+    "phone_use": 0.0
+   }
+  },
+  "cost": {
+   "params_m": 27.523199,
+   "gmacs": 4.489802496,
+   "latency_ms_mps": 15.042729006381705,
+   "latency_ms_cpu": 38.59856250346638
+  }
+ }
+}

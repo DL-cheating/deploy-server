@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>불일치 신고</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="mismatch-report">
+  <!-- 시험정보확인과 같은 틀(여백·모바일 배치) + 정보 수정. 단계 점 없음 -->
+  <main class="stage exam-info exam-report">
+
+    <form class="exam-info__panel" id="report-form" novalidate>
+      <div class="exam-info__content">
+        <h1 class="title">시험 정보를 수정해주세요</h1>
+
+        <dl class="info-box info-box--edit">
+          <div class="info-box__row">
+            <dt><label for="f-title">시험명</label></dt>
+            <dd><input class="info-box__input" id="f-title" name="title" autocomplete="off" required /></dd>
+          </div>
+          <div class="info-box__row">
+            <dt><label for="f-datetime">시험일시</label></dt>
+            <dd class="info-box__date">
+              <button type="button" class="info-box__cal" id="cal-btn" aria-label="날짜·시간 선택">
+                <img src="../icon/calendar-dark.svg" alt="" />
+              </button>
+              <input class="info-box__input" id="f-datetime" name="datetime" autocomplete="off" required />
+              <input type="datetime-local" class="info-box__picker" id="f-picker" tabindex="-1" aria-hidden="true" />
+            </dd>
+          </div>
+          <div class="info-box__row">
+            <dt><label for="f-site">시험장</label></dt>
+            <dd><input class="info-box__input" id="f-site" name="site" autocomplete="off" required /></dd>
+          </div>
+          <div class="info-box__row">
+            <dt><label for="f-room">시험실</label></dt>
+            <dd><input class="info-box__input" id="f-room" name="room" autocomplete="off" required /></dd>
+          </div>
+          <div class="info-box__row">
+            <dt>응시인원</dt>
+            <dd id="f-total"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="exam-info__actions">
+        <button type="submit" class="btn btn--danger-fill exam-info__btn">수정 완료</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

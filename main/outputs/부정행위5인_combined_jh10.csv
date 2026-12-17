@@ -1,0 +1,77 @@
+﻿video,seat_id,behavior,start_sec,end_sec,module,detail
+부정행위5인,D04,tilt,20.8,22.6,cj,shift_left
+부정행위5인,D02,ear_touch,25.1,26.8,cj,left_ear (검증 0.77)
+부정행위5인,D02,ear_touch,37.8,39.1,cj,right_ear (검증 0.84)
+부정행위5인,D01,tilt,39.3,41.4,cj,lean_right
+부정행위5인,D01,ear_touch,39.4,41.1,cj,right_ear (검증 0.83)
+부정행위5인,D01,tilt,48.0,54.8,cj,lean_left
+부정행위5인,D04,wrist_under_desk,49.0,51.0,jh,jh D04 2.0초
+부정행위5인,D02,ear_touch,65.4,67.1,cj,left_ear (검증 0.19)
+부정행위5인,D01,wrist_under_desk,74.0,82.0,jh,jh D01 8.0초
+부정행위5인,D05,tilt,74.0,75.6,cj,shift_left
+부정행위5인,D04,tilt,78.7,82.5,cj,bow_deep
+부정행위5인,D05,ear_touch,87.8,89.9,cj,left_ear (검증 0.94)
+부정행위5인,D05,ear_touch,90.6,91.1,cj,left_ear (검증 0.77)
+부정행위5인,D05,ear_touch,91.8,94.6,cj,left_ear (검증 0.90)
+부정행위5인,D05,ear_touch,95.1,96.4,cj,right_ear (검증 0.69)
+부정행위5인,D04,ear_touch,103.5,104.1,cj,left_ear (검증 0.25)
+부정행위5인,D05,tilt,105.1,118.6,cj,bow_deep+shift_left+lean_left+shift_right
+부정행위5인,D03,tilt,113.7,120.7,cj,shift_right
+부정행위5인,D05,tilt,120.3,127.5,cj,bow_deep
+부정행위5인,D02,wrist_under_desk,134.1,140.1,jh,jh D02 6.0초
+부정행위5인,D01,ear_touch,138.8,140.3,cj,left_ear (검증 0.78)
+부정행위5인,D02,ear_touch,141.5,142.7,cj,right_ear (검증 0.77)
+부정행위5인,D02,ear_touch,143.2,143.9,cj,left_ear (검증 0.83)
+부정행위5인,D01,tilt,143.6,145.9,cj,bow_deep
+부정행위5인,D03,tilt,150.5,155.0,cj,bow_deep
+부정행위5인,D05,tilt,152.7,156.7,cj,shift_right+lean_right+shift_left+lean_left
+부정행위5인,D04,ear_touch,155.7,158.0,cj,left_ear (검증 0.33)
+부정행위5인,D03,tilt,157.6,166.1,cj,bow_deep
+부정행위5인,D04,ear_touch,160.0,179.3,cj,right_ear (검증 0.71)
+부정행위5인,D01,ear_touch,173.0,173.6,cj,right_ear (검증 0.87)
+부정행위5인,D01,ear_touch,175.1,175.9,cj,right_ear (검증 0.94)
+부정행위5인,D01,ear_touch,177.4,179.5,cj,right_ear (검증 0.64)
+부정행위5인,D02,ear_touch,181.3,181.7,cj,left_ear (검증 0.71)
+부정행위5인,D01,ear_touch,184.7,187.1,cj,left_ear (검증 0.26)
+부정행위5인,D05,wrist_under_desk,187.1,189.1,jh,jh D05 2.0초
+부정행위5인,D02,tilt,192.6,195.5,cj,shift_left
+부정행위5인,D01,ear_touch,201.8,203.2,cj,right_ear (검증 0.80)
+부정행위5인,D01,tilt,203.5,205.0,cj,shift_left
+부정행위5인,D01,tilt,206.1,208.7,cj,shift_right
+부정행위5인,D01,tilt,210.2,212.6,cj,shift_right
+부정행위5인,D05,tilt,211.3,212.3,cj,bow_deep
+부정행위5인,D04,tilt,212.1,215.2,cj,shift_right
+부정행위5인,D01,tilt,216.2,217.6,cj,shift_right
+부정행위5인,D01,ear_touch,231.9,232.3,cj,right_ear (검증 0.78)
+부정행위5인,D05,tilt,235.7,239.6,cj,bow_deep
+부정행위5인,D01,wrist_under_desk,241.1,246.1,jh,jh D01 5.0초
+부정행위5인,D05,ear_touch,244.2,251.0,cj,right_ear (검증 0.27)
+부정행위5인,D02,ear_touch,253.0,255.2,cj,right_ear (검증 0.33)
+부정행위5인,D04,tilt,253.7,255.7,cj,shift_right
+부정행위5인,D05,tilt,255.0,256.6,cj,shift_right
+부정행위5인,D05,tilt,259.3,260.9,cj,bow_deep
+부정행위5인,D03,wrist_under_desk,262.1,267.1,jh,jh D03 5.0초
+부정행위5인,D01,ear_touch,263.4,264.2,cj,right_ear (검증 0.89)
+부정행위5인,D05,tilt,263.8,265.2,cj,bow_deep
+부정행위5인,D05,ear_touch,266.0,269.4,cj,right_ear (검증 0.15)
+부정행위5인,D03,tilt,267.8,270.4,cj,shift_left
+부정행위5인,D05,ear_touch,271.1,272.3,cj,right_ear (검증 0.20)
+부정행위5인,D05,ear_touch,278.5,281.6,cj,right_ear (검증 0.88)
+부정행위5인,D05,ear_touch,282.6,293.1,cj,right_ear (검증 0.83)
+부정행위5인,D02,absent,283.1,311.2,jh,jh D02 28.0초
+부정행위5인,D05,ear_touch,294.2,295.2,cj,left_ear (검증 0.87)
+부정행위5인,D04,ear_touch,294.8,296.1,cj,left_ear (검증 0.16)
+부정행위5인,D05,tilt,295.7,302.8,cj,shift_right
+부정행위5인,D05,ear_touch,300.5,301.0,cj,left_ear (검증 0.61)
+부정행위5인,D05,ear_touch,302.1,303.5,cj,left_ear (검증 0.73)
+부정행위5인,D01,tilt,309.8,313.2,cj,bow_deep
+부정행위5인,D05,tilt,310.2,315.6,cj,bow_deep+lean_right
+부정행위5인,D01,tilt,315.2,319.3,cj,bow_deep
+부정행위5인,D05,ear_touch,316.4,318.0,cj,right_ear (검증 0.20)
+부정행위5인,D02,tilt,319.1,331.8,cj,bow_deep
+부정행위5인,D04,tilt,321.4,323.4,cj,shift_left
+부정행위5인,D05,ear_touch,322.8,324.1,cj,left_ear (검증 0.40)
+부정행위5인,D05,tilt,324.1,327.6,cj,shift_right
+부정행위5인,D05,ear_touch,326.8,328.2,cj,left_ear (검증 0.76)
+부정행위5인,D05,ear_touch,328.8,329.1,cj,left_ear (검증 0.72)
+부정행위5인,D03,tilt,332.3,336.7,cj,shift_right

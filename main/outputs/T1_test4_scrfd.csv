@@ -1,0 +1,36 @@
+﻿video,seat_id,behavior,start_sec,end_sec,module,detail
+T1_test4,D05,ear_touch,5.2,11.6,cj,right_ear (검증 0.41)
+T1_test4,D04,ear_touch,9.1,9.8,cj,left_ear (검증 0.33)
+T1_test4,D03,tilt,13.6,15.2,cj,shift_left
+T1_test4,D01,tilt,27.7,32.2,cj,shift_right+lean_right+bow_deep
+T1_test4,D03,tilt,37.1,44.9,cj,shift_right
+T1_test4,D05,tilt,39.4,42.1,cj,shift_right+lean_right
+T1_test4,D04,ear_touch,40.8,55.2,cj,left_ear (검증 0.52)
+T1_test4,D01,tilt,41.4,49.9,cj,bow_deep+shift_left+lean_right
+T1_test4,D05,ear_touch,41.8,43.0,cj,left_ear (검증 0.65)
+T1_test4,D05,tilt,43.0,57.1,cj,lean_left
+T1_test4,D04,tilt,51.3,54.9,cj,lean_left
+T1_test4,D03,tilt,51.4,60.5,cj,lean_right
+T1_test4,D05,glasses_off,53.0,55.0,sy,자리추적 1->0
+T1_test4,D05,ear_touch,58.2,64.5,cj,left_ear (검증 0.27)
+T1_test4,D05,glasses_on,60.0,62.0,sy,자리추적 0->1
+T1_test4,D04,tilt,64.6,70.7,cj,bow_deep+shift_left
+T1_test4,D01,tilt,67.0,72.8,cj,lean_left+shift_left
+T1_test4,D01,ear_touch,67.1,67.6,cj,left_ear (검증 0.16)
+T1_test4,D04,tilt,75.0,77.2,cj,bow_deep
+T1_test4,D04,ear_touch,79.0,86.2,cj,right_ear (검증 0.74)
+T1_test4,D03,tilt,84.0,90.5,cj,lean_right
+T1_test4,D04,ear_touch,87.8,90.0,cj,right_ear (검증 0.68)
+T1_test4,D04,ear_touch,96.0,96.9,cj,right_ear (검증 0.21)
+T1_test4,D03,tilt,96.6,138.4,cj,bow_deep
+T1_test4,D04,tilt,97.0,98.4,cj,shift_left
+T1_test4,D02,ear_touch,103.4,104.6,cj,right_ear (검증 0.25)
+T1_test4,D02,ear_touch,108.9,109.8,cj,right_ear (검증 0.34)
+T1_test4,D04,tilt,113.0,117.2,cj,shift_right
+T1_test4,D02,ear_touch,114.0,114.4,cj,right_ear (검증 0.25)
+T1_test4,D05,tilt,117.6,118.5,cj,bow_deep
+T1_test4,D02,tilt,134.8,152.9,cj,bow_deep
+T1_test4,D05,tilt,144.4,149.5,cj,lean_right
+T1_test4,D05,ear_touch,146.0,148.9,cj,left_ear (검증 0.33)
+T1_test4,D01,ear_touch,146.2,146.6,cj,left_ear (검증 0.21)
+T1_test4,D03,tilt,163.5,172.0,cj,shift_left+lean_left

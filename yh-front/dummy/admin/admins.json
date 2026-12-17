@@ -1,0 +1,14 @@
+[
+  {
+    "email": "test@example.com",
+    "name": "홍길동",
+    "role": "운영 관리자",
+    "passwordHash": "pbkdf2$210000$y48g9RbRfdvVKYoSl3vxeA==$NJLVz7MI9lnsM82PMXUTzOTOsGuPzN8vBt1zp9q+tlg="
+  },
+  {
+    "email": "seohyun.kim@example.com",
+    "name": "김서현",
+    "role": "운영 관리자",
+    "passwordHash": "pbkdf2$210000$1dPUmloy7+PMpGD1nffBRg==$iz8rCKZSQ/WV2e+aWG2SWsZ1I2tF8fiI5thfzR9laCo="
+  }
+]

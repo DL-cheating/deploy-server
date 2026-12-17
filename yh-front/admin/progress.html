@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진행·전송 현황</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .pg-table .thead {
+      padding: 11px 12px;
+    }
+
+    /* 머리글과 행이 같은 칸 틀 (칸 사이 간격은 균등) → 배지 길이가 달라도 칸 위치 고정 */
+    .pg-table {
+      --cols: 72px 63px 63px 63px 65px 65px;
+    }
+
+    .pg-table .thead > div {
+      display: grid;
+      grid-template-columns: var(--cols);
+      justify-content: space-between;
+      align-items: center;
+      width: 100%; /* 표 폭만큼: 칸 사이 간격이 고르게 벌어져 오른쪽 끝까지 */
+      padding: 0 10px;
+    }
+
+    .pg-table .thead > div > *,
+    .pg-table .tr > * {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .pg-table .thead > div > :first-child,
+    .pg-table .tr > :first-child {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .pg-table .tr {
+      display: grid;
+      flex-shrink: 0;
+      grid-template-columns: var(--cols);
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 22px;
+    }
+
+    .w63 { width: 63px; }
+    .w65 { width: 65px; }
+    .w72 { width: 72px; }
+
+    .room {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    .time {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .view {
+      font-size: 13px;
+      line-height: 18px;
+      color: #2862cd;
+      text-align: center;
+    }
+
+    .refresh img {
+      width: 17px;
+      height: 17px;
+      object-fit: cover;
+    }
+
+    .fail-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      width: 939px; /* 높이는 안의 실패 항목 수에 맞춤 */
+      padding: 12px 18px;
+      border: 1px solid #efd4d5;
+      border-radius: 10px;
+      background: #fff9f9;
+      overflow: hidden;
+    }
+
+    .fail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fail__info {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 1px;
+    }
+
+    .fail__state {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      white-space: nowrap;
+    }
+
+    .fail__detail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 18px;
+      color: #555d67;
+      white-space: nowrap;
+    }
+
+    .retry {
+      border-color: #e6a5a5;
+      color: #c13332;
+    }
+
+    /* ---------- 수험실 상세 팝업 (시험 선택 팝업 카드를 좁게) ---------- */
+    .rd {
+      position: relative;
+      align-items: stretch;
+      gap: 20px;
+      width: 560px;
+      padding: 30px;
+    }
+
+    .rd-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rd-head__title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rd-title {
+      line-height: 28px;
+    }
+
+    .rd-sub,
+    .rd-muted {
+      font-size: 12px;
+      line-height: 17px;
+      color: #636974;
+    }
+
+    .rd-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid #e9eaed;
+    }
+
+    .rd-sec__title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .rd-people {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .rd-people li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .rd-people b {
+      font-weight: 500;
+    }
+
+    .rd-people .rd-muted {
+      margin-left: auto;
+      font-size: 13px;
+    }
+
+    /* 진행 단계: 점 4개를 선으로 잇고 아래에 단계·시각 */
+    .rd-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      list-style: none;
+    }
+
+    .rd-steps li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .rd-steps li + li::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 50%;
+      width: 100%;
+      height: 2px;
+      background: #e9eaed;
+    }
+
+    .rd-steps li.is-done + li.is-done::before {
+      background: #2862cd;
+    }
+
+    .rd-steps__dot {
+      position: relative;
+      z-index: 1;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #d7d7d7;
+      border-radius: 50%;
+      background: #fefefe;
+    }
+
+    .rd-steps li.is-done .rd-steps__dot {
+      border-color: #2862cd;
+      background: #2862cd;
+    }
+
+    .rd-steps__label {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+    }
+
+    .rd-steps__time {
+      font-size: 12px;
+      line-height: 17px;
+      color: #636974;
+    }
+
+    /* 전송 상태: 이름 · 진행 막대 · 용량 · 상태 */
+    .rd-send {
+      display: grid;
+      grid-template-columns: 60px 1fr 130px 66px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .rd-send__label {
+      font-weight: 500;
+      color: #636974;
+    }
+
+    .rd-send__size {
+      font-size: 12px;
+      color: #555d67;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .rd-send .badge {
+      justify-self: end;
+    }
+
+    .rd-bar {
+      height: 6px;
+      border-radius: 5px;
+      background: #eceef6;
+      overflow: hidden;
+    }
+
+    .rd-bar > div {
+      height: 100%;
+      border-radius: 5px;
+      background: #2862cd;
+    }
+
+    .rd-bar.is-fail > div {
+      background: #c13332;
+    }
+
+    /* 오류: 전송 실패 상자와 같은 색 */
+    .rd-error {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid #efd4d5;
+      border-radius: 10px;
+      background: #fff9f9;
+    }
+
+    .rd-error > div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      line-height: 17px;
+      color: #555d67;
+    }
+
+    .rd-error b {
+      font-size: 13px;
+      color: #c13332;
+    }
+
+    .rd-sum {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .rd-sum > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border: 1px solid #d7d7d7;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #636974;
+    }
+
+    .rd-sum b {
+      font-size: 18px;
+      color: #000;
+    }
+
+    .rd-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* 오른쪽 위 닫기(X) */
+    .rd-x {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .rd-x:hover {
+      background: #f7f8fa;
+    }
+
+    .rd-x img {
+      width: 12px;
+      height: 12px;
+    }
+
+    .rd-head {
+      padding-right: 40px; /* X 와 겹치지 않게 */
+    }
+
+    /* 좁은 화면 */
+    html[data-mode="mobile"] .rd {
+      padding: 24px 20px;
+    }
+
+    html[data-mode="mobile"] .rd-x {
+      top: 16px;
+      right: 12px;
+    }
+
+    html[data-mode="mobile"] .rd-send {
+      grid-template-columns: 60px 1fr auto;
+    }
+
+    html[data-mode="mobile"] .rd-send__size {
+      grid-column: 2 / 3;
+      grid-row: 2;
+      text-align: left;
+    }
+
+    html[data-mode="mobile"] .rd-send .badge {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    html[data-mode="mobile"] .rd-error,
+    html[data-mode="mobile"] .rd-actions {
+      flex-wrap: wrap;
+    }
+
+    html[data-mode="mobile"] .rd-sum {
+      grid-template-columns: 1fr;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="progress"></aside>
+
+    <main class="screen">
+      <div class="screen__body">
+        <div class="page-head">
+          <h1 class="page-title">진행·전송 현황</h1>
+          <button class="select head-ctrl" type="button" data-exam-picker><span class="head-ctrl__text">시험 선택</span><img src="../icon/chevron-down-gray.svg" alt="" /></button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">전체 수험실</span><span class="stat__value" data-sum="rooms">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">전송 중</span><span class="stat__value c-blue" data-sum="전송 중">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">전송 완료</span><span class="stat__value" data-sum="전송 완료">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">전송 실패</span><span class="stat__value c-red" data-sum="전송 실패">-</span></div>
+          </div>
+        </div>
+
+        <section class="stack-11">
+          <div class="row-between" style="gap: 10px">
+            <h2 class="section-title section-title--17" style="flex: 1 0 0">수험실별 진행 현황</h2>
+            <div class="dd" data-filter=".pg-table">
+              <button class="select" type="button">전체 상태<img src="../icon/chevron-down-slate.svg" alt="" /></button>
+              <div class="dd__menu" hidden>
+                <button class="dd__opt badge badge--gray">촬영 종료</button>
+                <button class="dd__opt badge badge--blue">전송 중</button>
+                <button class="dd__opt badge badge--green">전송 완료</button>
+                <button class="dd__opt badge badge--red">전송 실패</button>
+              </div>
+            </div>
+            <button class="btn btn--muted refresh" type="button" data-refresh><img src="../icon/refresh-black.png" alt="" />상태 새로고침</button>
+          </div>
+
+          <div class="table pg-table">
+            <div class="thead">
+              <div>
+                <span class="cell w72">수험실</span>
+                <span class="cell-c w63">촬영 단계</span>
+                <span class="cell-c w63">영상 전송</span>
+                <span class="cell-c w63">운영 기록</span>
+                <span class="cell-c w65">최종 갱신</span>
+                <span class="cell-c w65">상세</span>
+              </div>
+            </div>
+            <!-- 행은 admin.js 가 dummy/progress/progress.json 으로 채움 -->
+          </div>
+        </section>
+
+        <section class="fail-box" aria-label="전송 실패 상세">
+          <!-- 전송 실패 수험실은 admin.js 가 채움 -->
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+{
+ "total_files": 593,
+ "unparsed": [],
+ "corrupt": [],
+ "label_folder_mismatch": [],
+ "per_class": {
+  "normal": 302,
+  "note": 54,
+  "passing": 74,
+  "looking_around": 44,
+  "phone_use": 119
+ },
+ "imbalance_max_over_min": 6.863636363636363,
+ "per_class_by_subject": {
+  "normal": {
+   "s1": 52,
+   "s2": 38,
+   "s3": 39,
+   "s4": 24,
+   "s5": 29,
+   "s6": 39,
+   "s7": 30,
+   "s8": 51
+  },
+  "note": {
+   "s1": 8,
+   "s2": 8,
+   "s3": 6,
+   "s4": 6,
+   "s5": 8,
+   "s6": 5,
+   "s7": 6,
+   "s8": 7
+  },
+  "passing": {
+   "s1": 8,
+   "s2": 9,
+   "s3": 8,
+   "s4": 6,
+   "s5": 10,
+   "s6": 12,
+   "s7": 11,
+   "s8": 10
+  },
+  "looking_around": {
+   "s1": 4,
+   "s2": 4,
+   "s3": 3,
+   "s4": 5,
+   "s5": 8,
+   "s6": 6,
+   "s7": 8,
+   "s8": 6
+  },
+  "phone_use": {
+   "s1": 29,
+   "s3": 12,
+   "s4": 8,
+   "s5": 21,
+   "s6": 16,
+   "s7": 22,
+   "s8": 11
+  }
+ },
+ "per_class_by_pair": {
+  "normal": {
+   "P12": 90,
+   "P34": 63,
+   "P56": 68,
+   "P78": 81
+  },
+  "note": {
+   "P12": 16,
+   "P34": 12,
+   "P56": 13,
+   "P78": 13
+  },
+  "passing": {
+   "P12": 17,
+   "P34": 14,
+   "P56": 22,
+   "P78": 21
+  },
+  "looking_around": {
+   "P12": 8,
+   "P34": 8,
+   "P56": 14,
+   "P78": 14
+  },
+  "phone_use": {
+   "P12": 29,
+   "P34": 20,
+   "P56": 37,
+   "P78": 33
+  }
+ },
+ "per_class_by_clip": {
+  "normal": {
+   "c1": 88,
+   "c2": 77,
+   "c3": 67,
+   "c4": 44,
+   "c5": 26
+  },
+  "note": {
+   "c4": 54
+  },
+  "passing": {
+   "c2": 74
+  },
+  "looking_around": {
+   "c3": 44
+  },
+  "phone_use": {
+   "c1": 119
+  }
+ },
+ "videos": 37,
+ "subjects": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "size": {
+  "w_median": 1130.0,
+  "w_min": 1030,
+  "w_max": 1260,
+  "h_median": 920.0,
+  "h_min": 830,
+  "h_max": 960,
+  "per_class": {
+   "normal": {
+    "w_median": 1120.0,
+    "h_median": 920.0
+   },
+   "note": {
+    "w_median": 1130.0,
+    "h_median": 900.0
+   },
+   "passing": {
+    "w_median": 1130.0,
+    "h_median": 930.0
+   },
+   "looking_around": {
+    "w_median": 1130.0,
+    "h_median": 930.0
+   },
+   "phone_use": {
+    "w_median": 1140.0,
+    "h_median": 900.0
+   }
+  }
+ },
+ "modes": {
+  "RGB": 593
+ },
+ "grayscale": 0,
+ "new_pairs_by_phash": {
+  "<=0": 335,
+  "<=4": 3362,
+  "<=8": 10190
+ },
+ "new_cross_class_near_dup_le4": 1324,
+ "new_near_dup_le4_across_pairs": 31,
+ "same_frame_in_multiple_files": [],
+ "new_vs_old_phash_le8": 0,
+ "new_vs_old_examples": [],
+ "new_vs_old_min_dist": 12,
+ "shares_source_videos_with_old_video_diag_set": [
+  "v_c1_s1_s2",
+  "v_c1_s1_v1",
+  "v_c1_s1_v2",
+  "v_c1_s2",
+  "v_c1_s3",
+  "v_c1_s3_s4",
+  "v_c1_s4",
+  "v_c1_s5",
+  "v_c1_s5_s6",
+  "v_c1_s6",
+  "v_c1_s7",
+  "v_c1_s7_s8",
+  "v_c1_s8",
+  "v_c2_s1_s2",
+  "v_c2_s3_s4",
+  "v_c2_s5_s6",
+  "v_c2_s7_s8",
+  "v_c3_s1",
+  "v_c3_s2",
+  "v_c3_s3",
+  "v_c3_s4",
+  "v_c3_s5",
+  "v_c3_s6",
+  "v_c3_s7",
+  "v_c3_s8",
+  "v_c4_s1",
+  "v_c4_s2",
+  "v_c4_s3",
+  "v_c4_s4",
+  "v_c4_s5",
+  "v_c4_s6",
+  "v_c4_s7",
+  "v_c4_s8",
+  "v_c5_s1_s2",
+  "v_c5_s3_s4",
+  "v_c5_s5_s6",
+  "v_c5_s7_s8"
+ ],
+ "exact_duplicate_groups_md5": [],
+ "label_suspects_heuristic": 1,
+ "split": {
+  "seed": 42,
+  "shuffled_pairs": [
+   "P56",
+   "P34",
+   "P78",
+   "P12"
+  ],
+  "assignment": {
+   "P56": "test",
+   "P34": "val",
+   "P78": "train",
+   "P12": "train"
+  },
+  "counts": {
+   "train": {
+    "normal": 171,
+    "note": 29,
+    "passing": 38,
+    "looking_around": 22,
+    "phone_use": 62
+   },
+   "val": {
+    "normal": 63,
+    "note": 12,
+    "passing": 14,
+    "looking_around": 8,
+    "phone_use": 20
+   },
+   "test": {
+    "normal": 68,
+    "note": 13,
+    "passing": 22,
+    "looking_around": 14,
+    "phone_use": 37
+   }
+  }
+ }
+}

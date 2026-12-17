@@ -1,0 +1,28 @@
+# 모델 파일 (용량 큼, 공개 저장소)
+*.pt
+
+# 실행 결과 (수험번호 등 개인정보 포함 가능)
+results/
+**/saved_frames/*.jpg
+seats.json
+seats_preview.jpg
+seating.csv
+
+# 데이터 이미지
+jh-model/jh-data/images/**/*.jpg
+jh-model/jh-data/images/**/*.png
+jh-model/jh-data/yolo/**/*
+!jh-model/jh-data/yolo/.gitkeep
+
+# 파이썬 임시 파일
+__pycache__/
+*.pyc
+
+# 지우개 참고 사진 (내 손·책상이 찍힐 수 있음)
+jh-model/eraser_refs/
+
+# 학습한 모델 (내 관절 데이터로 만든 것)
+jh-model/models/*.joblib
+
+# 손 인식 모델 (MediaPipe, 각자 받기: jh_docs/jh_3_touch_clothes.md)
+jh-model/models/*.task

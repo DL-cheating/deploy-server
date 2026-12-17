@@ -1,0 +1,15 @@
+[N21_vit_ft_s5_crop224_r4_seed7] data=old+new train=[1209, 445, 581, 511, 982] (new x4) val_new=117 val_old=416 crop=person/all img=224
+  init from models/s5_vit_s/best.pt: {'full': 152, 'partial_head': 0, 'skipped': 0, 'from_names': ['normal', 'note', 'passing', 'looking_around', 'phone_use']}
+  ep01 loss=0.6475 | new f1=0.4024 acc=0.444 fpr=0.413 fnr=0.444 | old f1=0.8970 fpr=0.118 (105s)
+  ep02 loss=0.1931 | new f1=0.4462 acc=0.496 fpr=0.381 fnr=0.463 | old f1=0.9098 fpr=0.118 (181s)
+  ep03 loss=0.1207 | new f1=0.3742 acc=0.436 fpr=0.444 fnr=0.389 | old f1=0.8752 fpr=0.237 (255s)
+  ep04 loss=0.0855 | new f1=0.3298 acc=0.282 fpr=0.825 fnr=0.167 | old f1=0.8679 fpr=0.171 (330s)
+  ep05 loss=0.0625 | new f1=0.2707 acc=0.214 fpr=0.921 fnr=0.037 | old f1=0.8860 fpr=0.224 (404s)
+  ep06 loss=0.0607 | new f1=0.2605 acc=0.222 fpr=0.937 fnr=0.019 | old f1=0.9014 fpr=0.158 (477s)
+  ep07 loss=0.0405 | new f1=0.4039 acc=0.325 fpr=0.810 fnr=0.093 | old f1=0.9114 fpr=0.184 (550s)
+  ep08 loss=0.0307 | new f1=0.3142 acc=0.239 fpr=0.937 fnr=0.000 | old f1=0.9064 fpr=0.224 (623s)
+  ep09 loss=0.0193 | new f1=0.4307 acc=0.342 fpr=0.857 fnr=0.019 | old f1=0.9073 fpr=0.224 (696s)
+  ep10 loss=0.0189 | new f1=0.3542 acc=0.291 fpr=0.873 fnr=0.037 | old f1=0.9092 fpr=0.171 (769s)
+  ep11 loss=0.0234 | new f1=0.3360 acc=0.274 fpr=0.873 fnr=0.019 | old f1=0.9098 fpr=0.211 (842s)
+  ep12 loss=0.0124 | new f1=0.3310 acc=0.265 fpr=0.889 fnr=0.019 | old f1=0.9132 fpr=0.211 (915s)
+{"exp": "N21_vit_ft_s5_crop224_r4_seed7", "model": "vit_small_patch16_224.augreg_in21k_ft_in1k", "data": "old+new", "new_repeat": 4, "init_from": "models/s5_vit_s/best.pt", "img": 224, "crop": "person/all", "aug": "strong", "loss": "ce", "ls": 0.0, "balance": "none", "drop_path": 0.0, "ema": 0.0, "lr": 5e-05, "epochs": 12, "bs": 32, "wd": 0.05, "seed": 7, "best_epoch": 2, "vn_acc": 0.4957, "vn_macro_f1": 0.4462, "vn_weighted_f1": 0.4938, "vn_fpr": 0.381, "vn_fnr": 0.463, "vn_auroc": 0.6623, "vo_acc": 0.9303, "vo_macro_f1": 0.9098, "vo_fpr": 0.1184, "vo_fnr": 0.0353, "params_m": 21.67, "ms_mps": 11.3, "ms_cpu": 22.4, "train_s": 915}

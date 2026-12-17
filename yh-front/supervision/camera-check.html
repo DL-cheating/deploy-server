@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko" class="stackable">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카메라 연결 확인</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="camera-check">
+  <main class="stage camera-check">
+    <div class="camera-check__left">
+      <div class="camera-check__phase">
+        <div class="phase" data-phase="3" role="img" aria-label="3단계 중 3단계">
+          <span class="phase__dot"></span>
+          <span class="phase__dot"></span>
+          <span class="phase__dot"></span>
+          <span class="phase__active"></span>
+        </div>
+      </div>
+      <a class="nav-arrow nav-arrow--prev camera-check__prev" href="student-info.html" aria-label="이전">
+        <img src="../icon/arrow-up.svg" alt="" />
+      </a>
+    </div>
+
+    <section class="camera-check__panel">
+      <h1 class="title">카메라 연결을 확인해주세요</h1>
+
+      <div class="camera-check__body">
+        <!-- 좌석 배치도: 미입실 = 회색, 인식 누락 = 빨간색 -->
+        <div class="seat-chart" id="seat-chart" role="img" aria-label="좌석 배치도"></div>
+
+        <div class="camera-check__right">
+          <ul class="check-list">
+            <li class="check-list__row" data-check="camera">
+              <span class="check-list__label">카메라 연결</span>
+              <div class="check-list__status"></div>
+            </li>
+            <li class="check-list__row" data-check="face">
+              <span class="check-list__label">좌석별 얼굴 인식 점검</span>
+              <div class="check-list__status"></div>
+            </li>
+            <li class="check-list__row" data-check="storage">
+              <span class="check-list__label">영상 저장 공간 확인</span>
+              <div class="check-list__status"></div>
+            </li>
+          </ul>
+
+          <div class="cam-preview" id="cam-preview">
+            <video class="cam-preview__video" id="cam-video" muted playsinline hidden></video>
+            <!-- 인식된 사람 박스 -->
+            <div class="faces" id="cam-faces"></div>
+            <a class="cam-preview__fullscreen" href="webcam-full.html" aria-label="전체화면">
+              <img src="../icon/full-screen.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="next-col">
+      <div class="hint-next" id="next-hint" hidden>
+        <span class="hint-bubble">모든 점검 완료 <br />눌러서 시작</span>
+        <a class="nav-arrow nav-arrow--next" href="live.html" aria-label="다음">
+          <img src="../icon/arrow-up.svg" alt="" />
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

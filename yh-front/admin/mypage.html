@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .account {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      height: 272px;
+    }
+
+    .panel {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+      min-width: 1px;
+      padding: 16px 18px;
+    }
+
+    .panel__intro {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .panel__intro h2 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .profile-list div {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 32px;
+    }
+
+    .profile-list dt {
+      flex-shrink: 0;
+      width: 95px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: #636974;
+    }
+
+    .profile-list dd {
+      flex: 1 0 0;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    /* 정보 수정: 값 자리에 입력칸 (행 높이 32 그대로) */
+    .pf-input {
+      width: 100%;
+      max-width: 320px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      background: #fefefe;
+      font: inherit;
+      font-size: 14px;
+      color: #000;
+      outline: none;
+    }
+
+    .pf-input:focus {
+      border-color: #3a77e8;
+    }
+
+    .pf-input.is-invalid {
+      border-color: #c13332;
+    }
+
+    /* 수정 완료(파란 버튼)로 바뀌어도 크기 그대로 */
+    [data-pf-edit].btn--primary {
+      border: 1px solid #2862cd;
+    }
+
+    .pw-done {
+      font-size: 13px;
+      line-height: 18px;
+      color: #0c7753;
+    }
+
+    .pw-done[hidden] {
+      display: none;
+    }
+
+    /* 비밀번호 변경 팝업: 시험 선택 팝업 카드를 좁게 */
+    .pw-card {
+      align-items: stretch;
+      gap: 24px;
+      width: 420px;
+      padding: 30px;
+    }
+
+    .pw-card__title {
+      line-height: 28px;
+    }
+
+    .pw-card__actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .pw-card__actions .btn--primary {
+      border: 1px solid #2862cd;
+    }
+
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sec-row b {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="mypage"></aside>
+
+    <main class="screen">
+      <div class="screen__body screen__body--mypage">
+        <div class="page-head">
+          <h1 class="page-title">마이페이지</h1>
+          <a class="btn btn--h36" href="../auth.html" data-logout>로그아웃</a>
+        </div>
+
+        <div class="account">
+          <section class="card panel">
+            <div class="row-between">
+              <div class="panel__intro">
+                <h2>기본 정보</h2>
+              </div>
+              <button class="btn btn--h36" type="button" data-pf-edit>정보 수정</button>
+            </div>
+            <div class="divider"></div>
+            <dl class="profile-list">
+              <div><dt>이름</dt><dd data-pf="name">김서현</dd></div>
+              <div><dt>소속 기관</dt><dd data-pf="org">토익</dd></div>
+              <div><dt>이메일</dt><dd data-pf="email">seohyun.kim@example.com</dd></div>
+              <div><dt>권한</dt><dd><span class="badge badge--blue">운영 관리자</span></dd></div>
+            </dl>
+          </section>
+
+          <section class="card panel">
+            <div class="panel__intro" style="min-height: 36px; justify-content: center"><!-- 기본 정보 제목 줄(36)과 같은 높이 -->
+              <h2>보안 설정</h2>
+            </div>
+            <div class="divider"></div>
+            <div class="sec-row">
+              <div class="panel__intro" style="flex: 1 0 0">
+                <b>비밀번호</b>
+                <p class="pw-done" data-pw-done hidden>비밀번호를 변경했습니다.</p>
+              </div>
+              <button class="btn btn--h36" type="button" data-pw-open aria-haspopup="dialog">비밀번호 변경</button>
+            </div>
+            <div class="sec-row">
+              <div class="panel__intro">
+                <b>최근 로그인</b>
+                <p class="muted-13">2026년 11월 19일 08:12</p>
+              </div>
+              <span class="badge badge--green">로그인 성공</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 비밀번호 변경 팝업 (시험 선택 팝업과 같은 배경·카드, 입력칸은 회원가입과 같은 모양) -->
+  <div class="picker" hidden data-pw-modal>
+    <form class="picker__card pw-card" role="dialog" aria-modal="true" aria-labelledby="pw-title" tabindex="-1" data-pw-form>
+      <h2 class="picker__title pw-card__title" id="pw-title">비밀번호 변경</h2>
+      <div class="auth-fields pw-card__fields">
+        <label class="auth-field">
+          <span class="auth-field__label">현재 비밀번호</span>
+          <span class="auth-input">
+            <input type="password" name="current" placeholder="현재 비밀번호 입력" autocomplete="current-password" data-pw-current />
+            <button type="button" data-reveal>표시</button>
+          </span>
+          <span class="pw-hint" aria-live="polite" hidden></span>
+        </label>
+        <label class="auth-field">
+          <span class="auth-field__label">새 비밀번호</span>
+          <span class="auth-input">
+            <input type="password" name="password" placeholder="영어, 숫자 포함 8자 이상" autocomplete="new-password" data-pw-rule />
+            <button type="button" data-reveal>표시</button>
+          </span>
+          <span class="pw-hint" aria-live="polite" hidden></span>
+        </label>
+        <label class="auth-field">
+          <span class="auth-field__label">새 비밀번호 확인</span>
+          <span class="auth-input">
+            <input type="password" name="password2" placeholder="새 비밀번호 다시 입력" autocomplete="new-password" data-pw-confirm />
+            <button type="button" data-reveal>표시</button>
+          </span>
+          <span class="pw-hint" aria-live="polite" hidden></span>
+        </label>
+      </div>
+      <div class="pw-card__actions">
+        <button class="btn btn--h36" type="button" data-pw-cancel>취소</button>
+        <button class="btn btn--h36 btn--primary" type="submit">변경</button>
+      </div>
+    </form>
+  </div>
+  <script src="admin.js"></script>
+  <script>
+    // 정보 수정 → 이름·소속 기관·이메일을 입력칸으로, 수정 완료 → 확인 후 저장 (권한은 바꿀 수 없음)
+    (function () {
+      const KEY = "yh:admin-profile";
+      const btn = document.querySelector("[data-pf-edit]");
+      const fields = [...document.querySelectorAll("[data-pf]")];
+      const LABEL = { name: "이름", org: "소속 기관", email: "이메일" };
+      const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      fields.forEach((dd) => {
+        if (saved[dd.dataset.pf]) dd.textContent = saved[dd.dataset.pf];
+      });
+      let editing = false;
+
+      function invalid(input) {
+        const v = input.value.trim();
+        if (!v) return `${LABEL[input.dataset.key]}을(를) 입력해 주세요.`;
+        if (input.dataset.key === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "이메일 형식이 올바르지 않습니다.";
+        return "";
+      }
+
+      function start() {
+        fields.forEach((dd) => {
+          const input = document.createElement("input");
+          input.className = "pf-input";
+          input.type = dd.dataset.pf === "email" ? "email" : "text";
+          input.value = dd.textContent.trim();
+          input.dataset.key = dd.dataset.pf;
+          input.setAttribute("aria-label", LABEL[dd.dataset.pf]);
+          input.autocomplete = { name: "name", org: "organization", email: "email" }[dd.dataset.pf];
+          dd.replaceChildren(input);
+        });
+        fields[0].querySelector("input").focus();
+        btn.textContent = "수정 완료";
+        btn.classList.add("btn--primary");
+        editing = true;
+      }
+
+      function finish() {
+        const inputs = fields.map((dd) => dd.querySelector("input"));
+        const bad = inputs.find((i) => invalid(i));
+        inputs.forEach((i) => {
+          const msg = invalid(i);
+          i.classList.toggle("is-invalid", !!msg);
+          i.setAttribute("aria-invalid", String(!!msg));
+          i.title = msg;
+        });
+        if (bad) return bad.focus();
+        const data = Object.fromEntries(inputs.map((i) => [i.dataset.key, i.value.trim()]));
+        localStorage.setItem(KEY, JSON.stringify(data));
+        fields.forEach((dd) => (dd.textContent = data[dd.dataset.pf]));
+        document.querySelectorAll(".profile__name").forEach((el) => (el.textContent = data.name));
+        btn.textContent = "정보 수정";
+        btn.classList.remove("btn--primary");
+        editing = false;
+      }
+
+      btn.addEventListener("click", () => (editing ? finish() : start()));
+      document.querySelector(".profile-list").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.matches(".pf-input")) finish();
+      });
+      document.querySelector(".profile-list").addEventListener("input", (e) => {
+        if (e.target.matches(".pf-input.is-invalid") && !invalid(e.target)) {
+          e.target.classList.remove("is-invalid");
+          e.target.setAttribute("aria-invalid", "false");
+          e.target.title = "";
+        }
+      });
+    })();
+  </script>
+  <script>
+    // 비밀번호 변경 팝업: 현재 비밀번호 확인(더미 계정 또는 바꾼 비밀번호) → 새 비밀번호 규칙·확인은 admin.js 의 회원가입 규칙과 같음
+    (function () {
+      const modal = document.querySelector("[data-pw-modal]");
+      const form = modal.querySelector("[data-pw-form]");
+      const opener = document.querySelector("[data-pw-open]");
+      const current = form.elements.current;
+      const done = document.querySelector("[data-pw-done]");
+
+      function hint(input, ok, text) {
+        const box = input.closest(".auth-input");
+        const el = input.closest(".auth-field").querySelector(".pw-hint");
+        el.hidden = ok === null;
+        el.textContent = text || "";
+        el.classList.toggle("is-valid", ok === true);
+        box.classList.toggle("is-valid", ok === true);
+        box.classList.toggle("is-invalid", ok === false);
+      }
+
+      function open() {
+        form.reset();
+        form.querySelectorAll("input").forEach((i) => {
+          i.type = "password";
+          hint(i, null);
+        });
+        form.querySelectorAll("[data-reveal]").forEach((b) => (b.textContent = "표시"));
+        modal.hidden = false;
+        current.focus();
+      }
+
+      function close() {
+        modal.hidden = true;
+        opener.focus();
+      }
+
+      opener.addEventListener("click", open);
+      modal.querySelector("[data-pw-cancel]").addEventListener("click", close);
+      modal.addEventListener("mousedown", (e) => {
+        if (e.target === modal) close(); // 바깥(검정 배경) 누르면 닫힘
+      });
+      modal.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+        if (e.key !== "Tab") return;
+        // 팝업 안에서만 Tab 이동
+        const items = [...form.querySelectorAll("input, button")];
+        const [first, last] = [items[0], items[items.length - 1]];
+        if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
+        else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
+      });
+
+      // 로그인한 관리자(없으면 더미 첫 계정)
+      async function account() {
+        const list = await (await fetch("../dummy/admin/admins.json", { cache: "no-store" })).json();
+        const me = JSON.parse(sessionStorage.getItem("admin") || "null");
+        const a = (me && list.find((x) => x.email.toLowerCase() === me.email.toLowerCase())) || list[0];
+        const key = "yh:admin-pw:" + a.email.toLowerCase();
+        return { key, hash: localStorage.getItem(key) || a.passwordHash };
+      }
+
+      // 현재 비밀번호: 입력할 때마다 맞으면 초록, 틀리면 빨강 (새 비밀번호 칸과 같은 방식)
+      async function checkCurrent(force) {
+        if (!current.value && !force) return hint(current, null), false;
+        if (!current.value) return hint(current, false, "현재 비밀번호를 입력해주세요."), false;
+        let acc;
+        try {
+          acc = await account();
+        } catch {
+          return hint(current, false, "관리자 정보를 불러오지 못했습니다. 로컬 서버로 열어주세요."), false;
+        }
+        const typed = current.value;
+        const ok = await YH_PW.verify(typed, acc.hash);
+        if (typed !== current.value) return false; // 확인하는 사이에 더 입력함 → 마지막 입력의 결과만 표시
+        hint(current, ok, ok ? "현재 비밀번호와 일치합니다." : "현재 비밀번호가 올바르지 않습니다.");
+        return ok ? acc : false;
+      }
+      current.addEventListener("input", () => checkCurrent(false));
+
+      // admin.js 가 새 비밀번호 규칙·확인을 먼저 검사(틀리면 submit 을 막음) → 그다음 여기서 현재 비밀번호 확인
+      document.addEventListener("submit", async (e) => {
+        if (e.target !== form) return;
+        const rulesOk = !e.defaultPrevented;
+        e.preventDefault();
+        const acc = await checkCurrent(true);
+        if (!acc) return current.focus();
+        if (!rulesOk) return;
+        if (await YH_PW.verify(form.elements.password.value, acc.hash)) {
+          hint(form.elements.password, false, "현재 비밀번호와 다른 비밀번호를 입력해주세요.");
+          return form.elements.password.focus();
+        }
+        localStorage.setItem(acc.key, await YH_PW.hash(form.elements.password.value));
+        close();
+        done.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

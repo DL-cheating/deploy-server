@@ -1,0 +1,99 @@
+{
+ "args": {
+  "task": "binary",
+  "classes": "normal,note,looking_around,phone_use",
+  "model": "convnext_tiny.fb_in22k_ft_in1k",
+  "exp": "s1_B0_oneclass_convnext_tiny",
+  "img": 224,
+  "resize": "letterbox",
+  "aug": "strong",
+  "epochs": 15,
+  "bs": 32,
+  "lr": 0.0001,
+  "head_lr_mult": 10.0,
+  "wd": 0.05,
+  "drop": 0.2,
+  "loss": "ce",
+  "ls": 0.0,
+  "mixup": 0.0,
+  "balance": "none",
+  "freeze": false,
+  "scratch": false,
+  "patience": 0,
+  "seed": 42,
+  "workers": 0,
+  "evaluate": null,
+  "on": "test,video",
+  "oneclass": true
+ },
+ "val": {
+  "knn5": {
+   "n": 336,
+   "accuracy": 0.8601190476190477,
+   "macro_f1": 0.8046874033764145,
+   "per_class": {
+    "normal": {
+     "precision": 0.6790123456790124,
+     "recall": 0.7236842105263158,
+     "f1": 0.7006369426751592,
+     "support": 76
+    },
+    "suspicious": {
+     "precision": 0.9176470588235294,
+     "recall": 0.9,
+     "f1": 0.9087378640776699,
+     "support": 260
+    }
+   },
+   "confusion_matrix": [
+    [
+     55,
+     21
+    ],
+    [
+     26,
+     234
+    ]
+   ],
+   "fpr_normal_as_warning": 0.27631578947368424,
+   "fnr_warning_as_normal": 0.1,
+   "auroc_normal_vs_warning": 0.9189271255060728,
+   "threshold": 0.35999999999999993,
+   "note": "threshold 를 val 에서 맞춤 -> 낙관적 추정치"
+  },
+  "mahalanobis": {
+   "n": 336,
+   "accuracy": 0.8571428571428571,
+   "macro_f1": 0.7996422182468694,
+   "per_class": {
+    "normal": {
+     "precision": 0.675,
+     "recall": 0.7105263157894737,
+     "f1": 0.6923076923076923,
+     "support": 76
+    },
+    "suspicious": {
+     "precision": 0.9140625,
+     "recall": 0.9,
+     "f1": 0.9069767441860465,
+     "support": 260
+    }
+   },
+   "confusion_matrix": [
+    [
+     54,
+     22
+    ],
+    [
+     26,
+     234
+    ]
+   ],
+   "fpr_normal_as_warning": 0.2894736842105263,
+   "fnr_warning_as_normal": 0.1,
+   "auroc_normal_vs_warning": 0.8990890688259109,
+   "threshold": 0.24999999999999994,
+   "note": "threshold 를 val 에서 맞춤 -> 낙관적 추정치"
+  }
+ }
+}

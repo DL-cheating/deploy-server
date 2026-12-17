@@ -1,0 +1,528 @@
+{
+ "args": {
+  "exp": "E03d_c_focal",
+  "model": "convnext_tiny.fb_in22k_ft_in1k",
+  "init_from": "models/s5_convnext_t/best.pt",
+  "view": "person",
+  "img": 224,
+  "upscale_from": null,
+  "loss": "focal",
+  "balance": "none",
+  "extra_train": null,
+  "new_repeat": 4,
+  "aug": "strong",
+  "epochs": 6,
+  "bs": 32,
+  "eval_bs": 32,
+  "accum": 1,
+  "lr": 0.0001,
+  "head_lr_mult": 10.0,
+  "wd": 0.05,
+  "drop": 0.2,
+  "warmup": 1.0,
+  "seed": 42,
+  "workers": 4,
+  "smoke": false
+ },
+ "init_info": {
+  "full": 182,
+  "partial_head": 0,
+  "skipped": 0,
+  "from_names": [
+   "normal",
+   "note",
+   "passing",
+   "looking_around",
+   "phone_use"
+  ]
+ },
+ "best_epoch": 5,
+ "train_time_s": 1120.0736541748047,
+ "train_counts": [
+  1209,
+  445,
+  581,
+  511,
+  982
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.5185354744643174,
+   "val_new_macro_f1": 0.3636822826296511,
+   "val_new_fpr": 0.8253968253968254,
+   "val_new_fnr": 0.037037037037037035,
+   "val_old_macro_f1": 0.8999994472827499,
+   "time": 200.88563299179077
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.04806397755275047,
+   "val_new_macro_f1": 0.4515756226815051,
+   "val_new_fpr": 0.23809523809523808,
+   "val_new_fnr": 0.25925925925925924,
+   "val_old_macro_f1": 0.8810647609916552,
+   "time": 385.0159890651703
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.025906817634183333,
+   "val_new_macro_f1": 0.5209882382752287,
+   "val_new_fpr": 0.14285714285714285,
+   "val_new_fnr": 0.46296296296296297,
+   "val_old_macro_f1": 0.8622735373304107,
+   "time": 573.6266980171204
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.016894081681239813,
+   "val_new_macro_f1": 0.5376730158730159,
+   "val_new_fpr": 0.2222222222222222,
+   "val_new_fnr": 0.24074074074074073,
+   "val_old_macro_f1": 0.8888873586493204,
+   "time": 757.3436250686646
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.005918869618105011,
+   "val_new_macro_f1": 0.68041690161104,
+   "val_new_fpr": 0.3492063492063492,
+   "val_new_fnr": 0.16666666666666666,
+   "val_old_macro_f1": 0.8882822246004357,
+   "time": 938.8541750907898
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.004064469040356706,
+   "val_new_macro_f1": 0.6771986316559653,
+   "val_new_fpr": 0.36507936507936506,
+   "val_new_fnr": 0.16666666666666666,
+   "val_old_macro_f1": 0.8882822246004357,
+   "time": 1120.0735838413239
+  }
+ ],
+ "val_new": {
+  "n": 117,
+  "accuracy": 0.6752136752136753,
+  "macro_f1": 0.68041690161104,
+  "per_class": {
+   "normal": {
+    "precision": 0.82,
+    "recall": 0.6507936507936508,
+    "f1": 0.7256637168141593,
+    "support": 63
+   },
+   "note": {
+    "precision": 0.4,
+    "recall": 0.6666666666666666,
+    "f1": 0.5,
+    "support": 12
+   },
+   "passing": {
+    "precision": 0.8666666666666667,
+    "recall": 0.9285714285714286,
+    "f1": 0.896551724137931,
+    "support": 14
+   },
+   "looking_around": {
+    "precision": 1.0,
+    "recall": 0.625,
+    "f1": 0.7692307692307693,
+    "support": 8
+   },
+   "phone_use": {
+    "precision": 0.4444444444444444,
+    "recall": 0.6,
+    "f1": 0.5106382978723404,
+    "support": 20
+   }
+  },
+  "confusion_matrix": [
+   [
+    41,
+    9,
+    0,
+    0,
+    13
+   ],
+   [
+    4,
+    8,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    13,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    5,
+    1
+   ],
+   [
+    5,
+    3,
+    0,
+    0,
+    12
+   ]
+  ],
+  "fpr_normal_as_warning": 0.3492063492063492,
+  "fnr_warning_as_normal": 0.16666666666666666,
+  "auroc_normal_vs_warning": 0.7977660199882421,
+  "weighted_f1": 0.6891893197309064,
+  "macro_precision": 0.7062222222222223,
+  "macro_recall": 0.6942063492063493,
+  "weighted_precision": 0.7306172839506173,
+  "weighted_recall": 0.6752136752136753,
+  "warning_detection_rate": 0.8333333333333334
+ },
+ "val_old": {
+  "n": 416,
+  "accuracy": 0.9134615384615384,
+  "macro_f1": 0.8882822246004357,
+  "per_class": {
+   "normal": {
+    "precision": 0.8529411764705882,
+    "recall": 0.7631578947368421,
+    "f1": 0.8055555555555556,
+    "support": 76
+   },
+   "note": {
+    "precision": 0.9516129032258065,
+    "recall": 0.9672131147540983,
+    "f1": 0.959349593495935,
+    "support": 61
+   },
+   "passing": {
+    "precision": 0.896551724137931,
+    "recall": 0.975,
+    "f1": 0.9341317365269461,
+    "support": 80
+   },
+   "looking_around": {
+    "precision": 0.7755102040816326,
+    "recall": 0.7307692307692307,
+    "f1": 0.7524752475247525,
+    "support": 52
+   },
+   "phone_use": {
+    "precision": 0.98,
+    "recall": 1.0,
+    "f1": 0.98989898989899,
+    "support": 147
+   }
+  },
+  "confusion_matrix": [
+   [
+    58,
+    1,
+    5,
+    10,
+    2
+   ],
+   [
+    1,
+    59,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    78,
+    0,
+    0
+   ],
+   [
+    8,
+    1,
+    4,
+    38,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    147
+   ]
+  ],
+  "fpr_normal_as_warning": 0.23684210526315788,
+  "fnr_warning_as_normal": 0.029411764705882353,
+  "auroc_normal_vs_warning": 0.9641253869969041,
+  "weighted_f1": 0.9113388238799727,
+  "macro_precision": 0.8913232015831916,
+  "macro_recall": 0.8872280480520341,
+  "weighted_precision": 0.9110158294514862,
+  "weighted_recall": 0.9134615384615384,
+  "warning_detection_rate": 0.9705882352941176
+ },
+ "test_old": {
+  "n": 404,
+  "accuracy": 0.8811881188118812,
+  "macro_f1": 0.8465634857510611,
+  "per_class": {
+   "normal": {
+    "precision": 0.9264705882352942,
+    "recall": 0.84,
+    "f1": 0.8811188811188811,
+    "support": 75
+   },
+   "note": {
+    "precision": 0.9444444444444444,
+    "recall": 0.5573770491803278,
+    "f1": 0.7010309278350515,
+    "support": 61
+   },
+   "passing": {
+    "precision": 0.9565217391304348,
+    "recall": 0.9565217391304348,
+    "f1": 0.9565217391304348,
+    "support": 69
+   },
+   "looking_around": {
+    "precision": 0.5949367088607594,
+    "recall": 0.9038461538461539,
+    "f1": 0.7175572519083969,
+    "support": 52
+   },
+   "phone_use": {
+    "precision": 0.9605263157894737,
+    "recall": 0.9931972789115646,
+    "f1": 0.9765886287625418,
+    "support": 147
+   }
+  },
+  "confusion_matrix": [
+   [
+    63,
+    2,
+    1,
+    4,
+    5
+   ],
+   [
+    0,
+    34,
+    1,
+    26,
+    0
+   ],
+   [
+    0,
+    0,
+    66,
+    2,
+    1
+   ],
+   [
+    4,
+    0,
+    1,
+    47,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    146
+   ]
+  ],
+  "fpr_normal_as_warning": 0.16,
+  "fnr_warning_as_normal": 0.015197568389057751,
+  "auroc_normal_vs_warning": 0.9804255319148937,
+  "weighted_f1": 0.880490861903922,
+  "macro_precision": 0.8765799592920814,
+  "macro_recall": 0.8501884442136962,
+  "weighted_precision": 0.9040358477984413,
+  "weighted_recall": 0.8811881188118812,
+  "warning_detection_rate": 0.9848024316109423
+ },
+ "test_new": {
+  "n": 154,
+  "accuracy": 0.6623376623376623,
+  "macro_f1": 0.6177919546340599,
+  "per_class": {
+   "normal": {
+    "precision": 0.746268656716418,
+    "recall": 0.7352941176470589,
+    "f1": 0.7407407407407407,
+    "support": 68
+   },
+   "note": {
+    "precision": 0.36,
+    "recall": 0.6923076923076923,
+    "f1": 0.47368421052631576,
+    "support": 13
+   },
+   "passing": {
+    "precision": 0.8695652173913043,
+    "recall": 0.9090909090909091,
+    "f1": 0.8888888888888888,
+    "support": 22
+   },
+   "looking_around": {
+    "precision": 0.3684210526315789,
+    "recall": 0.5,
+    "f1": 0.42424242424242425,
+    "support": 14
+   },
+   "phone_use": {
+    "precision": 0.8,
+    "recall": 0.43243243243243246,
+    "f1": 0.5614035087719298,
+    "support": 37
+   }
+  },
+  "confusion_matrix": [
+   [
+    50,
+    2,
+    3,
+    12,
+    1
+   ],
+   [
+    2,
+    9,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    20,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    7,
+    1
+   ],
+   [
+    8,
+    13,
+    0,
+    0,
+    16
+   ]
+  ],
+  "fpr_normal_as_warning": 0.2647058823529412,
+  "fnr_warning_as_normal": 0.19767441860465115,
+  "auroc_normal_vs_warning": 0.874658002735978,
+  "weighted_f1": 0.6675009378358661,
+  "macro_precision": 0.6288509853478603,
+  "macro_recall": 0.6538250302956186,
+  "weighted_precision": 0.709835053091995,
+  "weighted_recall": 0.6623376623376623,
+  "warning_detection_rate": 0.8023255813953488
+ },
+ "dev_new": {
+  "n": 271,
+  "accuracy": 0.6678966789667896,
+  "macro_f1": 0.6343355628488868,
+  "per_class": {
+   "normal": {
+    "precision": 0.7777777777777778,
+    "recall": 0.6946564885496184,
+    "f1": 0.7338709677419355,
+    "support": 131
+   },
+   "note": {
+    "precision": 0.37777777777777777,
+    "recall": 0.68,
+    "f1": 0.4857142857142857,
+    "support": 25
+   },
+   "passing": {
+    "precision": 0.868421052631579,
+    "recall": 0.9166666666666666,
+    "f1": 0.8918918918918919,
+    "support": 36
+   },
+   "looking_around": {
+    "precision": 0.5,
+    "recall": 0.5454545454545454,
+    "f1": 0.5217391304347826,
+    "support": 22
+   },
+   "phone_use": {
+    "precision": 0.5957446808510638,
+    "recall": 0.49122807017543857,
+    "f1": 0.5384615384615384,
+    "support": 57
+   }
+  },
+  "confusion_matrix": [
+   [
+    91,
+    11,
+    3,
+    12,
+    14
+   ],
+   [
+    6,
+    17,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    33,
+    0,
+    1
+   ],
+   [
+    6,
+    0,
+    2,
+    12,
+    2
+   ],
+   [
+    13,
+    16,
+    0,
+    0,
+    28
+   ]
+  ],
+  "fpr_normal_as_warning": 0.3053435114503817,
+  "fnr_warning_as_normal": 0.18571428571428572,
+  "auroc_normal_vs_warning": 0.8383315158124318,
+  "weighted_f1": 0.6736480833469805,
+  "macro_precision": 0.6239442578076397,
+  "macro_recall": 0.6656011541692537,
+  "weighted_precision": 0.6920809521645048,
+  "weighted_recall": 0.6678966789667896,
+  "warning_detection_rate": 0.8142857142857143
+ },
+ "ext": {
+  "n": 3000,
+  "auroc": 0.682031381919554,
+  "fpr": 0.2782795698924731,
+  "fnr": 0.45925925925925926,
+  "balanced_accuracy": 0.6312305854241338
+ },
+ "latency_ms_mps": 12.589749487233348,
+ "params_m": 27.823973
+}

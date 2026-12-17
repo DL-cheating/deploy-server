@@ -1,0 +1,161 @@
+﻿round,round_type,person,seat,seat_name,cue,start_s,end_s,start,label,variant,intensity,role,partner,tags
+0,normal_only,s09,F1,앞줄 왼쪽,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+0,normal_only,s10,F2,앞줄 가운데,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+0,normal_only,s11,F3,앞줄 오른쪽,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+0,normal_only,s12,B1,뒷줄 왼쪽,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+0,normal_only,s13,B2,뒷줄 가운데,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+1,action,s09,F1,앞줄 왼쪽,1,15,23,0:15,normal,계산기 들고 계산,,,,hn
+1,action,s10,F2,앞줄 가운데,1,21,29,0:21,normal,필통 뒤적이기,,,,hn
+1,action,s11,F3,앞줄 오른쪽,1,27,35,0:27,normal,시험지 들고 읽기,,,,hn
+1,action,s12,B1,뒷줄 왼쪽,1,33,41,0:33,note;passing,오른쪽 s13에게 · 쪽지,분명히,giver,s13,obvious
+1,action,s13,B2,뒷줄 가운데,1,33,41,0:33,note;passing,왼쪽 s12에게서 · 쪽지,분명히,receiver,s12,obvious
+1,action,s09,F1,앞줄 왼쪽,2,45,53,0:45,phone_use,손에 들고 화면 보기,작게,,,subtle
+1,action,s10,F2,앞줄 가운데,2,51,59,0:51,note,손바닥만 한 쪽지 펴 보기,분명히,,,obvious
+1,action,s11,F3,앞줄 오른쪽,2,57,65,0:57,looking_around,뒤돌아보기,작게,,,subtle
+1,action,s12,B1,뒷줄 왼쪽,2,63,71,1:03,looking_around,1~2초씩 3번 옆 보기,분명히,,,obvious
+1,action,s13,B2,뒷줄 가운데,2,69,77,1:09,phone_use,책상 위에 두고 조작,작게,,,subtle
+1,action,s09,F1,앞줄 왼쪽,3,75,83,1:15,looking_around,왼쪽 · 고개만,작게,,,subtle
+1,action,s10,F2,앞줄 가운데,3,81,89,1:21,looking_around,왼쪽 · 상체까지,분명히,,,obvious
+1,action,s11,F3,앞줄 오른쪽,3,87,95,1:27,note,소매 속 쪽지 꺼내 보기,작게,,,subtle
+1,action,s12,B1,뒷줄 왼쪽,3,93,101,1:33,note,무릎 위 쪽지 내려다보기,분명히,,,obvious
+1,action,s13,B2,뒷줄 가운데,3,99,107,1:39,normal,목 좌우 스트레칭,,,,hn
+1,action,s09,F1,앞줄 왼쪽,4,105,113,1:45,phone_use,책상 위에 두고 조작,분명히,,,obvious
+1,action,s10,F2,앞줄 가운데,4,111,119,1:51,phone_use,무릎 위에서 보기,분명히,,,obvious
+1,action,s11,F3,앞줄 오른쪽,4,117,125,1:57,phone_use,시험지 밑에 숨겨 보기,작게,,,subtle
+1,action,s12,B1,뒷줄 왼쪽,4,123,131,2:03,normal,천장 보며 생각,,,,hn
+1,action,s13,B2,뒷줄 가운데,4,129,137,2:09,note,손가락만 한 쪽지 쥐고 보기,작게,,,subtle
+1,action,s09,F1,앞줄 왼쪽,5,135,143,2:15,note,손바닥 글씨 보기,작게,,,subtle
+1,action,s10,F2,앞줄 가운데,5,141,149,2:21,note,시험지 밑 쪽지 꺼내 보기,작게,,,subtle
+1,action,s11,F3,앞줄 오른쪽,5,147,155,2:27,looking_around,몸 기울여 옆 시험지 보기,분명히,,,obvious
+1,action,s12,B1,뒷줄 왼쪽,5,153,161,2:33,phone_use,필통 뒤에 세워 보기,분명히,,,obvious
+1,action,s13,B2,뒷줄 가운데,5,159,167,2:39,looking_around,오른쪽 · 고개만,작게,,,subtle
+2,action,s09,F2,앞줄 가운데,1,15,23,0:15,passing,왼쪽 s12에게 · 시험지 통째로,작게,giver,s12,subtle
+2,action,s12,F1,앞줄 왼쪽,1,15,23,0:15,passing,오른쪽 s09에게서 · 시험지 통째로,작게,receiver,s09,subtle
+2,action,s10,F3,앞줄 오른쪽,1,21,29,0:21,normal,떨어진 펜 줍기,,,,hn
+2,action,s11,B3,뒷줄 오른쪽,1,27,35,0:27,looking_around,1~2초씩 3번 옆 보기,작게,,,subtle
+2,action,s13,B1,뒷줄 왼쪽,1,39,47,0:39,note,손바닥만 한 쪽지 펴 보기,분명히,,,obvious
+2,action,s09,F2,앞줄 가운데,2,45,53,0:45,normal,지우개로 지우기,,,,hn
+2,action,s10,F3,앞줄 오른쪽,2,51,59,0:51,looking_around,오른쪽 · 상체까지,작게,,,subtle
+2,action,s11,B3,뒷줄 오른쪽,2,57,65,0:57,normal,시험지 넘기기,,,,hn
+2,action,s12,F1,앞줄 왼쪽,2,63,71,1:03,phone_use,손에 들고 화면 보기,작게,,,subtle
+2,action,s13,B1,뒷줄 왼쪽,2,69,77,1:09,phone_use,무릎 위에서 보기,분명히,,,obvious
+2,action,s09,F2,앞줄 가운데,3,75,83,1:15,looking_around,오른쪽 · 고개만,분명히,,,obvious
+2,action,s10,F3,앞줄 오른쪽,3,81,89,1:21,phone_use,책상 서랍에서 꺼내 보기,작게,,,subtle
+2,action,s11,B3,뒷줄 오른쪽,3,87,95,1:27,phone_use,가로로 들고 보기,분명히,,,obvious
+2,action,s12,F1,앞줄 왼쪽,3,93,101,1:33,looking_around,왼쪽 · 고개만,작게,,,subtle
+2,action,s13,B1,뒷줄 왼쪽,3,99,107,1:39,normal,손 들어 질문,,,,hn
+2,action,s09,F2,앞줄 가운데,4,105,113,1:45,phone_use,무릎 위에서 보기,작게,,,subtle
+2,action,s10,F3,앞줄 오른쪽,4,111,119,1:51,looking_around,뒤돌아보기,분명히,,,obvious
+2,action,s11,B3,뒷줄 오른쪽,4,117,125,1:57,note,필통 속 쪽지 보기,분명히,,,obvious
+2,action,s12,F1,앞줄 왼쪽,4,123,131,2:03,note,손바닥 글씨 보기,작게,,,subtle
+2,action,s13,B1,뒷줄 왼쪽,4,129,137,2:09,note,시험지 밑 쪽지 꺼내 보기,작게,,,subtle
+2,action,s09,F2,앞줄 가운데,5,135,143,2:15,note,손가락만 한 쪽지 쥐고 보기,분명히,,,obvious
+2,action,s10,F3,앞줄 오른쪽,5,141,149,2:21,note,소매 속 쪽지 꺼내 보기,분명히,,,obvious
+2,action,s11,B3,뒷줄 오른쪽,5,147,155,2:27,phone_use,필통 뒤에 세워 보기,작게,,,subtle
+2,action,s12,F1,앞줄 왼쪽,5,153,161,2:33,normal,엎드리듯 필기,,,,hn
+2,action,s13,B1,뒷줄 왼쪽,5,159,167,2:39,looking_around,왼쪽 · 상체까지,분명히,,,obvious
+3,action,s09,F3,앞줄 오른쪽,1,15,23,0:15,normal,필통 뒤적이기,,,,hn
+3,action,s10,B3,뒷줄 오른쪽,1,21,29,0:21,note;passing,왼쪽 s11에게 · 책상 아래로 쪽지,분명히,giver,s11,obvious
+3,action,s11,B2,뒷줄 가운데,1,21,29,0:21,note;passing,오른쪽 s10에게서 · 책상 아래로 쪽지,분명히,receiver,s10,obvious
+3,action,s12,F2,앞줄 가운데,1,33,41,0:33,phone_use,책상 위에 두고 조작,분명히,,,obvious
+3,action,s13,F1,앞줄 왼쪽,1,39,47,0:39,normal,기지개 켜기,,,,hn
+3,action,s09,F3,앞줄 오른쪽,2,45,53,0:45,looking_around,왼쪽 · 상체까지,작게,,,subtle
+3,action,s10,B3,뒷줄 오른쪽,2,51,59,0:51,normal,시험지 들고 읽기,,,,hn
+3,action,s11,B2,뒷줄 가운데,2,57,65,0:57,phone_use,손에 들고 화면 보기,분명히,,,obvious
+3,action,s12,F2,앞줄 가운데,2,63,71,1:03,looking_around,오른쪽 · 고개만,분명히,,,obvious
+3,action,s13,F1,앞줄 왼쪽,2,69,77,1:09,looking_around,오른쪽 · 상체까지,작게,,,subtle
+3,action,s09,F3,앞줄 오른쪽,3,75,83,1:15,note,손바닥만 한 쪽지 펴 보기,작게,,,subtle
+3,action,s10,B3,뒷줄 오른쪽,3,81,89,1:21,phone_use,시험지 밑에 숨겨 보기,분명히,,,obvious
+3,action,s11,B2,뒷줄 가운데,3,87,95,1:27,normal,천장 보며 생각,,,,hn
+3,action,s12,F2,앞줄 가운데,3,93,101,1:33,normal,목 좌우 스트레칭,,,,hn
+3,action,s13,F1,앞줄 왼쪽,3,99,107,1:39,note,소매 속 쪽지 꺼내 보기,분명히,,,obvious
+3,action,s09,F3,앞줄 오른쪽,4,105,113,1:45,phone_use,책상 서랍에서 꺼내 보기,분명히,,,obvious
+3,action,s10,B3,뒷줄 오른쪽,4,111,119,1:51,looking_around,몸 기울여 옆 시험지 보기,작게,,,subtle
+3,action,s11,B2,뒷줄 가운데,4,117,125,1:57,note,무릎 위 쪽지 내려다보기,작게,,,subtle
+3,action,s12,F2,앞줄 가운데,4,123,131,2:03,phone_use,무릎 위에서 보기,작게,,,subtle
+3,action,s13,F1,앞줄 왼쪽,4,129,137,2:09,looking_around,뒤돌아보기,분명히,,,obvious
+3,action,s09,F3,앞줄 오른쪽,5,135,143,2:15,note,시험지 밑 쪽지 꺼내 보기,분명히,,,obvious
+3,action,s10,B3,뒷줄 오른쪽,5,141,149,2:21,note,필통 속 쪽지 보기,작게,,,subtle
+3,action,s11,B2,뒷줄 가운데,5,147,155,2:27,looking_around,왼쪽 · 고개만,분명히,,,obvious
+3,action,s12,F2,앞줄 가운데,5,153,161,2:33,note,손가락만 한 쪽지 쥐고 보기,분명히,,,obvious
+3,action,s13,F1,앞줄 왼쪽,5,159,167,2:39,phone_use,책상 서랍에서 꺼내 보기,작게,,,subtle
+4,action,s09,B3,뒷줄 오른쪽,1,15,23,0:15,phone_use,시험지 밑에 숨겨 보기,작게,,,subtle
+4,action,s10,B2,뒷줄 가운데,1,21,29,0:21,phone_use,가로로 들고 보기,작게,,,subtle
+4,action,s11,B1,뒷줄 왼쪽,1,27,35,0:27,note,손바닥 글씨 보기,분명히,,,obvious
+4,action,s12,F3,앞줄 오른쪽,1,33,41,0:33,looking_around,왼쪽 · 상체까지,작게,,,subtle
+4,action,s13,F2,앞줄 가운데,1,39,47,0:39,phone_use,시험지 밑에 숨겨 보기,분명히,,,obvious
+4,action,s09,B3,뒷줄 오른쪽,2,45,53,0:45,looking_around,오른쪽 · 상체까지,분명히,,,obvious
+4,action,s10,B2,뒷줄 가운데,2,51,59,0:51,normal,시험지 넘기기,,,,hn
+4,action,s11,B1,뒷줄 왼쪽,2,57,65,0:57,normal,엎드리듯 필기,,,,hn
+4,action,s12,F3,앞줄 오른쪽,2,63,71,1:03,note,손바닥만 한 쪽지 펴 보기,작게,,,subtle
+4,action,s13,F2,앞줄 가운데,2,69,77,1:09,note,필통 속 쪽지 보기,작게,,,subtle
+4,action,s09,B3,뒷줄 오른쪽,3,75,83,1:15,note,소매 속 쪽지 꺼내 보기,작게,,,subtle
+4,action,s10,B2,뒷줄 가운데,3,81,89,1:21,looking_around,1~2초씩 3번 옆 보기,분명히,,,obvious
+4,action,s11,B1,뒷줄 왼쪽,3,87,95,1:27,looking_around,오른쪽 · 고개만,작게,,,subtle
+4,action,s12,F3,앞줄 오른쪽,3,93,101,1:33,phone_use,책상 서랍에서 꺼내 보기,분명히,,,obvious
+4,action,s13,F2,앞줄 가운데,3,99,107,1:39,looking_around,몸 기울여 옆 시험지 보기,작게,,,subtle
+4,action,s09,B3,뒷줄 오른쪽,4,105,113,1:45,looking_around,뒤돌아보기,작게,,,subtle
+4,action,s10,B2,뒷줄 가운데,4,111,119,1:51,note,무릎 위 쪽지 내려다보기,분명히,,,obvious
+4,action,s11,B1,뒷줄 왼쪽,4,117,125,1:57,phone_use,책상 위에 두고 조작,작게,,,subtle
+4,action,s12,F3,앞줄 오른쪽,4,123,131,2:03,normal,손 들어 질문,,,,hn
+4,action,s13,F2,앞줄 가운데,4,129,137,2:09,normal,벽시계 올려다보기,,,,hn
+4,action,s09,B3,뒷줄 오른쪽,5,135,143,2:15,normal,떨어진 펜 줍기,,,,hn
+4,action,s10,B2,뒷줄 가운데,5,141,149,2:21,phone_use,필통 뒤에 세워 보기,분명히,,,obvious
+4,action,s11,B1,뒷줄 왼쪽,5,147,155,2:27,note,손가락만 한 쪽지 쥐고 보기,작게,,,subtle
+4,action,s12,F3,앞줄 오른쪽,5,159,167,2:39,note;passing,왼쪽 s13에게서 · 지우개와 함께 쪽지,작게,receiver,s13,subtle
+4,action,s13,F2,앞줄 가운데,5,159,167,2:39,note;passing,오른쪽 s12에게 · 지우개와 함께 쪽지,작게,giver,s12,subtle
+5,action,s09,B2,뒷줄 가운데,1,15,23,0:15,note;passing,왼쪽 s10에게 · 손에 숨겨 쪽지,분명히,giver,s10,obvious
+5,action,s10,B1,뒷줄 왼쪽,1,15,23,0:15,note;passing,오른쪽 s09에게서 · 손에 숨겨 쪽지,분명히,receiver,s09,obvious
+5,action,s11,F1,앞줄 왼쪽,1,27,35,0:27,looking_around,왼쪽 · 상체까지,분명히,,,obvious
+5,action,s12,B3,뒷줄 오른쪽,1,33,41,0:33,note,시험지 밑 쪽지 꺼내 보기,분명히,,,obvious
+5,action,s13,F3,앞줄 오른쪽,1,39,47,0:39,phone_use,가로로 들고 보기,작게,,,subtle
+5,action,s09,B2,뒷줄 가운데,2,45,53,0:45,looking_around,몸 기울여 옆 시험지 보기,분명히,,,obvious
+5,action,s10,B1,뒷줄 왼쪽,2,51,59,0:51,note,손바닥 글씨 보기,작게,,,subtle
+5,action,s11,F1,앞줄 왼쪽,2,57,65,0:57,normal,목 좌우 스트레칭,,,,hn
+5,action,s12,B3,뒷줄 오른쪽,2,63,71,1:03,normal,기지개 켜기,,,,hn
+5,action,s13,F3,앞줄 오른쪽,2,69,77,1:09,looking_around,1~2초씩 3번 옆 보기,분명히,,,obvious
+5,action,s09,B2,뒷줄 가운데,3,75,83,1:15,phone_use,가로로 들고 보기,분명히,,,obvious
+5,action,s10,B1,뒷줄 왼쪽,3,81,89,1:21,looking_around,왼쪽 · 고개만,작게,,,subtle
+5,action,s11,F1,앞줄 왼쪽,3,87,95,1:27,phone_use,무릎 위에서 보기,분명히,,,obvious
+5,action,s12,B3,뒷줄 오른쪽,3,93,101,1:33,phone_use,시험지 밑에 숨겨 보기,작게,,,subtle
+5,action,s13,F3,앞줄 오른쪽,3,99,107,1:39,note,무릎 위 쪽지 내려다보기,분명히,,,obvious
+5,action,s09,B2,뒷줄 가운데,4,105,113,1:45,note,필통 속 쪽지 보기,분명히,,,obvious
+5,action,s10,B1,뒷줄 왼쪽,4,111,119,1:51,normal,천장 보며 생각,,,,hn
+5,action,s11,F1,앞줄 왼쪽,4,117,125,1:57,looking_around,오른쪽 · 상체까지,작게,,,subtle
+5,action,s12,B3,뒷줄 오른쪽,4,123,131,2:03,looking_around,오른쪽 · 상체까지,분명히,,,obvious
+5,action,s13,F3,앞줄 오른쪽,4,129,137,2:09,phone_use,필통 뒤에 세워 보기,분명히,,,obvious
+5,action,s09,B2,뒷줄 가운데,5,135,143,2:15,normal,시험지 들고 읽기,,,,hn
+5,action,s10,B1,뒷줄 왼쪽,5,141,149,2:21,phone_use,손에 들고 화면 보기,작게,,,subtle
+5,action,s11,F1,앞줄 왼쪽,5,147,155,2:27,note,손바닥만 한 쪽지 펴 보기,분명히,,,obvious
+5,action,s12,B3,뒷줄 오른쪽,5,153,161,2:33,note,소매 속 쪽지 꺼내 보기,작게,,,subtle
+5,action,s13,F3,앞줄 오른쪽,5,159,167,2:39,normal,계산기 들고 계산,,,,hn
+6,action,s09,B1,뒷줄 왼쪽,1,15,23,0:15,phone_use,필통 뒤에 세워 보기,작게,,,subtle
+6,action,s10,F1,앞줄 왼쪽,1,21,29,0:21,looking_around,오른쪽 · 고개만,분명히,,,obvious
+6,action,s11,F2,앞줄 가운데,1,27,35,0:27,normal,손 들어 질문,,,,hn
+6,action,s12,B2,뒷줄 가운데,1,33,41,0:33,looking_around,뒤돌아보기,작게,,,subtle
+6,action,s13,B3,뒷줄 오른쪽,1,39,47,0:39,normal,지우개로 지우기,,,,hn
+6,action,s09,B1,뒷줄 왼쪽,2,45,53,0:45,note,무릎 위 쪽지 내려다보기,작게,,,subtle
+6,action,s10,F1,앞줄 왼쪽,2,51,59,0:51,note,손가락만 한 쪽지 쥐고 보기,분명히,,,obvious
+6,action,s11,F2,앞줄 가운데,2,57,65,0:57,looking_around,뒤돌아보기,분명히,,,obvious
+6,action,s12,B2,뒷줄 가운데,2,63,71,1:03,note,필통 속 쪽지 보기,분명히,,,obvious
+6,action,s13,B3,뒷줄 오른쪽,2,69,77,1:09,note,손바닥 글씨 보기,작게,,,subtle
+6,action,s09,B1,뒷줄 왼쪽,3,75,83,1:15,phone_use,손에 들고 화면 보기,분명히,,,obvious
+6,action,s10,F1,앞줄 왼쪽,3,81,89,1:21,normal,엎드리듯 필기,,,,hn
+6,action,s11,F2,앞줄 가운데,3,87,95,1:27,phone_use,책상 서랍에서 꺼내 보기,작게,,,subtle
+6,action,s12,B2,뒷줄 가운데,3,93,101,1:33,phone_use,가로로 들고 보기,분명히,,,obvious
+6,action,s13,B3,뒷줄 오른쪽,3,99,107,1:39,phone_use,손에 들고 화면 보기,작게,,,subtle
+6,action,s09,B1,뒷줄 왼쪽,4,105,113,1:45,looking_around,1~2초씩 3번 옆 보기,작게,,,subtle
+6,action,s10,F1,앞줄 왼쪽,4,111,119,1:51,phone_use,책상 위에 두고 조작,분명히,,,obvious
+6,action,s11,F2,앞줄 가운데,4,117,125,1:57,note,시험지 밑 쪽지 꺼내 보기,작게,,,subtle
+6,action,s12,B2,뒷줄 가운데,4,123,131,2:03,looking_around,몸 기울여 옆 시험지 보기,분명히,,,obvious
+6,action,s13,B3,뒷줄 오른쪽,4,129,137,2:09,looking_around,왼쪽 · 고개만,작게,,,subtle
+6,action,s09,B1,뒷줄 왼쪽,5,135,143,2:15,normal,시험지 넘기기,,,,hn
+6,action,s10,F1,앞줄 왼쪽,5,147,155,2:27,passing,오른쪽 s11에게서 · 연습장 종이,작게,receiver,s11,subtle
+6,action,s11,F2,앞줄 가운데,5,147,155,2:27,passing,왼쪽 s10에게 · 연습장 종이,작게,giver,s10,subtle
+6,action,s12,B2,뒷줄 가운데,5,153,161,2:33,normal,벽시계 올려다보기,,,,hn
+6,action,s13,B3,뒷줄 오른쪽,5,159,167,2:39,note,손가락만 한 쪽지 쥐고 보기,분명히,,,obvious
+7,normal_only,s09,B1,뒷줄 왼쪽,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+7,normal_only,s10,F1,앞줄 왼쪽,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+7,normal_only,s11,F2,앞줄 가운데,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+7,normal_only,s12,B2,뒷줄 가운데,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round
+7,normal_only,s13,B3,뒷줄 오른쪽,0,0,300,0:00,normal,정상 전용 라운드,,,,normal_round

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹캠 전체화면</title>
+  <!-- 감독관 앱의 웹캠 전체화면(Figma 708:1106)과 같은 모양: 723x407 무대, 네 모서리 칩 -->
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    /* 칩 너비는 내용에 맞춤 (시험장 이름 길이가 달라서) */
+    .webcam-full__room,
+    .webcam-full__count {
+      width: auto;
+    }
+
+    .webcam-full__count[hidden] {
+      display: none;
+    }
+  </style>
+  <script>
+    // 723x407 디자인을 창에 맞게 확대/축소하고 남는 쪽은 꽉 채움 (감독관 앱과 같은 방식)
+    (function () {
+      const root = document.documentElement;
+      function fit() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min(vw / 723, vh / 407);
+        root.style.setProperty("--scale", scale);
+        root.style.setProperty("--stage-w", `${vw / scale}px`);
+        root.style.setProperty("--stage-h", `${vh / scale}px`);
+      }
+      fit();
+      window.addEventListener("resize", fit);
+    })();
+  </script>
+</head>
+<body>
+  <main class="stage webcam-full">
+    <!-- [백엔드] 감독관 앱에서 전송받은 고사실 영상: 결과 리포트에서 영상 url 과 재생 위치(t)를 넘겨받아
+         src = url, currentTime = t 로 열고 hidden 을 풂 (지금은 검은 화면) -->
+    <video class="webcam-full__video" id="rec-video" playsinline controls hidden></video>
+
+    <div class="chip webcam-full__live" aria-hidden="true">
+      <img src="../icon/rec-dot.svg" alt="" />
+      <span>전송 영상</span>
+    </div>
+
+    <a class="webcam-full__close" href="report.html?tab=video" aria-label="닫기" id="close">
+      <span class="icon-box icon-box--18"><img src="../icon/x.svg" alt="" /></span>
+    </a>
+
+    <div class="chip webcam-full__room">
+      <span class="icon-box icon-box--14"><img class="icon-edit-sm" src="../icon/edit.svg" alt="" /></span>
+      <span id="room-label"></span>
+    </div>
+
+    <div class="chip webcam-full__count">
+      <span class="icon-box icon-box--11"><img class="icon-person-sm" src="../icon/person.svg" alt="" /></span>
+      <span id="count-label"></span>
+    </div>
+  </main>
+  <script>
+    // 결과 리포트(수험생별 영상 검토)에서 넘어옴: ?exam=시험ID&no=보던 수험번호&room=시험장 고사실&total=고사실 수험자 수
+    // 영상은 특정 수험생이 아니라 고사실 전체 → 오른쪽 아래는 고사실 수험자 수 (없으면 칩 숨김)
+    (function () {
+      const q = new URLSearchParams(location.search);
+      document.getElementById("room-label").textContent = q.get("room") || "";
+      const total = q.get("total");
+      if (total) document.getElementById("count-label").textContent = `수험자 ${total}명`;
+      else document.querySelector(".webcam-full__count").hidden = true;
+      // 실제 기록(main/server.py): ?video=영상 주소&t=재생 위치(초) → 그 영상을 그 위치부터 재생
+      const src = q.get("video");
+      if (src && src.startsWith("/api/videos/")) {
+        const v = document.getElementById("rec-video");
+        v.src = src;
+        v.hidden = false;
+        v.addEventListener("loadedmetadata", () => {
+          v.currentTime = Number(q.get("t")) || 0;
+          v.play().catch(() => {});
+        }, { once: true });
+      }
+            const back = new URLSearchParams({ tab: "video" });
+      if (q.get("exam")) back.set("exam", q.get("exam"));
+      if (q.get("no")) back.set("no", q.get("no"));
+      document.getElementById("close").href = "report.html?" + back;
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") location.href = document.getElementById("close").href;
+      });
+    })();
+  </script>
+</body>
+</html>

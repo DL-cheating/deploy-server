@@ -1,0 +1,2659 @@
+@import url("https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: #fefefe;
+  font-family: "42dot Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  line-height: normal;
+  color: #000;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* 화면 프레임: 723x407 기준, 창 크기에 맞춰 확대/축소하고 남는 공간은 꽉 채움 (shared/fit.js) */
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--stage-w, 723px);
+  height: var(--stage-h, 407px);
+  overflow: hidden;
+  background: #fefefe;
+  transform: scale(var(--scale, 1));
+  transform-origin: 0 0;
+}
+
+/* 부모를 꽉 덮는 723x407 레이어 (fit.js 가 크기/배율 지정) */
+[data-cover] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 723px;
+  height: 407px;
+  transform-origin: 50% 50%;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 10px 15px;
+  border: 1px solid #a3a3a3;
+  border-radius: 11px;
+  background: transparent;
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 비활성 버튼 (예: 데이터 전송 전 감독 종료) */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: #3a77e8;
+  border-color: #3a77e8;
+  color: #fefefe;
+}
+
+.btn--danger {
+  border-color: #df2a2d;
+  color: #df2a2d;
+}
+
+.btn__icon {
+  width: 17px;
+  height: 17px;
+  object-fit: cover;
+}
+
+/* 좌측 단계 표시 */
+.phase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 33px;
+  flex-shrink: 0;
+  width: 15px;
+  height: 111px;
+}
+
+.phase__dot,
+.phase__active {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+
+.phase__dot {
+  background: #d7d7d7;
+}
+
+/* 현재 단계(검은 점) — 페이지 전환과 동시에 이전 위치 → 현재 위치로 이동 (아래 View Transition) */
+.phase__active {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #000;
+  view-transition-name: phase-active;
+}
+
+/* 단계 점 가로 위치 (모든 페이지 공통):
+ * 화면 왼쪽 끝 ~ 내용 왼쪽 끝(기본 화면 95px, 큰 화면에서는 가운데 정렬로 밀림)의 딱 중앙.
+ * 기본 화면(723)에서는 x=40 그대로, 화면이 넓어지면 (넓어진 폭/4) 만큼만 이동.
+ * 흐름 안에 있는 점(수험생·카메라)은 가운데 정렬로 (넓어진 폭/2) 밀리므로 그 절반을 되돌림 */
+html:not(.is-stacked) .student-info > .phase,
+html:not(.is-stacked) .camera-check__phase .phase {
+  left: calc((723px - var(--stage-w, 723px)) / 4);
+}
+
+.phase[data-phase="2"] .phase__active { top: 48px; }
+.phase[data-phase="3"] .phase__active { top: 96px; }
+
+/* 이전 / 다음 화살표 */
+.nav-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+}
+
+.nav-arrow--next img {
+  /* 우측 하단 다음 화살표: 원래(23.92px)보다 1.2배 작게. 누르는 영역(35px)은 그대로 */
+  width: calc(23.9167px / 1.2);
+  height: calc(23.9167px / 1.2);
+  transform: rotate(90deg);
+}
+
+.nav-arrow--prev img {
+  width: calc(23.9167px / 1.2);
+  height: calc(23.9167px / 1.2);
+  transform: rotate(-90deg);
+}
+
+/* 우측 다음 화살표 컬럼 */
+.next-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+  width: 35px;
+  height: 407px;
+  padding: 20px 0;
+}
+
+/* 좌석 배치도 (수험생 데이터로 그림: 교탁 + 열 이름 + 좌석 칸) */
+.seat-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  width: 209px;
+  height: 226px;
+  font-size: 8px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.seat-chart__front {
+  align-self: center;
+  padding: 3px 12px;
+  border: 1px solid #a3a3a3;
+  border-radius: 3px;
+  background: #f0f0f0;
+  font-size: 8px;
+}
+
+.seat-chart__cols,
+.seat-chart__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--seat-cols, 4), 1fr);
+  column-gap: 6px;
+}
+
+.seat-chart__cols {
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.seat-chart__grid {
+  flex: 1;
+  align-content: space-between;
+}
+
+/* 좌석 칸: [이름 | 좌석] / [수험번호] */
+.seat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 1px solid #8a8a8a;
+  background: #fff;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.seat > span {
+  padding: 2px 3px;
+}
+
+.seat__no {
+  border-left: 1px solid #8a8a8a;
+}
+
+.seat__exam {
+  grid-column: 1 / -1;
+  border-top: 1px solid #8a8a8a;
+  background: #f0f0f0;
+  text-align: center;
+}
+
+.seat--none {
+  visibility: hidden;
+}
+
+/* 카메라 연결 확인: 미입실 = 회색, 인식 누락 = 빨간색 */
+.seat--empty {
+  border-color: #d0d0d0;
+  color: #b0b0b0;
+}
+
+.seat--empty > span,
+.seat--empty .seat__exam {
+  border-color: #d0d0d0;
+  background: #e8e8e8;
+}
+
+.seat--missing {
+  border-color: #ef5151;
+  background: rgba(239, 81, 81, 0.25);
+}
+
+.seat--missing .seat__exam {
+  background: rgba(239, 81, 81, 0.15);
+}
+
+/* 페이지 전환: 이전 화면과 새 화면이 함께 교차 페이드되고, 단계 점은 동시에 미끄러져 이동 */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: ease;
+}
+
+::view-transition-group(phase-active) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 다음 단계 안내: 깜빡이며 왼→오 이동하는 화살표 + 말풍선 */
+.hint-next {
+  position: relative;
+}
+
+.hint-next[hidden] {
+  display: none;
+}
+
+.hint-next .nav-arrow img {
+  animation: hint-nudge 1.2s ease-in-out infinite;
+}
+
+@keyframes hint-nudge {
+  0%   { transform: rotate(90deg) translateY(0); opacity: 1; }
+  50%  { transform: rotate(90deg) translateY(-6px); opacity: 0.35; }
+  100% { transform: rotate(90deg) translateY(0); opacity: 1; }
+}
+
+.hint-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 5px 7px;
+  background: #3a77e8;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: bubble-float 1.2s ease-in-out infinite;
+}
+
+.hint-bubble::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: #3a77e8;
+}
+
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .hint-next .nav-arrow img,
+  .hint-bubble {
+    animation: none;
+  }
+  .hint-next .nav-arrow img {
+    transform: rotate(90deg);
+  }
+}
+
+/* ============================================================
+ * 응시 현황 팝업 (수험생 정보 확인)
+ * ============================================================ */
+.popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 425px;
+  height: 273px;
+  padding: 40px 30px 20px;
+  background: #fff;
+  border: 1px solid #d7d7d7;
+  border-radius: 18px;
+  zoom: calc(1.1 / 1.5); /* 디자인(425x273) 대비 약 0.73배 = 1/1.5 크기의 1.1배 */
+}
+
+.popup__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 291px;
+  font-size: 18px;
+}
+
+.popup__title {
+  width: 100%;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.popup__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 125px;
+}
+
+.popup__stat {
+  display: grid;
+  grid-template-columns: 47px 41px;
+  column-gap: 40px;
+  height: 21px;
+  white-space: nowrap;
+}
+
+.popup__stat dd {
+  text-align: right;
+}
+
+.popup__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  width: 365px;
+}
+
+.popup__btn {
+  width: 74px;
+  height: 33px;
+}
+
+.popup__btn--cancel {
+  border-color: #d9d9d9;
+}
+
+/* 모달로 띄울 때: 화면 중앙 + 50% 검정 배경
+   body 에 fixed 로 붙여 창 전체를 덮음 (무대 가장자리 1px 이음새 방지) */
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  animation: popup-fade 200ms ease-out both;
+}
+
+
+
+.popup-backdrop .popup {
+  zoom: calc(var(--scale, 1) * 1.1 / 1.5); /* 무대 밖이므로 무대 배율(--scale)을 직접 곱함 */
+  animation: popup-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes popup-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 단독 미리보기 페이지 */
+.popup-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #7f7f7f; /* 페이지 위 50% 검정 배경과 같은 색 */
+}
+
+/* ============================================================
+ * 온보딩 (로고 화면 → 인증)
+ * ============================================================ */
+.onboarding__screen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #fefefe;
+  cursor: pointer;
+}
+
+/* 로고 묶음: 723x407 기준 좌표를 화면 중앙에 유지 */
+.onboarding__inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 723px;
+  height: 407px;
+  transform: translate(-50%, -50%);
+}
+
+.onboarding__pill {
+  position: absolute;
+  top: 225px;
+  left: 333px;
+  width: 56px;
+  height: 17px;
+  background: #d9d9d9;
+  border-radius: 10px;
+}
+
+.onboarding__logo {
+  position: absolute;
+  top: 82px;
+  left: 268px;
+  width: 187px;
+  height: 187px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.onboarding__wordmark {
+  position: absolute;
+  top: 241px;
+  left: 233px;
+  width: 256px;
+  height: 85px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/*
+ * 캐릭터 + 글씨가 함께 일정한 속도로 확대
+ * 2.5초 동안 캐릭터 폭 187 → 222px (0.5초마다 7px), 글씨도 같은 비율
+ * 둘이 같은 기준점(구성 전체의 가운데: 361.5, 204)으로 커져서 간격·배치가 그대로 유지됨
+ */
+.onboarding__logo {
+  transform-origin: 93.5px 122px; /* 361.5 - 268, 204 - 82 */
+  animation: onboarding-zoom 2500ms linear both;
+}
+
+.onboarding__wordmark {
+  transform-origin: 128.5px -37px; /* 361.5 - 233, 204 - 241 */
+  animation: onboarding-zoom 2500ms linear both;
+}
+
+@keyframes onboarding-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.18717); } /* (187 + 7 x 5) / 187 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding__logo,
+  .onboarding__wordmark {
+    animation: none;
+  }
+}
+
+/* 인증 화면으로 넘어갈 때: 로고가 흰 배경 위에서 사라짐 (script.js LEAVE_MS 와 같게) */
+.onboarding__screen > * {
+  transition: opacity 600ms ease-in;
+}
+
+.onboarding.is-leaving .onboarding__screen > * {
+  opacity: 0;
+}
+
+/* ============================================================
+ * 인증
+ * ============================================================ */
+.auth {
+  display: flex;
+  align-items: center;
+  padding: 40px 50px 40px 40px;
+  justify-content: center;
+}
+
+.auth__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 633px;
+  height: 327px;
+  padding: 30px 0 10px;
+}
+
+.auth__content {
+  position: relative;
+  flex-shrink: 0;
+  width: 422px;
+  height: 276px;
+}
+
+.auth__title {
+  position: absolute;
+  top: 0;
+  left: 55.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 311px;
+}
+
+.auth__icon {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.auth__code {
+  position: absolute;
+  top: 146px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 400px;
+}
+
+.auth__field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 20px;
+  border: 2px solid #a3a3a3;
+  border-radius: 18px;
+  transition: border-color 150ms ease;
+}
+
+.auth.is-error .auth__field {
+  border-color: #bd2222;
+}
+
+.auth.is-success .auth__field {
+  border-color: #16a34a;
+}
+
+.auth__input {
+  width: 100%;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  color: #000;
+  letter-spacing: 0.1em;
+}
+
+.auth__input::placeholder {
+  color: #a3a3a3;
+  letter-spacing: 0;
+}
+
+/* 인증 결과 문구: 틀림 = 빨강 / 맞음 = 초록 */
+.auth__message {
+  display: flex;
+  gap: 10px;
+  min-height: 17px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.auth.is-error .auth__message {
+  color: #bd2222;
+}
+
+.auth.is-success .auth__message {
+  color: #16a34a;
+}
+
+.auth__message-gap {
+  width: 12px;
+  height: 17px;
+}
+
+.auth__progress {
+  position: relative;
+  flex-shrink: 0;
+  width: 276px;
+  height: 11px;
+  background: #eceef6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.auth__progress-fill {
+  width: 0;
+  height: 100%;
+  background: #3a77e8;
+  border-radius: 20px;
+}
+
+.auth.is-loading .auth__progress-fill {
+  width: 100%;
+  transition: width 2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 온보딩에서 이어질 때 흰 배경은 그대로 두고 내용만 페이드 인 */
+.auth {
+  animation: none;
+}
+
+.auth__panel {
+  animation: page-in 500ms ease-out both;
+}
+
+/* 인증·시험정보확인: 피그마 본문(16~18px)이 다른 페이지(10~11px)보다 커서 본문만 0.85배로 축소.
+ * 제목은 모든 페이지 공통 22px 유지 */
+.auth__panel {
+  zoom: 0.85;
+}
+.auth__panel .title {
+  zoom: calc(1 / 0.85);
+}
+.exam-info .info-box,
+.exam-info__actions {
+  zoom: 0.85;
+}
+
+/* ============================================================
+ * 시험 정보 확인
+ * ============================================================ */
+.exam-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 40px; /* 좌우 같게 → 내용이 화면 정중앙 */
+  justify-content: center;
+}
+
+.exam-info > .phase {
+  position: absolute;
+  left: calc((var(--stage-w, 723px) - 723px) / 4 + 40px);
+  top: calc(50% - 55.5px);
+}
+
+.exam-info__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px; /* 제목 ↔ 본문 ↔ 버튼 모두 25px */
+  flex-shrink: 0;
+  width: 598px;
+  height: 327px;
+  padding: 20px 0;
+}
+
+.exam-info__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px; /* 제목 ↔ 본문 간격: 다른 페이지와 동일 */
+  flex-shrink: 0;
+  width: 509px;
+}
+
+.info-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  width: 450px;
+  height: 184px;
+  padding: 15px 20px;
+  border: 2px solid #a3a3a3;
+  border-radius: 18px;
+}
+
+.info-box__row {
+  display: flex;
+  height: 19px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.info-box__row dt {
+  flex-shrink: 0;
+  width: 81px;
+}
+
+.info-box__row dd {
+  margin-top: -0.5px;
+}
+
+.exam-info__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  width: 450px; /* 정보 박스와 같은 폭 → 버튼 오른쪽 끝 = 박스 오른쪽 끝, 좌우 여백 대칭 */
+}
+
+.exam-info__btn {
+  width: 110px;
+}
+
+/* ============================================================
+ * 수험생 정보 확인
+ * ============================================================ */
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 20px 40px 40px;
+  justify-content: center;
+}
+
+.student-info__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  flex-shrink: 0;
+  width: 573px;
+  height: 327px;
+  padding: 20px 20px 0;
+}
+
+/* 좌석 배치도와 표의 세로 길이를 맞춤 (표 높이 = 6명 기준) */
+.student-info__body {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+}
+
+.student-info__body .seat-chart {
+  height: auto;
+}
+
+.student-info__table-wrap {
+  flex-shrink: 0;
+  width: 308px;
+}
+
+.student-table {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 304px;
+  height: 100%;
+  padding: 15px 0 15px 15px;
+  background: #fff;
+  border: 2px solid #d7d7d7;
+  border-radius: 5px;
+}
+
+/* 번호 | 이름 | 수험번호 | 입실 여부 | 안경 유무 */
+.student-table__row {
+  display: grid;
+  grid-template-columns: 19px 46px 71px 47px 41px;
+  justify-content: space-between;
+  align-items: center;
+  justify-items: center;
+  width: 269px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.student-table__row > span:first-child {
+  justify-self: start;
+}
+
+.student-table__head {
+  flex-shrink: 0;
+  height: 13px;
+}
+
+/* 6명만 보이고 나머지는 세로 스크롤 (가로 스크롤 없음) */
+.student-table__body {
+  --visible-rows: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  flex: none;
+  height: calc(var(--visible-rows) * 17px + (var(--visible-rows) - 1) * 13px);
+  width: 285px; /* 269 + 스크롤바 영역 */
+  padding-right: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d7d7d7 transparent;
+}
+
+.student-table__body .student-table__row {
+  flex-shrink: 0;
+  height: 17px;
+}
+
+.student-table__body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.student-table__body::-webkit-scrollbar-thumb {
+  background: #d7d7d7;
+  border-radius: 4px;
+}
+
+/* 상태 배지 (클릭 토글) */
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 17px;
+  padding: 0;
+  border-radius: 13px;
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.badge:active {
+  transform: scale(0.95);
+}
+
+.badge--present,
+.badge--absent {
+  width: 47px;
+}
+
+.badge--glasses,
+.badge--no-glasses {
+  width: 38px;
+}
+
+.badge--present {
+  background: #16a34a;
+  color: #eef0f3;
+}
+
+.badge--absent {
+  background: #eef0f3;
+  color: #495057;
+}
+
+.badge--glasses {
+  background: #2f6fed;
+  color: #eaf1ff;
+}
+
+.badge--no-glasses {
+  background: #eaf1ff;
+  color: #2f6fed;
+}
+
+/* ============================================================
+ * 카메라 연결 확인
+ * ============================================================ */
+.camera-check {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 20px 40px 40px;
+  justify-content: center;
+}
+
+/* 좌측: 단계 표시 + 이전 화살표 */
+.camera-check__left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 15px;
+  height: 327px;
+}
+
+.camera-check__phase {
+  padding-top: 108px; /* 75px 여백 + 33px 간격 */
+}
+
+.camera-check__prev {
+  margin: 0 -10px;
+}
+
+/* 오른쪽 아래 다음 화살표(모서리에서 20px)와 대칭이 되도록 왼쪽 아래 20px 로 */
+html:not(.is-stacked) .camera-check__prev {
+  position: relative;
+  left: -10px;
+  top: 20px;
+}
+
+/* 본문 */
+.camera-check__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  flex-shrink: 0;
+  width: 573px;
+  height: 327px;
+  padding: 20px 20px 0;
+}
+
+.camera-check__body {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  width: 100%;
+  height: 254px;
+}
+
+
+.camera-check__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+  flex-shrink: 0;
+  width: 304px;
+  height: 254px;
+}
+
+/* ============================================================
+ * 모바일 세로 화면 (수험생 정보 확인 / 카메라 연결 확인)
+ * 오른쪽(표 · 점검 목록) 위, 왼쪽(좌석 배치도) 아래
+ * ============================================================ */
+.is-stacked .student-info,
+.is-stacked .camera-check {
+  align-items: stretch;
+  gap: 10px;
+  padding: 24px 12px 24px 16px;
+}
+
+.is-stacked .student-info .phase,
+.is-stacked .camera-check__left {
+  align-self: center;
+}
+
+.is-stacked .camera-check__left {
+  height: auto;
+  gap: 40px;
+}
+
+.is-stacked .camera-check__phase {
+  padding-top: 0;
+}
+
+.is-stacked .student-info__panel,
+.is-stacked .camera-check__panel {
+  flex: 0 1 330px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.is-stacked .student-info__body,
+.is-stacked .camera-check__body {
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 24px;
+  height: auto;
+}
+
+.is-stacked .student-info__body .seat-chart {
+  height: 226px;
+}
+
+.is-stacked .camera-check__right {
+  height: auto;
+}
+
+.is-stacked .next-col {
+  height: auto;
+}
+
+/* 점검 목록 */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  padding: 10px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+}
+
+.check-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.check-list__label {
+  width: 120px;
+  font-size: 12px;
+}
+
+.check-list__status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 127px;
+  height: 19px;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  justify-content: center;
+  height: 17px;
+  padding: 0 5px 0 12px;
+  border-radius: 13px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pill img {
+  position: absolute;
+  top: 6px;
+  left: 5px;
+}
+
+.pill--wait {
+  background: #fff4db;
+  color: #914f00;
+}
+
+.pill--miss {
+  background: #ffebec;
+  color: #c13332;
+}
+
+.pill--done {
+  background: #eaf8f3;
+  color: #0c7753;
+}
+
+.check-btn {
+  flex-shrink: 0;
+  width: 53px;
+  height: 19px;
+  background: #fff;
+  border: 0.5px solid #d7d7d7;
+  border-radius: 5px;
+  font-size: 10px;
+  color: #495057;
+  white-space: nowrap;
+}
+
+.check-btn--wide {
+  width: 61px;
+}
+
+/* '카메라 켜기' 버튼: 글자 45.3px + 좌우 여백 8.15px ('점검 실행' 53px 버튼과 같은 여백) */
+.check-btn--fit {
+  width: 61.6px;
+}
+
+.check-btn:disabled {
+  border-color: rgba(215, 215, 215, 0.5);
+  color: rgba(73, 80, 87, 0.5);
+  cursor: default;
+}
+
+/* 웹캠 미리보기 */
+.cam-preview {
+  position: relative;
+  width: 304px;
+  height: 126px;
+  overflow: hidden;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  background: #000; /* 카메라 연결 전 기본 화면 */
+}
+
+.cam-preview__fullscreen {
+  position: absolute;
+  top: 98px;
+  left: 276px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 6px;
+}
+
+.cam-preview__fullscreen img {
+  width: 13px;
+  height: 13px;
+  object-fit: cover;
+}
+
+.cam-preview__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* 미리보기 위 사람 박스 (작은 화면이라 선을 얇게) */
+.cam-preview .face-box {
+  border-width: 1.5px;
+}
+
+.cam-preview__video[hidden],
+.cam-preview__img[hidden] {
+  display: none;
+}
+
+.check-btn:not(:disabled) {
+  cursor: pointer;
+}
+
+.check-btn:not(:disabled):hover {
+  background: #f5f6f8;
+}
+
+
+/* ============================================================
+ * 웹캠 공통 (웹캠 전체화면 / 실시간 감지)
+ * ============================================================ */
+.faces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.face-box {
+  position: absolute;
+  border: 3px solid;
+}
+
+.face-box--ok {
+  border-color: rgba(35, 190, 55, 0.7);
+}
+
+.face-box--warn {
+  border-color: rgba(221, 43, 43, 0.7);
+}
+
+/* 카메라가 없을 때 예시 화면 */
+/* ============================================================
+ * 웹캠 전체화면
+ * ============================================================ */
+.webcam-full {
+  background: #000; /* 카메라 연결 전 기본 화면 */
+}
+
+.webcam-full__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* 반투명 검정 칩 */
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-box--18 { width: 18px; height: 18px; }
+.icon-box--14 { width: 14px; height: 14px; }
+.icon-box--11 { width: 11px; height: 11px; }
+
+/* 15px 기준 아이콘을 11px 박스에 맞춤 */
+.icon-person-sm {
+  transform: scale(0.7333);
+}
+
+.webcam-full__live {
+  top: 21px;
+  left: 20px;
+  gap: 2px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+
+/* 닫기(X) 버튼: 피그마(32px)보다 20% 작게 → 25.6px, 위치(오른쪽 위 모서리)는 그대로 */
+.webcam-full__close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  padding: 5.6px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 6.4px;
+}
+
+.webcam-full__close .icon-box {
+  width: 14.4px;
+  height: 14.4px;
+}
+
+.webcam-full__close img {
+  width: 8.48px;
+  height: 8.48px;
+}
+
+.webcam-full__room {
+  bottom: 20px;
+  left: 20px;
+  gap: 4px;
+  width: 119px;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 10px;
+}
+
+.webcam-full__count {
+  right: 20px;
+  bottom: 20px;
+  gap: 4px;
+  width: 108px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+/* 15px 기준 아이콘을 14px 박스에 맞춤 */
+.icon-edit-sm {
+  transform: scale(0.9333);
+}
+
+.webcam-full__video[hidden],
+video.webcam-full__video {
+  background: #000;
+}
+
+.webcam-full__live {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================================
+ * 실시간 감지
+ * ============================================================ */
+/* 헤더 */
+.live-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 10px 15px;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+}
+
+.live-header__time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 65px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-header__time img {
+  opacity: 0.35;
+}
+
+/* 녹화 중: 빨간 점 깜빡임 */
+.live-header__time.is-recording img {
+  opacity: 1;
+  animation: rec-blink 1s steps(1) infinite;
+}
+
+@keyframes rec-blink {
+  50% { opacity: 0.2; }
+}
+
+.live-header__right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding-right: 15px;
+}
+
+.live-header__meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.live-header__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 15px;
+  white-space: nowrap;
+}
+
+.icon-15 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+}
+
+.live-header__bell {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.live-header__bell > img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+}
+
+.live-header__badge {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+}
+
+.live-header__badge[hidden] {
+  display: none;
+}
+
+.live-header__badge img {
+  position: absolute;
+  inset: 0;
+}
+
+.live-header__badge span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5px;
+  line-height: 1;
+  color: #fff;
+}
+
+/* 웹캠 화면 */
+.live-view {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 40px);
+  overflow: hidden;
+  background: #000;
+}
+
+.live-view__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.live-view__video[hidden],
+.sample-layer[hidden] {
+  display: none;
+}
+
+.face-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 17px;
+  padding: 0 6px;
+  background: #dd2b2b;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* 촬영 시작 / 시험 시작 / 시험 종료 / 촬영 종료 버튼 */
+.rec-btn {
+  position: absolute;
+  top: 13px;
+  left: 15px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 96px;
+  height: 29px;
+  padding: 0 13px;
+  background: rgba(217, 217, 217, 0.2);
+  border-radius: 14px;
+  font-size: 14px;
+  color: #f5f5f5;
+  /*
+   * 피그마 Glass 효과 (Rectangle 56)
+   *   Frost 4 · Refraction 0.8 · Depth 20 · Light -45° / 0.8 · Dispersion 0.5 · Splay 0
+   * CSS 근사: Frost → 배경 블러(피그마 블러 값의 절반),
+   *          Refraction/Depth → 가장자리 안쪽 굴절 음영,
+   *          Light → 좌상단·우하단 테두리 하이라이트(::before),
+   *          Dispersion → 가장자리의 옅은 색 번짐
+   */
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow:
+    inset 0 0 6px rgba(255, 255, 255, 0.12),
+    inset 1px 1px 0 rgba(120, 200, 255, 0.10),
+    inset -1px -1px 0 rgba(255, 150, 120, 0.10);
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+/* Light -45°, 강도 0.8: 좌상단이 가장 밝고 우하단에 반사광 */
+.rec-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.15) 35%,
+    rgba(255, 255, 255, 0.05) 60%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.rec-btn:hover {
+  background: rgba(217, 217, 217, 0.32);
+}
+
+.rec-btn:active {
+  transform: scale(0.97);
+}
+
+.rec-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rec-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* 행동 감지 알림 사이드바 */
+.alert-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  width: 159px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  transform: translateX(100%);
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.alert-panel.is-open {
+  transform: translateX(0);
+}
+
+.alert-panel__title {
+  flex-shrink: 0;
+  height: 54px;
+  padding: 20px 9px 0;
+  border-bottom: 0.5px solid #fff;
+  margin: 0 9px;
+  padding-left: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.alert-panel__list {
+  flex: 1;
+  margin: 0 9px;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.alert-panel__list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.alert-panel__list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.alert-item {
+  position: relative;
+  height: 64px; /* 15 + 13 + 8 + 13 + 15 (11px 글자 줄 높이 13) */
+  border-bottom: 0.5px solid #fff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.alert-item > span {
+  position: absolute;
+  transform: translateY(-50%);
+}
+
+/* 패널 기준 좌표에서 margin 9px 만큼 뺀 위치.
+ * 세로: 구분선 → 1줄 15, 줄 사이 8, 2줄 → 다음 구분선 15 (글자 높이 13 → 칸 64, 1줄 가운데 21.5, 2줄 가운데 42.5)
+ * 가로: 글자 10 → 11px 에 맞춰 칸 위치도 1.1배 */
+.alert-item__time { top: 21.5px; left: 4px; }
+.alert-item__action { top: 21.5px; left: 67px; }
+.alert-item__seat { top: 42.5px; left: 4px; }
+.alert-item__name { top: 42.5px; left: 43px; }
+.alert-item__no { top: 42.5px; left: 92px; }
+/* 재생 모드: 3줄 = 영상 시각 · 판정 모델 · 이유 (머리 위 표시는 4초 뒤 사라지므로 목록에서 확인) */
+.alert-item--why { height: 82px; }
+.alert-item__why {
+  top: 63.5px;
+  left: 4px;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9px;
+  opacity: 0.75;
+}
+
+.alert-panel__empty {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.alert-panel__empty[hidden] {
+  display: none;
+}
+
+/* 데이터 전송으로 넘어가는 전환 (3초) */
+.leave {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fefefe;
+  animation: leave-bg 600ms ease-out both;
+}
+
+.leave[hidden] {
+  display: none;
+}
+
+@keyframes leave-bg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 점 3개가 차례로 튀어 오르는 로딩 */
+.leave__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #000;
+  animation: leave-dot 900ms ease-in-out infinite;
+}
+
+.leave__dot:nth-child(2) { animation-delay: 150ms; }
+.leave__dot:nth-child(3) { animation-delay: 300ms; }
+
+@keyframes leave-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-panel,
+  .leave,
+  .leave__dot {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ============================================================
+ * 데이터 전송
+ * ============================================================ */
+.transfer {
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  justify-content: center;
+}
+
+.transfer__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px; /* 영역 간격 통일: 제목 ↔ 본문 ↔ 버튼 모두 25px (시험정보확인과 동일) */
+  flex-shrink: 0;
+  width: 643px;
+  height: 327px;
+  padding: 20px 0 10px;
+}
+
+.transfer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px; /* 제목 ↔ 본문 간격: 다른 페이지와 동일 */
+  width: 509px;
+}
+
+/* 데이터전송: 본문(14~24px)이 다른 페이지보다 커서 인증·시험정보확인처럼 본문만 0.85배. 제목은 22px 유지 */
+.transfer__progress,
+.transfer__actions {
+  zoom: 0.85;
+}
+
+.transfer__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 509px;
+}
+
+.transfer__status {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.transfer__head {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.transfer__desc {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 393px;
+  height: 59px;
+}
+
+/* 데이터 전송 아이콘 (원본 이미지 크롭) */
+.transfer__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 76.306px;
+  height: 58.412px;
+  margin: 0.33px 0.25px;
+  overflow: hidden;
+  transform: rotate(0.5deg);
+}
+
+.transfer__icon img {
+  position: absolute;
+  top: -33.27%;
+  left: -45.7%;
+  width: 190.4%;
+  height: 165.82%;
+  max-width: none;
+}
+
+.transfer__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 301px;
+  height: 59px;
+  white-space: nowrap;
+}
+
+.transfer__label {
+  font-size: 20px;
+}
+
+.transfer__sub {
+  font-size: 14px;
+  color: #a3a3a3;
+}
+
+.transfer__percent {
+  width: 52px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.progress {
+  position: relative;
+  width: 509px;
+  height: 14px;
+  background: #eceef6;
+  border-radius: 20px;
+}
+
+.progress__fill {
+  width: 328.268px;
+  height: 14px;
+  background: #3a77e8;
+  border-radius: 20px;
+}
+
+.transfer__meta {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* '전송 중' 묶음 ↔ '예상 완료' 묶음 (16 → 20) */
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.transfer__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transfer__meta-item--muted,
+.transfer__meta-key {
+  color: #a3a3a3;
+}
+
+.transfer__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  width: 100%;
+}
+
+/* 상태별 버튼 표시 */
+.transfer [data-show] {
+  display: none;
+}
+
+.transfer[data-status="ready"] [data-show="ready"],
+.transfer[data-status="sending"] [data-show="after"],
+.transfer[data-status="done"] [data-show="after"] {
+  display: inline-flex;
+}
+
+/* 서버 미연결(전송 전): 용량·시간·진행률은 숨기고 '서버를 연결해주세요' 안내만. 자리는 유지해 버튼이 움직이지 않게 */
+.transfer[data-server="off"] .transfer__percent,
+.transfer[data-server="off"] .progress,
+.transfer[data-server="off"] .transfer__meta {
+  visibility: hidden;
+}
+
+.progress__fill {
+  transition: width 120ms linear;
+}
+
+.transfer[data-status="ready"] .progress__fill {
+  width: 0;
+}
+
+.transfer[data-status="done"] .transfer__percent {
+  color: #3a77e8;
+}
+
+.btn--primary:hover {
+  background: #2f6ad6;
+  border-color: #2f6ad6;
+}
+
+.btn:not(.btn--primary):hover {
+  background: #f5f6f8;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.is-spinning {
+  animation: spin 500ms ease-out;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 새로고침 아이콘(흰색 원본)을 흰 버튼 위에서 보이도록 글자색(검정)으로 */
+.transfer #refresh-icon {
+  filter: brightness(0);
+}
+
+/* ============================================================
+ * 여백 통일 (기본 화면 723×407 기준)
+ * - 단계 화면: 내용 영역 = 위아래 40 · 좌우 75 (573×327).
+ *   글자·박스 크기는 그대로, 간격만 늘려 영역을 꽉 채움 (제목 위 / 마지막 요소 아래 끝)
+ * - 단계 점: 화면 왼쪽 끝 ~ 내용 왼쪽 끝(75)의 딱 중앙 → 왼쪽 30
+ * - 전체 화면(실시간감지 · 웹캠전체화면): 네 모서리 15
+ * ============================================================ */
+
+/* 단계 점 */
+.exam-info > .phase {
+  left: calc((var(--stage-w, 723px) - 723px) / 4 + 30px);
+}
+html:not(.is-stacked) .student-info > .phase,
+html:not(.is-stacked) .camera-check__phase .phase {
+  left: calc((723px - var(--stage-w, 723px)) / 4 - 10px);
+}
+
+/* 수험생정보확인 · 카메라연결확인: 패널 = 573×327 영역 그대로, 안쪽 여백 0 */
+html:not(.is-stacked) .student-info__panel,
+html:not(.is-stacked) .camera-check__panel {
+  justify-content: space-between;
+  gap: 0;
+  padding: 0;
+}
+html:not(.is-stacked) .student-info__body,
+html:not(.is-stacked) .camera-check__body {
+  justify-content: space-between; /* 좌석 배치도 ↔ 표/점검 목록 사이 가로 간격 늘림 */
+}
+
+/* 시험정보확인: 제목 / 정보 박스 / 버튼을 영역 안에 고르게 */
+.exam-info__panel {
+  justify-content: space-between;
+  gap: 0;
+  width: 573px;
+  padding: 0;
+}
+.exam-info__content {
+  display: contents;
+}
+.exam-info .info-box {
+  width: calc(573px / 0.85); /* 0.85배 축소 후 573 */
+  height: auto;
+  gap: 20px;            /* 줄 간격 12 → 20 */
+  padding: 20px 45px;   /* 안쪽 여백 15·20 → 20·45 */
+}
+.info-box__row dt {
+  width: 130px;         /* 항목명 ↔ 값 간격 */
+}
+.exam-info__actions {
+  width: calc(573px / 0.85);
+}
+
+/* 데이터전송: 제목 / 진행 상황 / 버튼을 영역 안에 고르게 */
+.transfer__panel {
+  justify-content: space-between;
+  gap: 0;
+  width: 573px;
+  padding: 0;
+}
+.transfer__top {
+  display: contents;
+}
+.transfer__progress {
+  width: calc(573px / 0.85);
+  gap: 22px;            /* 15 → 22 */
+}
+.transfer__status {
+  gap: 28px;            /* 20 → 28 */
+}
+.transfer__head {
+  justify-content: space-between; /* 문구 ↔ 퍼센트 가로 간격 늘림 */
+}
+.progress {
+  width: 100%;
+}
+.transfer__actions {
+  width: calc(573px / 0.85);
+}
+
+/* 인증: 아이콘·제목 / 입력창 / 진행 바를 영역 안에 고르게, 좌우 정중앙 */
+.auth {
+  padding: 40px 75px;
+}
+.auth__panel {
+  justify-content: space-between;
+  width: calc(573px / 0.85);
+  height: calc(327px / 0.85);
+  padding: 0;
+}
+.auth__content {
+  display: contents;
+}
+.auth__title,
+.auth__code {
+  position: static;
+}
+
+/* 실시간감지: 네 모서리 15 */
+.live-header__right {
+  padding-right: 0;
+}
+.rec-btn {
+  top: 15px;
+}
+
+/* 웹캠전체화면: 네 모서리 15 */
+.webcam-full__live { top: 15px; left: 15px; }
+.webcam-full__close { top: 15px; right: 15px; }
+.webcam-full__room { bottom: 15px; left: 15px; }
+.webcam-full__count { bottom: 15px; right: 15px; }
+html:not(.is-stacked) .student-info__table-wrap {
+  display: flex;
+  justify-content: flex-end; /* 표 오른쪽 끝 = 영역 끝(75) */
+}
+html:not(.is-stacked) .hint-bubble {
+  right: -5px; /* 화면 오른쪽 끝에서 15 */
+}
+
+/* 시험정보확인 버튼: 왼쪽 단계 점(화면 끝에서 30)과 대칭이 되도록 오른쪽 끝을 화면 끝에서 30 으로 (박스보다 45 더 오른쪽) */
+.exam-info__actions {
+  align-self: flex-end;
+  margin-right: calc(-1 * ((var(--stage-w, 723px) - 723px) / 4 + 45px) / 0.85); /* 큰 화면에서도 단계 점과 같은 공식 */
+}
+
+/* 수험생정보확인: 배치도 ↔ 표 간격 20 으로 줄이고, 줄인 만큼(36) 표 가로를 늘림 (칸 사이 간격만 넓어짐) */
+html:not(.is-stacked) .student-info__body {
+  justify-content: flex-start;
+  gap: 20px;
+}
+html:not(.is-stacked) .student-info__table-wrap { width: 344px; }
+html:not(.is-stacked) .student-table { width: 340px; }
+html:not(.is-stacked) .student-table__row { width: 305px; }
+html:not(.is-stacked) .student-table__body { width: 321px; }
+
+/* 이전 / 다음 화살표: 화살표 그림 끝이 화면 끝에서 15 (가장 작은 모서리 여백) */
+html:not(.is-stacked) .next-col .nav-arrow--next {
+  position: relative;
+  left: 12px;
+}
+html:not(.is-stacked) .camera-check__prev {
+  left: -23px;
+}
+
+/* 수험생정보확인: 본문 높이를 카메라연결확인(254)과 같게 → 제목 ↔ 본문 간격도 같아짐.
+ * 표 줄 간격 13 → 17.5 (글자·칸 크기는 그대로), 좌석 배치도는 표 높이에 맞춰 늘어남 */
+html:not(.is-stacked) .student-table {
+  gap: 17.5px;
+}
+html:not(.is-stacked) .student-table__body {
+  gap: 17.5px;
+  height: calc(var(--visible-rows) * 17px + (var(--visible-rows) - 1) * 17.5px);
+}
+
+/* 실시간감지 헤더: 시계 오른쪽 20 간격에 '시험 중' (시험 시작 ~ 시험 종료) */
+.live-header__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.live-header__left .live-header__time {
+  width: auto; /* 시계 글자 끝 ↔ '시험 중' 간격이 정확히 20 이 되도록 */
+}
+.live-header__status {
+  white-space: nowrap;
+}
+.live-header__status[hidden] {
+  display: none;
+}
+
+/* 수험생정보확인: 배치도 ↔ 표 간격 +5 (20 → 25), 표 가로 -5 */
+html:not(.is-stacked) .student-info__body { gap: 25px; }
+html:not(.is-stacked) .student-info__table-wrap { width: 339px; }
+html:not(.is-stacked) .student-table { width: 335px; }
+html:not(.is-stacked) .student-table__row { width: 300px; }
+html:not(.is-stacked) .student-table__body { width: 316px; }
+
+/* 다음·이전 화살표: 아래쪽도 화살표 그림 끝이 화면 끝에서 15 (좌우와 같게) */
+html:not(.is-stacked) .next-col .nav-arrow--next { top: 12.5px; }
+html:not(.is-stacked) .camera-check__prev { top: 32.5px; }
+
+/* 말풍선: 화살표 위 두 줄. 글자 10 → 8px 로 줄여 화면 오른쪽 여백(표·카메라 화면 오른쪽) 안에 들어가게 → 겹치지 않음 */
+html:not(.is-stacked) .hint-bubble {
+  right: -5px;            /* 오른쪽 끝 = 화살표 그림 오른쪽 끝 (화면 끝에서 15) */
+  bottom: 25px;           /* 화살표 그림 위로 10 */
+  padding: 5px 8px;
+  font-size: 10px;
+}
+html:not(.is-stacked) .hint-bubble::after {
+  right: 6px;             /* 꼬리 = 화살표 가운데 */
+}
+
+/* 수험생 팝업: 취소 · 확인 버튼 20% 크게 */
+.popup__btn {
+  zoom: 1.2;
+}
+
+/* 화살표 가로 위치 = 단계 점 · 시험정보확인 버튼과 같은 공식
+ * (기본 화면에서 화면 끝 ~ 화살표 그림 끝 30, 큰 화면에서는 (넓어진 폭/4) 만큼 안쪽)
+ * → 다음(→) 화살표 오른쪽 끝 = '불일치 신고' 버튼 오른쪽 끝, 이전(←) 화살표 왼쪽 끝 = 단계 점 왼쪽 끝 */
+html:not(.is-stacked) .next-col .nav-arrow--next {
+  left: calc((var(--stage-w, 723px) - 723px) / 4 - 2.5px);
+}
+html:not(.is-stacked) .camera-check__prev {
+  left: calc((723px - var(--stage-w, 723px)) / 4 - 7.5px);
+}
+/* 말풍선: 오른쪽 끝은 화면 끝에서 15 (화살표보다 15 더 바깥), 꼬리는 화살표 가운데 */
+html:not(.is-stacked) .hint-bubble {
+  right: calc((723px - var(--stage-w, 723px)) / 4 - 5px);
+}
+html:not(.is-stacked) .hint-bubble::after {
+  right: 20px;
+}
+
+/* 말풍선 크기: 무대 폭 723(좁은 화면) 8px ~ 923 이상 10px 사이를 폭에 따라 부드럽게
+ * (한 지점에서 갑자기 바뀌지 않게. 좁을수록 오른쪽 여백이 좁아 작게 → 본문과 안 겹침)
+ * 변화 구간을 200 으로 둬야 창 높이를 줄일 때도 화면 위 크기가 커지지 않음 (80 이면 살짝 커짐) */
+html:not(.is-stacked) .hint-bubble {
+  --bubble-t: clamp(0, (var(--stage-w, 923px) - 723px) / 200px, 1);
+  padding: 0.5em 0.75em;
+  font-size: calc(8px + 2px * var(--bubble-t));
+}
+
+/* 촬영·시험 버튼: 글래스 효과는 피그마 그대로, 글자만 연한 회색 (흰 화면 위에서도 보이게) */
+.rec-btn {
+  color: #f5f5f5;                          /* 글자 안쪽 색 */
+}
+/* 실시간감지: 헤더 좌우 여백 15 → 20, 촬영 버튼도 오른쪽으로 5 (왼쪽 15 → 20) */
+.live-header {
+  padding-left: 20px;
+  padding-right: 30px; /* 알림 벨 오른쪽 여백 */
+}
+.rec-btn {
+  left: 20px;
+}
+
+/* 알림 벨 배지: 8px · 숫자 5px 는 너무 작고 14px 는 너무 커서 → 지름 11px · 숫자 7px 굵게 */
+.live-header__badge {
+  top: -2px;
+  left: 11px;
+  width: 11px;
+  height: 11px;
+}
+.live-header__badge span {
+  font-size: 7px;
+  font-weight: 700;
+}
+.live-header__badge img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 행동 감지 알림 사이드바: 알림 글자 11px 에 맞춰 가로 159 → 175 */
+.alert-panel {
+  width: 175px;
+}
+
+/* 모바일: 행동 감지 알림 내용을 한 줄씩 세로로
+ *   시간 / 행동 / 좌석 이름 / 수험번호
+ * (폰 세로·가로 모두: 화면 폭 700 이하, 또는 터치 기기에서 폭 932 이하) */
+@media (max-width: 700px), (pointer: coarse) and (max-width: 932px) {
+  .alert-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+    row-gap: 6px;
+    height: auto;
+    padding: 15px 4px;
+  }
+  .alert-item > span {
+    position: static;
+    transform: none;
+    line-height: 13px;
+  }
+  .alert-item__time,
+  .alert-item__action,
+  .alert-item__no {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================================
+ * 모바일 세로 화면 (기준 폭 430) — 인증 · 시험정보확인 · 데이터전송
+ * 수험생정보확인 · 카메라연결확인과 같은 여백 (좌 16 · 우 12 · 위아래 24)
+ * ============================================================ */
+.is-stacked .auth {
+  padding: 24px 16px;
+}
+.is-stacked .auth__panel {
+  width: calc((var(--stage-w, 430px) - 32px) / 0.85);
+  height: auto;
+  gap: 60px;
+  justify-content: center;
+}
+
+.is-stacked .exam-info {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 24px 12px 24px 16px;
+}
+.is-stacked .exam-info > .phase {
+  position: relative; /* 검은 점(현재 단계)의 기준 */
+  left: 0;
+  top: 0;
+  align-self: center;
+}
+.is-stacked .exam-info__panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  gap: 25px;
+  justify-content: center;
+}
+.is-stacked .exam-info .info-box {
+  width: 100%;
+  padding: 20px 20px;
+  gap: 16px;
+}
+.is-stacked .info-box__row dt {
+  width: 81px;
+}
+.is-stacked .exam-info__actions {
+  width: 100%;
+  margin-right: 0;
+  align-self: stretch;
+}
+
+.is-stacked .transfer {
+  padding: 24px 16px;
+}
+.is-stacked .transfer__panel {
+  width: 100%;
+  height: auto;
+  gap: 25px;
+  justify-content: center;
+}
+.is-stacked .transfer__progress,
+.is-stacked .transfer__actions {
+  width: 100%;
+}
+.is-stacked .transfer__head {
+  gap: 0; /* 데스크톱 간격 64 를 빼서 퍼센트가 화면 안에 들어오게 (양 끝 정렬은 유지) */
+}
+
+/* 데이터전송: % 글자 오른쪽 끝 = 진행 막대 오른쪽 끝 */
+.transfer__percent {
+  width: auto;
+  text-align: right;
+}
+
+/* 모바일 세로 화면: 단계 점을 2/3 크기로 (지름 15 → 10, 간격 33 → 22) */
+.is-stacked .phase {
+  width: 10px;
+  height: 74px;
+  gap: 22px;
+}
+.is-stacked .phase__dot,
+.is-stacked .phase__active {
+  width: 10px;
+  height: 10px;
+}
+.is-stacked .phase[data-phase="2"] .phase__active { top: 32px; }
+.is-stacked .phase[data-phase="3"] .phase__active { top: 64px; }
+
+/* ============================================================
+ * 모바일 세로 화면 통일 (모든 단계 페이지 공통)
+ * - 상하좌우 여백 30
+ * - 단계 점: 왼쪽 여백(30)의 가운데(x 10~20), 화면 세로 가운데 — 페이지가 바뀌어도 같은 자리
+ * - 이전/다음 화살표: 아래 양쪽 모서리 (화살표 그림이 화면 끝에서 10, 단계 점과 같은 줄)
+ * ============================================================ */
+html.is-stacked .stage.auth,
+html.is-stacked .stage.exam-info,
+html.is-stacked .stage.student-info,
+html.is-stacked .stage.camera-check,
+html.is-stacked .stage.transfer {
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 30px;
+}
+
+html.is-stacked .stage .phase {
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 37px);
+  align-self: auto;
+}
+
+/* 원·화살표를 흐름에서 빼서 본문이 여백 안 전체 폭을 씀 */
+html.is-stacked .camera-check__left,
+html.is-stacked .camera-check__phase {
+  display: contents;
+}
+html.is-stacked .camera-check__prev {
+  position: absolute;
+  left: 2.5px;    /* 35px 버튼 안 20px 그림 → 그림 왼쪽 끝 10 */
+  bottom: 2.5px;
+  top: auto;
+  margin: 0;
+}
+html.is-stacked .next-col {
+  position: absolute;
+  right: 2.5px;
+  bottom: 2.5px;
+  width: 35px;
+  height: auto;
+  padding: 0;
+}
+
+html.is-stacked .student-info__panel,
+html.is-stacked .camera-check__panel,
+html.is-stacked .exam-info__panel,
+html.is-stacked .transfer__panel {
+  flex: 0 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+html.is-stacked .auth__panel {
+  width: calc((var(--stage-w, 430px) - 60px) / 0.85);
+}
+/* 모바일 말풍선: 오른쪽 끝 = 화살표 그림 오른쪽 끝(화면 끝에서 10), 꼬리는 화살표 가운데 */
+html.is-stacked .hint-bubble {
+  right: 7.5px;
+}
+html.is-stacked .hint-bubble::after {
+  right: 5px;
+}
+
+/* 모바일: 화살표를 바닥에서 조금 위로(10 → 25), 좌우로 10 더 안쪽(10 → 20). 말풍선은 화살표를 따라감 */
+html.is-stacked .camera-check__prev {
+  left: 12.5px;
+  bottom: 17.5px;
+}
+html.is-stacked .next-col {
+  right: 12.5px;
+  bottom: 17.5px;
+}
+
+/* 모바일: 내부 세로 간격 조금 줄임 (가로 길이는 그대로) */
+html.is-stacked .student-info__panel,
+html.is-stacked .camera-check__panel,
+html.is-stacked .exam-info__panel,
+html.is-stacked .transfer__panel {
+  gap: 20px;            /* 25 → 20 : 제목 ↔ 본문 ↔ 버튼 */
+}
+html.is-stacked .student-info__body,
+html.is-stacked .camera-check__body {
+  gap: 18px;            /* 24 → 18 : 표/점검 목록 ↔ 좌석 배치도 */
+}
+html.is-stacked .auth__panel {
+  gap: 48px;            /* 60 → 48 */
+}
+
+/* ============================================================
+ * 데이터전송: 가운데 진행 영역(아이콘·문구·%·막대·전송 대기)은 언제나 패널 정중앙
+ * - 제목은 위 끝, 버튼은 아래 끝에 붙이고, 진행 영역은 패널 세로 가운데
+ * - 서버 미연결이면 막대·전송 대기 줄을 빼서 남은 문구가 정중앙에 오게 함
+ * ============================================================ */
+.transfer__panel {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: stretch; /* 진행 영역·버튼 폭은 그대로(패널 폭) */
+  align-items: center;
+}
+.transfer__panel > .transfer__top > .title {
+  align-self: start;
+  justify-self: center;
+}
+.transfer__actions {
+  align-self: end;
+}
+.transfer[data-server="off"] .progress,
+.transfer[data-server="off"] .transfer__meta {
+  display: none;
+}
+
+/* 모바일: 데이터전송 제목 높이 = 시험정보확인 제목 높이 (두 패널 높이를 같게) */
+html.is-stacked .exam-info__panel,
+html.is-stacked .transfer__panel {
+  height: 270px;
+}
+html.is-stacked .exam-info__panel {
+  justify-content: space-between;
+}
+
+/* 모바일 실시간감지 헤더: '시험 중' ↔ 옆 글자 간격을 다른 항목들과 같게 (좁은 화면에서도 겹치지 않게) */
+html.is-stacked .live-header {
+  gap: 14px;
+  font-size: 11px;
+}
+html.is-stacked .live-header__left,
+html.is-stacked .live-header__right,
+html.is-stacked .live-header__meta {
+  gap: 14px;
+}
+html.is-stacked .live-header__left,
+html.is-stacked .live-header__item {
+  flex-shrink: 0;
+}
+html.is-stacked .transfer__progress,
+html.is-stacked .transfer__actions {
+  width: calc((var(--stage-w, 430px) - 60px) / 0.85); /* 0.85배 축소 후 화면 폭 - 좌우 여백 30 */
+}
+
+/* ============================================================
+ * 불일치 신고 (시험 정보 수정) — 시험정보확인과 같은 틀, 피그마 '불일치 신고'
+ * - 정보 박스 테두리·버튼: #ed5a5d
+ * - 값은 바로 고칠 수 있는 입력칸 (평소엔 글자처럼, 고치는 중에는 밑줄)
+ * ============================================================ */
+.btn--danger-fill {
+  background: #ed5a5d;
+  border-color: #ed5a5d;
+  color: #fff;
+}
+.btn.btn--danger-fill:hover {
+  background: #e04a4d;
+  border-color: #e04a4d;
+}
+.info-box--edit {
+  border-color: #ed5a5d;
+}
+.info-box--edit .info-box__row dd {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+}
+.info-box__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+.info-box__input:hover {
+  border-bottom-color: #d9d9d9;
+}
+.info-box__input:focus {
+  border-bottom-color: #ed5a5d;
+}
+.info-box__input.is-invalid {
+  border-bottom-color: #df2a2d;
+}
+/* 시험일시: 달력 아이콘(16) + 5 간격 + 값 (피그마) */
+.info-box__date {
+  position: relative;
+  gap: 5px;
+}
+.info-box__cal {
+  display: flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.info-box__cal img {
+  width: 16px;
+  height: 16px;
+}
+/* 달력 선택창만 띄우는 숨은 입력 (아이콘 위치에서 열림) */
+.info-box__picker {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 16px;
+  height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 알림벨 숫자: 글꼴 아래 여백(descender) 때문에 숫자가 원 중심보다 0.5px 아래 → 0.07em 올려 원과 정중앙 */
+.live-header__badge span {
+  transform: translate(-50%, calc(-50% - 0.06em));
+}
+
+/* ============================================================
+ * 종료 (피그마 '종료' 770:3259)
+ * - 제목 두 줄(22px Bold, 줄 간격 10) ↔ 캐릭터 25
+ * - 캐릭터 115×245 영역, 화면 아래 끝에 붙음 (피그마처럼 다리 아래는 잘림)
+ * ============================================================ */
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.end__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.end__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4545em; /* 22px 일 때 10 */
+  font-size: var(--end-fs, 22px);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.end__character {
+  position: relative;
+  flex-shrink: 0;
+  width: 115px;
+  height: 245px;
+  overflow: hidden;
+}
+.end__character img {
+  position: absolute;
+  top: -8.09%;
+  left: -64.85%;
+  width: 232.2%;
+  height: 163.43%;
+  max-width: none;
+}
+
+/* 종료: 모바일 배치·확대축소 없음 (end.html 의 <html data-no-stack data-no-scale>)
+ * 제목 위 최대 170, 캐릭터 170×362 고정으로 화면 아래 끝 (사이 간격은 최소 30, 화면 높이에 따라 늘어남) */
+.end {
+  justify-content: flex-start;
+  /* 제목 글자: 기본 22px. 넓은 화면에서는 예전 배율처럼 커짐 (22 × min(폭/723, 높이/407), 최대 1.4배 = 30.8)
+   * 폰처럼 좁은 화면은 22px 그대로 */
+  --end-fs: clamp(22px, min(3.043vw, 5.405vh), 30.8px);
+  /* 기본은 제목 위 170. 창이 낮아져 캐릭터가 잘리려 하면 이 여백만 줄임 (최소 20)
+   * 화면 높이 - 제목(글자 크기 × 2.86) - 간격 30 - 캐릭터 362 */
+  padding-top: max(20px, min(170px, calc(var(--stage-h, 100vh) - 392px - var(--end-fs) * 2.86)));
+}
+.end__character {
+  /* 170×362 고정. 창 크기와 상관없이 커지거나 줄지 않음 */
+  height: 362px;
+  width: 170px;
+}
+
+/* 모바일 세로 말풍선: 바로 전 좁은 데스크톱 크기(8px)와 같게 → 화면을 줄일 때 커지지 않음 */
+html.is-stacked .hint-bubble {
+  padding: 4px 5px;
+  font-size: 8px;
+}
+
+/* 카메라연결확인 점검 목록: 상태(점검 대기/완료…)와 버튼(카메라 켜기/점검 실행…)을
+ * 줄마다 같은 위치에 — 상태 열 54 · 버튼 열 62 고정, 각 열 안에서 가운데 정렬 */
+.check-list__status {
+  display: grid;
+  grid-template-columns: 54px 62px;
+  column-gap: 11px;
+  justify-content: end;
+  align-items: center;
+}
+.check-list__status > .pill,
+.check-list__status > .check-btn {
+  justify-self: center;
+}
+/* 종료: 제목은 위 70, 캐릭터는 늘 화면 아래 끝 (사이 간격은 화면 높이에 따라 자연스럽게) */
+.end__panel {
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
+
+/* ============================================================
+ * 실시간 감지: 행동 경고 카드 (원본 디자인의 0.9배, --u = 원본 1px)
+ * ============================================================ */
+.warning {
+  --u: 0.9px;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  pointer-events: none;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(50 * var(--u));
+  width: calc(394 * var(--u));
+  padding: calc(40 * var(--u));
+  transform: translateX(-50%);
+  border: calc(2 * var(--u)) solid #ef1d1d;
+  border-radius: calc(18 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.25);
+  color: #ef1d1d;
+  font-size: calc(24 * var(--u));
+  line-height: normal;
+  text-align: center;
+}
+.warning__head { width: calc(291 * var(--u)); }
+.warning__body {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: calc(30 * var(--u));
+  color: #313131;
+  font-size: calc(18 * var(--u));
+}
+.warning__who { display: flex; align-items: center; justify-content: space-between; gap: calc(20 * var(--u)); }
+.warning__seat { width: calc(43 * var(--u)); }
+.warning__name { width: calc(91 * var(--u)); }
+.warning__no { width: calc(136 * var(--u)); }
+
+.warning[hidden] { display: none; }
+
+/* 경고 카드 깜빡임: 1초에 한 번 */
+.warning:not([hidden]) { animation: warn-blink 1s ease-in-out infinite; }
+@keyframes warn-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .warning:not([hidden]) { animation: none; } }

@@ -1,0 +1,72 @@
+{
+ "video": "부정행위 영상 (1).mov",
+ "fps": 29.98516173706598,
+ "sample_fps": 2.0,
+ "n_crops": 3046,
+ "n_excluded": 324,
+ "n_students": 5,
+ "classes": [
+  "normal",
+  "note",
+  "passing",
+  "looking_around",
+  "phone_use"
+ ],
+ "per_class": {
+  "normal": 2353,
+  "looking_around": 105,
+  "note": 148,
+  "phone_use": 403,
+  "passing": 37
+ },
+ "per_class_high_conf": {
+  "normal": 2353,
+  "looking_around": 86,
+  "note": 97,
+  "phone_use": 107,
+  "passing": 2
+ },
+ "per_student": {
+  "e01": {
+   "normal": 625,
+   "note": 0,
+   "passing": 0,
+   "looking_around": 18,
+   "phone_use": 8
+  },
+  "e02": {
+   "normal": 442,
+   "note": 9,
+   "passing": 2,
+   "looking_around": 16,
+   "phone_use": 95
+  },
+  "e03": {
+   "normal": 571,
+   "note": 0,
+   "passing": 13,
+   "looking_around": 17,
+   "phone_use": 22
+  },
+  "e04": {
+   "normal": 459,
+   "note": 31,
+   "passing": 22,
+   "looking_around": 38,
+   "phone_use": 36
+  },
+  "e05": {
+   "normal": 256,
+   "note": 108,
+   "passing": 0,
+   "looking_around": 16,
+   "phone_use": 242
+  }
+ },
+ "excluded_reason": {
+  "transition": 178,
+  "uncertain": 25,
+  "absent": 61,
+  "end": 60
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "ckpt": "models/v2/final_model_v2.pt",
+ "split": "test_new",
+ "n": 154,
+ "cam_in_person_mean": 0.7851898325063391,
+ "person_area_mean": 0.5898544991053976,
+ "concentration_ratio": 1.3311585038296678,
+ "cam_in_person_correct": 0.7556936327720541,
+ "cam_in_person_wrong": 0.8314005454233855
+}
+{
+ "ckpt": "models/v2/N13_convnext_oldnew_crop224_r4/best.pt",
+ "split": "test_new",
+ "n": 154,
+ "cam_in_person_mean": 0.6075355596535363,
+ "person_area_mean": 0.5898544991053976,
+ "concentration_ratio": 1.0299752914912996,
+ "cam_in_person_correct": 0.6186413727129582,
+ "cam_in_person_wrong": 0.5797710270049817
+}
+{
+ "ckpt": "models/v2/N18_vit_ft_s5_crop224_r4/best.pt",
+ "split": "test_new",
+ "n": 154,
+ "cam_in_person_mean": 0.6130851641568777,
+ "person_area_mean": 0.5898544991053976,
+ "concentration_ratio": 1.0393837210476702,
+ "cam_in_person_correct": 0.6151798148078165,
+ "cam_in_person_wrong": 0.6120480070384517
+}
+{
+ "ckpt": "models/v2/final_model_v2.pt",
+ "split": "test_old",
+ "n": 393,
+ "cam_in_person_mean": 0.9299722888499191,
+ "person_area_mean": 0.8307230025423018,
+ "concentration_ratio": 1.119473381625259,
+ "cam_in_person_correct": 0.9314039771340736,
+ "cam_in_person_wrong": 0.9017906352565596
+}
+{
+ "ckpt": "models/v2/N13_convnext_oldnew_crop224_r4/best.pt",
+ "split": "test_old",
+ "n": 393,
+ "cam_in_person_mean": 0.8617118777444973,
+ "person_area_mean": 0.8307230025423018,
+ "concentration_ratio": 1.037303499611012,
+ "cam_in_person_correct": 0.8630899401650773,
+ "cam_in_person_wrong": 0.8360110136006818
+}
+{
+ "ckpt": "models/v2/N18_vit_ft_s5_crop224_r4/best.pt",
+ "split": "test_old",
+ "n": 393,
+ "cam_in_person_mean": 0.8409036876695634,
+ "person_area_mean": 0.8307230025423018,
+ "concentration_ratio": 1.0122552103361833,
+ "cam_in_person_correct": 0.844135600858362,
+ "cam_in_person_wrong": 0.8115678602635449
+}
+DONE

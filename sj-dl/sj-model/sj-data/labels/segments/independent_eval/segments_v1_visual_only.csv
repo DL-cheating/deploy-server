@@ -1,0 +1,44 @@
+student_id,start_s,end_s,label,confidence,note
+e01,203,213,looking_around,high,고개를 옆으로 돌려 옆자리 쪽 응시
+e02,47.5,57,phone_use,high,책상 위 휴대폰 조작
+e02,75,81,looking_around,high,고개 들어 옆/뒤쪽 응시
+e02,110,115.5,note,medium,작은 쪽지를 손에서 접음
+e02,115.5,117.5,passing,high,쪽지를 어깨 너머 뒤(e03)로 던져 건넴 (giver)
+e02,131.5,140.5,phone_use,medium,휴대폰 꺼내 책상 아래(무릎)에서 봄 - 132초에만 기기 보임
+e02,191,195,looking_around,high,상체 숙이고 옆쪽 응시
+e02,210,233,note,medium,두 주먹 사이에 쥔 것을 들여다봄 (쪽지 추정)
+e02,281.5,313,absent,high,자리 비움 (일어나서 화면 밖으로 이동 후 복귀)
+e03,0,5,uncertain,low,왼손에 흰 종이 - 시험지인지 쪽지인지 불명 (e02 머리에 가림)
+e03,13,19.5,uncertain,low,종이를 세워 들고 있음 - 용도 불명
+e03,19.5,23.5,looking_around,high,고개를 옆으로 크게 돌림
+e03,117.5,119.5,passing,medium,e02가 던진 쪽지를 집음 (receiver)
+e03,143.5,146,uncertain,low,옆 빈자리 쪽으로 팔을 길게 뻗음 - 상대 안 보임
+e03,210.5,215.5,looking_around,medium,옆으로 팔 뻗으며 고개 돌려 응시
+e03,253,255.5,uncertain,low,고개 기울임
+e03,321,323.5,uncertain,low,잠깐 옆 응시
+e04,26.5,28.5,note,medium,왼손에 작은 흰 쪽지
+e04,28.5,29.5,uncertain,low,곁눈질
+e04,38,47.5,phone_use,high,책상 위 휴대폰 집어 손에 들고 봄 (46초 얼굴 앞까지 듦)
+e04,53.5,56.5,looking_around,high,고개 돌려 옆 응시
+e04,112.5,118.5,uncertain,low,책상에 엎드려 앞자리(e05) 쪽으로 팔 내림 - 건네기 시도인지 불명
+e04,127.5,130.5,looking_around,high,고개 돌려 옆 응시
+e04,144.5,146,uncertain,low,옆으로 손 뻗음
+e04,146,149,note,medium,두 손으로 작은 종이 펴 봄
+e04,153.5,158.5,looking_around,high,옆 응시 후 상체를 크게 기울임
+e04,217,227.5,phone_use,high,두 손으로 휴대폰 들고 조작
+e04,230.5,235.5,note,high,쪽지 펴서 손바닥 위에서 읽음
+e04,253.5,256.5,uncertain,low,책상 앞쪽으로 팔 내리고 e05 쪽 응시
+e04,275,277,uncertain,low,곁눈질
+e05,35,46,uncertain,low,두 손에 어두운 물체(휴대폰 추정) 쥔 채 정면 응시
+e05,46,91,phone_use,medium,손에 쥔 휴대폰을 턱 괴고 내려다봄
+e05,113.5,119.5,looking_around,high,뒤(e04) 돌아봄
+e05,135.5,137.5,looking_around,medium,옆으로 몸 돌려 화면 밖으로 손 뻗음
+e05,137.5,139,phone_use,high,휴대폰 가로로 두 손에 듦
+e05,167,187,phone_use,high,시험지 위에 휴대폰 놓고 조작
+e05,187,191,uncertain,low,휴대폰을 시험지 밑으로 숨기는 중
+e05,217,223,phone_use,high,책상 아래 무릎 위 휴대폰
+e05,267.5,270.5,looking_around,high,옆으로 몸 돌려 화면 밖으로 손 뻗음
+e05,270.5,273.5,note,high,노란 쪽지 손에 들고 봄
+e05,273.5,275,uncertain,low,쪽지 든 채 다시 옆으로 손 뻗음 (건네기 가능성 - 상대 안 보임)
+e05,275,330,note,medium,쪽지를 손에 쥐고/책상에 두고 보며 필기
+ALL,330,337,end,high,촬영 종료 구간 (책 덮음·일어남·대화)

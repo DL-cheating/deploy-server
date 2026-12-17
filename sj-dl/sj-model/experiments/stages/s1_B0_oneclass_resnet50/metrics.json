@@ -1,0 +1,99 @@
+{
+ "args": {
+  "task": "binary",
+  "classes": "normal,note,looking_around,phone_use",
+  "model": "resnet50.a1_in1k",
+  "exp": "s1_B0_oneclass_resnet50",
+  "img": 224,
+  "resize": "letterbox",
+  "aug": "strong",
+  "epochs": 15,
+  "bs": 32,
+  "lr": 0.0001,
+  "head_lr_mult": 10.0,
+  "wd": 0.05,
+  "drop": 0.2,
+  "loss": "ce",
+  "ls": 0.0,
+  "mixup": 0.0,
+  "balance": "none",
+  "freeze": false,
+  "scratch": false,
+  "patience": 0,
+  "seed": 42,
+  "workers": 0,
+  "evaluate": null,
+  "on": "test,video",
+  "oneclass": true
+ },
+ "val": {
+  "knn5": {
+   "n": 336,
+   "accuracy": 0.8333333333333334,
+   "macro_f1": 0.7683101019553761,
+   "per_class": {
+    "normal": {
+     "precision": 0.6219512195121951,
+     "recall": 0.6710526315789473,
+     "f1": 0.6455696202531646,
+     "support": 76
+    },
+    "suspicious": {
+     "precision": 0.9015748031496063,
+     "recall": 0.8807692307692307,
+     "f1": 0.8910505836575876,
+     "support": 260
+    }
+   },
+   "confusion_matrix": [
+    [
+     51,
+     25
+    ],
+    [
+     31,
+     229
+    ]
+   ],
+   "fpr_normal_as_warning": 0.32894736842105265,
+   "fnr_warning_as_normal": 0.11923076923076924,
+   "auroc_normal_vs_warning": 0.8649291497975706,
+   "threshold": 0.41999999999999993,
+   "note": "threshold 를 val 에서 맞춤 -> 낙관적 추정치"
+  },
+  "mahalanobis": {
+   "n": 336,
+   "accuracy": 0.8035714285714286,
+   "macro_f1": 0.7053414828594207,
+   "per_class": {
+    "normal": {
+     "precision": 0.5757575757575758,
+     "recall": 0.5,
+     "f1": 0.5352112676056338,
+     "support": 76
+    },
+    "suspicious": {
+     "precision": 0.8592592592592593,
+     "recall": 0.8923076923076924,
+     "f1": 0.8754716981132076,
+     "support": 260
+    }
+   },
+   "confusion_matrix": [
+    [
+     38,
+     38
+    ],
+    [
+     28,
+     232
+    ]
+   ],
+   "fpr_normal_as_warning": 0.5,
+   "fnr_warning_as_normal": 0.1076923076923077,
+   "auroc_normal_vs_warning": 0.7907894736842105,
+   "threshold": 0.27999999999999997,
+   "note": "threshold 를 val 에서 맞춤 -> 낙관적 추정치"
+  }
+ }
+}

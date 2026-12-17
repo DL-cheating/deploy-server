@@ -1,0 +1,165 @@
+r0b {'FL': [792, 784, 211, 216], 'BL': [878, 662, 132, 139], 'BR': [1308, 655, 168, 199], 'FR': [1427, 813, 184, 273]}
+r0b frames 73 crops 292
+r1 {'FL': [795, 787, 193, 239], 'BL': [890, 662, 126, 140], 'BR': [1313, 650, 175, 187], 'FR': [1426, 788, 220, 250]}
+r1 frames 352 crops 841
+r6 {'FL': [781, 784, 182, 227], 'BL': [887, 670, 122, 132], 'BR': [1307, 656, 158, 202], 'FR': [1411, 804, 183, 234]}
+r6 frames 502 crops 1439
+r2 {'FL': [773, 798, 166, 210], 'BL': [889, 660, 142, 154], 'BR': [1285, 652, 142, 169], 'FR': [1430, 788, 247, 273]}
+r2 frames 732 crops 1879
+r3 {'FL': [763, 782, 189, 222], 'BL': [898, 652, 170, 194], 'BR': [1288, 662, 137, 190], 'FR': [1426, 804, 182, 208]}
+r3 frames 1007 crops 2442
+Counter({('r6', 'normal'): 598, ('r3', 'normal'): 390, ('r1', 'normal'): 371, ('r2', 'normal'): 322, ('r0b', 'normal'): 292, ('r1', 'note'): 168, ('r2', 'looking_around'): 65, ('r3', 'phone_use'): 62, ('r3', 'looking_around'): 59, ('r3', 'note'): 46, ('r2', 'phone_use'): 31, ('r2', 'passing'): 22, ('r1', 'passing'): 10, ('r3', 'passing'): 6})
+Counter({('B', 'normal'): 539, ('C', 'normal'): 517, ('A', 'normal'): 463, ('D', 'normal'): 454, ('A', 'note'): 120, ('A', 'looking_around'): 83, ('C', 'note'): 48, ('D', 'note'): 46, ('C', 'phone_use'): 36, ('B', 'phone_use'): 31, ('D', 'phone_use'): 26, ('B', 'looking_around'): 22, ('D', 'passing'): 14, ('A', 'passing'): 10, ('C', 'looking_around'): 10, ('D', 'looking_around'): 9, ('C', 'passing'): 8, ('B', 'passing'): 6})
+  drop-train-labels note: 3728 -> 3283
+[E12_c_384_t1v5] train=[2000, 672, 709, 771, 1106] (new x4, extra=-) view=person img=384 up=None loss=ce balance=none seed=42
+  init: {'full': 182, 'partial_head': 0, 'skipped': 0, 'from_names': ['normal', 'note', 'passing', 'looking_around', 'phone_use']}
+       select(val_new, note 제외) f1=0.6680 fpr=0.095 fnr=0.405
+       val_t1 recall=[0.96, 0.0, 0.17, 0.59, 0.0] fpr=0.041
+  ep01 loss=0.5326 | new f1=0.5210 fpr=0.095 fnr=0.537 | old f1=0.8588 (1024s)
+       select(val_new, note 제외) f1=0.8586 fpr=0.032 fnr=0.238
+       val_t1 recall=[1.0, 0.0, 0.0, 0.0, 0.0] fpr=0.000
+  ep02 loss=0.1028 | new f1=0.6719 fpr=0.032 fnr=0.407 | old f1=0.7789 (1894s)
+       select(val_new, note 제외) f1=0.8225 fpr=0.063 fnr=0.190
+       val_t1 recall=[0.99, 0.0, 0.33, 0.73, 0.0] fpr=0.005
+  ep03 loss=0.0580 | new f1=0.6426 fpr=0.063 fnr=0.370 | old f1=0.8037 (2760s)
+       select(val_new, note 제외) f1=0.7357 fpr=0.016 fnr=0.381
+       val_t1 recall=[1.0, 0.0, 0.0, 0.0, 0.0] fpr=0.003
+  ep04 loss=0.0355 | new f1=0.5747 fpr=0.016 fnr=0.519 | old f1=0.7836 (3647s)
+       select(val_new, note 제외) f1=0.8890 fpr=0.048 fnr=0.214
+       val_t1 recall=[0.99, 0.0, 0.17, 0.29, 0.0] fpr=0.008
+  ep05 loss=0.0142 | new f1=0.6961 fpr=0.048 fnr=0.389 | old f1=0.8090 (4520s)
+       select(val_new, note 제외) f1=0.8909 fpr=0.016 fnr=0.238
+       val_t1 recall=[1.0, 0.0, 0.17, 0.14, 0.0] fpr=0.003
+  ep06 loss=0.0105 | new f1=0.6977 fpr=0.016 fnr=0.407 | old f1=0.8139 (5351s)
+{"exp": "E12_c_384_t1v5", "model": "convnext_tiny", "view": "person", "img": 384, "upscale_from": "", "loss": "ce", "balance": "none", "extra_train": "t1v5:r0b,r1,r2,r6-old:note", "epochs": 6, "seed": 42, "best_epoch": 6, "vn_f1": 0.6977, "vn_fpr": 0.0159, "vn_fnr": 0.4074, "tn_f1": 0.5198, "tn_fpr": 0.0735, "tn_fnr": 0.5349, "dev_f1": 0.5938, "dev_recall": 0.5862, "dev_fpr": 0.0458, "dev_fnr": 0.4857, "dev_auroc": 0.8434, "vo_f1": 0.8139, "to_f1": 0.7514, "ext_auroc": 0.7069, "ext_fpr": 0.2563, "ext_fnr": 0.4444, "ms_mps": 28.5, "train_s": 5351}
+  drop-train-labels note: 3728 -> 3283
+[E12_v_384_t1v5] train=[2000, 672, 709, 771, 1106] (new x4, extra=-) view=person img=384 up=None loss=ce balance=none seed=42
+  init: {'full': 'all', 'pos_embed_resampled': True}
+       select(val_new, note 제외) f1=0.6362 fpr=0.079 fnr=0.476
+       val_t1 recall=[0.95, 0.0, 0.0, 0.07, 0.0] fpr=0.046
+  ep01 loss=0.8171 | new f1=0.4964 fpr=0.079 fnr=0.574 | old f1=0.8527 (375s)
+       select(val_new, note 제외) f1=0.6541 fpr=0.143 fnr=0.452
+       val_t1 recall=[0.9, 0.0, 0.0, 0.0, 0.0] fpr=0.100
+  ep02 loss=0.1944 | new f1=0.5104 fpr=0.143 fnr=0.574 | old f1=0.8550 (733s)
+       select(val_new, note 제외) f1=0.6957 fpr=0.016 fnr=0.500
+       val_t1 recall=[0.87, 0.0, 0.0, 0.0, 0.0] fpr=0.128
+  ep03 loss=0.1210 | new f1=0.5436 fpr=0.016 fnr=0.611 | old f1=0.8464 (1090s)
+       select(val_new, note 제외) f1=0.7138 fpr=0.016 fnr=0.476
+       val_t1 recall=[0.95, 0.0, 0.17, 0.0, 0.0] fpr=0.051
+  ep04 loss=0.0754 | new f1=0.5580 fpr=0.016 fnr=0.593 | old f1=0.8258 (1446s)
+       select(val_new, note 제외) f1=0.7138 fpr=0.016 fnr=0.476
+       val_t1 recall=[0.99, 0.0, 0.0, 0.0, 0.0] fpr=0.010
+  ep05 loss=0.0394 | new f1=0.5580 fpr=0.016 fnr=0.593 | old f1=0.8402 (1808s)
+       select(val_new, note 제외) f1=0.7138 fpr=0.016 fnr=0.476
+       val_t1 recall=[0.99, 0.0, 0.17, 0.0, 0.0] fpr=0.010
+  ep06 loss=0.0287 | new f1=0.5580 fpr=0.016 fnr=0.593 | old f1=0.8364 (2172s)
+{"exp": "E12_v_384_t1v5", "model": "vit_small_patch16_224", "view": "person", "img": 384, "upscale_from": "", "loss": "ce", "balance": "none", "extra_train": "t1v5:r0b,r1,r2,r6-old:note", "epochs": 6, "seed": 42, "best_epoch": 4, "vn_f1": 0.558, "vn_fpr": 0.0159, "vn_fnr": 0.5926, "tn_f1": 0.3622, "tn_fpr": 0.0294, "tn_fnr": 0.6395, "dev_f1": 0.4553, "dev_recall": 0.4863, "dev_fpr": 0.0229, "dev_fnr": 0.6214, "dev_auroc": 0.765, "vo_f1": 0.8258, "to_f1": 0.7137, "ext_auroc": 0.8393, "ext_fpr": 0.1024, "ext_fnr": 0.4119, "ms_mps": 24.9, "train_s": 2172}
+E02b_c_384                   all        n= 2442 macroR=0.362 FPR=0.161 FNR=0.522 recall=[0.839, 0.009, 0.474, 0.468, 0.022]
+E02b_c_384                   r2         n=  440 macroR=0.308 FPR=0.36 FNR=0.585 recall=[0.64, None, 0.5, 0.092, 0.0]
+E02b_c_384                   not_r2     n= 2002 macroR=0.448 FPR=0.122 FNR=0.501 recall=[0.878, 0.009, 0.438, 0.881, 0.032]
+E02b_c_384                   r3         n=  563 macroR=0.513 FPR=0.226 FNR=0.405 recall=[0.774, 0.043, 0.833, 0.881, 0.032]
+E02b_c_384                   r3_A       n=  152 macroR=0.758 FPR=0.366 FNR=0.0 recall=[0.634, None, None, 0.881, None]
+E02b_c_384                   r3_B       n=  114 macroR=0.902 FPR=0.028 FNR=0.167 recall=[0.972, None, 0.833, None, None]
+E02b_c_384                   r3_C       n=  148 macroR=0.426 FPR=0.205 FNR=0.944 recall=[0.795, None, None, None, 0.056]
+E02b_c_384                   r3_D       n=  149 macroR=0.226 FPR=0.364 FNR=0.486 recall=[0.636, 0.043, None, None, 0.0]
+E02b_c_384                   person_A   n=  676 macroR=0.404 FPR=0.212 FNR=0.272 recall=[0.788, 0.0, 0.2, 0.627, None]
+E02b_c_384                   person_B   n=  598 macroR=0.461 FPR=0.032 FNR=0.864 recall=[0.968, None, 0.833, 0.045, 0.0]
+E02b_c_384                   person_C   n=  619 macroR=0.182 FPR=0.145 FNR=0.98 recall=[0.855, 0.0, 0.0, 0.0, 0.056]
+E02b_c_384                   person_D   n=  549 macroR=0.421 FPR=0.28 FNR=0.379 recall=[0.72, 0.043, 0.786, 0.556, 0.0]
+E02b_v_384                   all        n= 2442 macroR=0.378 FPR=0.312 FNR=0.522 recall=[0.688, 0.0, 0.368, 0.782, 0.054]
+E02b_v_384                   r2         n=  440 macroR=0.452 FPR=0.37 FNR=0.449 recall=[0.63, None, 0.591, 0.585, 0.0]
+E02b_v_384                   not_r2     n= 2002 macroR=0.369 FPR=0.3 FNR=0.547 recall=[0.7, 0.0, 0.062, 1.0, 0.081]
+E02b_v_384                   r3         n=  563 macroR=0.382 FPR=0.336 FNR=0.439 recall=[0.664, 0.0, 0.167, 1.0, 0.081]
+E02b_v_384                   r3_A       n=  152 macroR=0.963 FPR=0.075 FNR=0.0 recall=[0.925, None, None, 1.0, None]
+E02b_v_384                   r3_B       n=  114 macroR=0.315 FPR=0.537 FNR=0.167 recall=[0.463, None, 0.167, None, None]
+E02b_v_384                   r3_C       n=  148 macroR=0.381 FPR=0.295 FNR=0.944 recall=[0.705, None, None, None, 0.056]
+E02b_v_384                   r3_D       n=  149 macroR=0.229 FPR=0.429 FNR=0.569 recall=[0.571, 0.0, None, None, 0.115]
+E02b_v_384                   person_A   n=  676 macroR=0.474 FPR=0.104 FNR=0.526 recall=[0.896, 0.0, 0.0, 1.0, None]
+E02b_v_384                   person_B   n=  598 macroR=0.288 FPR=0.469 FNR=0.559 recall=[0.531, None, 0.167, 0.455, 0.0]
+E02b_v_384                   person_C   n=  619 macroR=0.173 FPR=0.315 FNR=0.52 recall=[0.685, 0.0, 0.125, 0.0, 0.056]
+E02b_v_384                   person_D   n=  549 macroR=0.417 FPR=0.333 FNR=0.495 recall=[0.667, 0.0, 0.857, 0.444, 0.115]
+final_v3                     all        n= 2442 macroR=0.394 FPR=0.191 FNR=0.563 recall=[0.809, 0.0, 0.447, 0.694, 0.022]
+final_v3                     r2         n=  440 macroR=0.415 FPR=0.363 FNR=0.542 recall=[0.637, None, 0.591, 0.431, 0.0]
+final_v3                     not_r2     n= 2002 macroR=0.422 FPR=0.157 FNR=0.57 recall=[0.843, 0.0, 0.25, 0.983, 0.032]
+final_v3                     r3         n=  563 macroR=0.456 FPR=0.236 FNR=0.491 recall=[0.764, 0.0, 0.5, 0.983, 0.032]
+final_v3                     r3_A       n=  152 macroR=0.857 FPR=0.269 FNR=0.0 recall=[0.731, None, None, 0.983, None]
+final_v3                     r3_B       n=  114 macroR=0.662 FPR=0.176 FNR=0.167 recall=[0.824, None, 0.5, None, None]
+final_v3                     r3_C       n=  148 macroR=0.426 FPR=0.205 FNR=0.944 recall=[0.795, None, None, None, 0.056]
+final_v3                     r3_D       n=  149 macroR=0.225 FPR=0.325 FNR=0.694 recall=[0.675, 0.0, None, None, 0.0]
+final_v3                     person_A   n=  676 macroR=0.459 FPR=0.179 FNR=0.315 recall=[0.821, 0.0, 0.1, 0.916, None]
+final_v3                     person_B   n=  598 macroR=0.389 FPR=0.171 FNR=0.797 recall=[0.829, None, 0.5, 0.227, 0.0]
+final_v3                     person_C   n=  619 macroR=0.181 FPR=0.153 FNR=0.961 recall=[0.847, 0.0, 0.0, 0.0, 0.056]
+final_v3                     person_D   n=  549 macroR=0.443 FPR=0.271 FNR=0.547 recall=[0.729, 0.0, 0.929, 0.556, 0.0]
+E08_c_384_all                all        n= 2442 macroR=0.360 FPR=0.074 FNR=0.68 recall=[0.926, 0.0, 0.211, 0.556, 0.108]
+E08_c_384_all                r2         n=  440 macroR=0.337 FPR=0.149 FNR=0.746 recall=[0.851, None, 0.182, 0.185, 0.129]
+E08_c_384_all                not_r2     n= 2002 macroR=0.451 FPR=0.059 FNR=0.658 recall=[0.941, 0.0, 0.25, 0.966, 0.097]
+E08_c_384_all                r3         n=  563 macroR=0.517 FPR=0.146 FNR=0.566 recall=[0.854, 0.0, 0.667, 0.966, 0.097]
+E08_c_384_all                r3_A       n=  152 macroR=0.951 FPR=0.065 FNR=0.034 recall=[0.935, None, None, 0.966, None]
+E08_c_384_all                r3_B       n=  114 macroR=0.768 FPR=0.13 FNR=0.167 recall=[0.87, None, 0.667, None, None]
+E08_c_384_all                r3_C       n=  148 macroR=0.423 FPR=0.321 FNR=0.833 recall=[0.679, None, None, None, 0.167]
+E08_c_384_all                r3_D       n=  149 macroR=0.329 FPR=0.013 FNR=0.903 recall=[0.987, 0.0, None, None, 0.0]
+E08_c_384_all                person_A   n=  676 macroR=0.400 FPR=0.086 FNR=0.559 recall=[0.914, 0.0, 0.0, 0.687, None]
+E08_c_384_all                person_B   n=  598 macroR=0.486 FPR=0.032 FNR=0.78 recall=[0.968, None, 0.667, 0.182, 0.129]
+E08_c_384_all                person_C   n=  619 macroR=0.216 FPR=0.087 FNR=0.843 recall=[0.913, 0.0, 0.0, 0.0, 0.167]
+E08_c_384_all                person_D   n=  549 macroR=0.416 FPR=0.097 FNR=0.716 recall=[0.903, 0.0, 0.286, 0.889, 0.0]
+E08_v_384_all                all        n= 2442 macroR=0.258 FPR=0.033 FNR=0.832 recall=[0.967, 0.009, 0.132, 0.032, 0.151]
+E08_v_384_all                r2         n=  440 macroR=0.317 FPR=0.022 FNR=0.856 recall=[0.978, None, 0.227, 0.062, 0.0]
+E08_v_384_all                not_r2     n= 2002 macroR=0.240 FPR=0.036 FNR=0.823 recall=[0.964, 0.009, 0.0, 0.0, 0.226]
+E08_v_384_all                r3         n=  563 macroR=0.229 FPR=0.123 FNR=0.884 recall=[0.877, 0.043, 0.0, 0.0, 0.226]
+E08_v_384_all                r3_A       n=  152 macroR=0.494 FPR=0.011 FNR=1.0 recall=[0.989, None, None, 0.0, None]
+E08_v_384_all                r3_B       n=  114 macroR=0.486 FPR=0.028 FNR=0.5 recall=[0.972, None, 0.0, None, None]
+E08_v_384_all                r3_C       n=  148 macroR=0.520 FPR=0.348 FNR=0.611 recall=[0.652, None, None, None, 0.389]
+E08_v_384_all                r3_D       n=  149 macroR=0.326 FPR=0.065 FNR=0.958 recall=[0.935, 0.043, None, None, 0.0]
+E08_v_384_all                person_A   n=  676 macroR=0.249 FPR=0.002 FNR=0.991 recall=[0.998, 0.0, 0.0, 0.0, None]
+E08_v_384_all                person_B   n=  598 macroR=0.246 FPR=0.015 FNR=0.949 recall=[0.985, None, 0.0, 0.0, 0.0]
+E08_v_384_all                person_C   n=  619 macroR=0.259 FPR=0.093 FNR=0.431 recall=[0.907, 0.0, 0.0, 0.0, 0.389]
+E08_v_384_all                person_D   n=  549 macroR=0.365 FPR=0.02 FNR=0.832 recall=[0.98, 0.043, 0.357, 0.444, 0.0]
+final_v4                     all        n= 2442 macroR=0.294 FPR=0.052 FNR=0.791 recall=[0.948, 0.0, 0.158, 0.258, 0.108]
+final_v4                     r2         n=  440 macroR=0.344 FPR=0.059 FNR=0.771 recall=[0.941, None, 0.182, 0.123, 0.129]
+final_v4                     not_r2     n= 2002 macroR=0.316 FPR=0.05 FNR=0.798 recall=[0.95, 0.0, 0.125, 0.407, 0.097]
+final_v4                     r3         n=  563 macroR=0.340 FPR=0.138 FNR=0.786 recall=[0.862, 0.0, 0.333, 0.407, 0.097]
+final_v4                     r3_A       n=  152 macroR=0.671 FPR=0.065 FNR=0.593 recall=[0.935, None, None, 0.407, None]
+final_v4                     r3_B       n=  114 macroR=0.625 FPR=0.083 FNR=0.167 recall=[0.917, None, 0.333, None, None]
+final_v4                     r3_C       n=  148 macroR=0.419 FPR=0.33 FNR=0.833 recall=[0.67, None, None, None, 0.167]
+final_v4                     r3_D       n=  149 macroR=0.325 FPR=0.026 FNR=0.972 recall=[0.974, 0.0, None, None, 0.0]
+final_v4                     person_A   n=  676 macroR=0.310 FPR=0.05 FNR=0.784 recall=[0.95, 0.0, 0.0, 0.289, None]
+final_v4                     person_B   n=  598 macroR=0.371 FPR=0.024 FNR=0.831 recall=[0.976, None, 0.333, 0.045, 0.129]
+final_v4                     person_C   n=  619 macroR=0.215 FPR=0.091 FNR=0.804 recall=[0.909, 0.0, 0.0, 0.0, 0.167]
+final_v4                     person_D   n=  549 macroR=0.404 FPR=0.042 FNR=0.768 recall=[0.958, 0.0, 0.286, 0.778, 0.0]
+E12_c_384_t1v5               all        n= 2442 macroR=0.714 FPR=0.004 FNR=0.305 recall=[0.996, 0.785, 0.868, 0.589, 0.333]
+E12_c_384_t1v5               r2         n=  440 macroR=0.996 FPR=0.016 FNR=0.0 recall=[0.984, None, 1.0, 1.0, 1.0]
+E12_c_384_t1v5               not_r2     n= 2002 macroR=0.521 FPR=0.002 FNR=0.407 recall=[0.998, 0.785, 0.688, 0.136, 0.0]
+E12_c_384_t1v5               r3         n=  563 macroR=0.260 FPR=0.003 FNR=0.827 recall=[0.997, 0.0, 0.167, 0.136, 0.0]
+E12_c_384_t1v5               r3_A       n=  152 macroR=0.562 FPR=0.011 FNR=0.508 recall=[0.989, None, None, 0.136, None]
+E12_c_384_t1v5               r3_B       n=  114 macroR=0.584 FPR=0.0 FNR=0.833 recall=[1.0, None, 0.167, None, None]
+E12_c_384_t1v5               r3_C       n=  148 macroR=0.500 FPR=0.0 FNR=1.0 recall=[1.0, None, None, None, 0.0]
+E12_c_384_t1v5               r3_D       n=  149 macroR=0.333 FPR=0.0 FNR=1.0 recall=[1.0, 0.0, None, None, 0.0]
+E12_c_384_t1v5               person_A   n=  676 macroR=0.846 FPR=0.002 FNR=0.141 recall=[0.998, 1.0, 1.0, 0.386, None]
+E12_c_384_t1v5               person_B   n=  598 macroR=0.791 FPR=0.004 FNR=0.085 recall=[0.996, None, 0.167, 1.0, 1.0]
+E12_c_384_t1v5               person_C   n=  619 macroR=0.800 FPR=0.002 FNR=0.353 recall=[0.998, 1.0, 1.0, 1.0, 0.0]
+E12_c_384_t1v5               person_D   n=  549 macroR=0.598 FPR=0.009 FNR=0.758 recall=[0.991, 0.0, 1.0, 1.0, 0.0]
+E12_v_384_t1v5               all        n= 2442 macroR=0.689 FPR=0.031 FNR=0.358 recall=[0.969, 0.785, 0.842, 0.516, 0.333]
+E12_v_384_t1v5               r2         n=  440 macroR=0.981 FPR=0.016 FNR=0.017 recall=[0.984, None, 0.955, 0.985, 1.0]
+E12_v_384_t1v5               not_r2     n= 2002 macroR=0.488 FPR=0.035 FNR=0.473 recall=[0.965, 0.785, 0.688, 0.0, 0.0]
+E12_v_384_t1v5               r3         n=  563 macroR=0.223 FPR=0.051 FNR=0.96 recall=[0.949, 0.0, 0.167, 0.0, 0.0]
+E12_v_384_t1v5               r3_A       n=  152 macroR=0.398 FPR=0.204 FNR=0.898 recall=[0.796, None, None, 0.0, None]
+E12_v_384_t1v5               r3_B       n=  114 macroR=0.584 FPR=0.0 FNR=0.833 recall=[1.0, None, 0.167, None, None]
+E12_v_384_t1v5               r3_C       n=  148 macroR=0.495 FPR=0.009 FNR=1.0 recall=[0.991, None, None, None, 0.0]
+E12_v_384_t1v5               r3_D       n=  149 macroR=0.333 FPR=0.0 FNR=1.0 recall=[1.0, 0.0, None, None, 0.0]
+E12_v_384_t1v5               person_A   n=  676 macroR=0.794 FPR=0.114 FNR=0.249 recall=[0.886, 1.0, 1.0, 0.289, None]
+E12_v_384_t1v5               person_B   n=  598 macroR=0.789 FPR=0.009 FNR=0.085 recall=[0.991, None, 0.167, 1.0, 1.0]
+E12_v_384_t1v5               person_C   n=  619 macroR=0.799 FPR=0.006 FNR=0.353 recall=[0.994, 1.0, 1.0, 1.0, 0.0]
+E12_v_384_t1v5               person_D   n=  549 macroR=0.563 FPR=0.002 FNR=0.779 recall=[0.998, 0.0, 0.929, 0.889, 0.0]
+w_c = [0.5105, 0.5, 0.4994, 0.5477, 1.0]
+E12_c_384_t1v5+E12_v_384_t1v5 all        n= 2442 macroR=0.696 FPR=0.005 FNR=0.345 recall=[0.995, 0.785, 0.842, 0.524, 0.333]
+E12_c_384_t1v5+E12_v_384_t1v5 r2         n=  440 macroR=0.997 FPR=0.012 FNR=0.0 recall=[0.988, None, 1.0, 1.0, 1.0]
+E12_c_384_t1v5+E12_v_384_t1v5 not_r2     n= 2002 macroR=0.481 FPR=0.003 FNR=0.462 recall=[0.997, 0.785, 0.625, 0.0, 0.0]
+E12_c_384_t1v5+E12_v_384_t1v5 r3         n=  563 macroR=0.199 FPR=0.003 FNR=0.936 recall=[0.997, 0.0, 0.0, 0.0, 0.0]
+E12_c_384_t1v5+E12_v_384_t1v5 r3_A       n=  152 macroR=0.494 FPR=0.011 FNR=0.814 recall=[0.989, None, None, 0.0, None]
+E12_c_384_t1v5+E12_v_384_t1v5 r3_B       n=  114 macroR=0.500 FPR=0.0 FNR=1.0 recall=[1.0, None, 0.0, None, None]
+E12_c_384_t1v5+E12_v_384_t1v5 r3_C       n=  148 macroR=0.500 FPR=0.0 FNR=1.0 recall=[1.0, None, None, None, 0.0]
+E12_c_384_t1v5+E12_v_384_t1v5 r3_D       n=  149 macroR=0.333 FPR=0.0 FNR=1.0 recall=[1.0, 0.0, None, None, 0.0]
+E12_c_384_t1v5+E12_v_384_t1v5 person_A   n=  676 macroR=0.821 FPR=0.004 FNR=0.225 recall=[0.996, 1.0, 1.0, 0.289, None]
+E12_c_384_t1v5+E12_v_384_t1v5 person_B   n=  598 macroR=0.749 FPR=0.004 FNR=0.102 recall=[0.996, None, 0.0, 1.0, 1.0]
+E12_c_384_t1v5+E12_v_384_t1v5 person_C   n=  619 macroR=0.799 FPR=0.004 FNR=0.353 recall=[0.996, 1.0, 1.0, 1.0, 0.0]
+E12_c_384_t1v5+E12_v_384_t1v5 person_D   n=  549 macroR=0.599 FPR=0.007 FNR=0.758 recall=[0.993, 0.0, 1.0, 1.0, 0.0]

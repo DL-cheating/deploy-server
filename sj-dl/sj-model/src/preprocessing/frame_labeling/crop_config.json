@@ -1,0 +1,817 @@
+{
+  "_comment": "Edit freely. CLI options override 'sampling' and 'output'. Coordinates are full-resolution pixels of the reference frame (see stabilization.reference).",
+  "classes": {
+    "c1": "phone_use",
+    "c2": "passing",
+    "c3": "looking_around",
+    "c4": "note",
+    "c5": "normal"
+  },
+  "sampling": {
+    "interval_sec": 0.5,
+    "interval_by_code": {
+      "c2": 0.25
+    },
+    "_interval_by_code_comment": "passing lasts ~2 s per video and only 4 videos exist, so c2 is sampled every 0.25 s",
+    "start_sec": 0.0
+  },
+  "stabilization": {
+    "enabled": true,
+    "reference": "middle",
+    "downscale": 4,
+    "max_shift_px": 120,
+    "_comment": "per-frame camera shift is measured with phase correlation against the reference frame and the crop boxes are translated by it"
+  },
+  "crop_policy": {
+    "inner_mode": "neighbor_edge",
+    "_inner_mode_options": "neighbor_edge: inner edge stops just before the neighbour's body (keeps the whole aisle = interaction zone); midline: midpoint +/- midline_overlap_px; tight: own body + outer margin",
+    "outer_margin_px": 60,
+    "top_margin_px": 70,
+    "bottom_margin_px": 80,
+    "inner_gap_px": 20,
+    "midline_overlap_px": 100,
+    "extra_margin_px": 0
+  },
+  "output": {
+    "crop_format": "png",
+    "frame_format": "jpg",
+    "jpeg_quality": 95,
+    "png_compression": 3,
+    "save_frames": true
+  },
+  "split_groups": {
+    "_comment": "subjects always appear in these fixed pairs, so a pair is the smallest unit that keeps both videos and persons out of more than one split",
+    "s1s2": [
+      "s1",
+      "s2"
+    ],
+    "s3s4": [
+      "s3",
+      "s4"
+    ],
+    "s5s6": [
+      "s5",
+      "s6"
+    ],
+    "s7s8": [
+      "s7",
+      "s8"
+    ]
+  },
+  "default_person_boxes": {
+    "L": [
+      80,
+      120,
+      660,
+      880
+    ],
+    "R": [
+      1170,
+      100,
+      1760,
+      880
+    ]
+  },
+  "videos": {
+    "v_c1_s1_s2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          90,
+          150,
+          780,
+          880
+        ],
+        "R": [
+          1190,
+          95,
+          1880,
+          880
+        ]
+      }
+    },
+    "v_c1_s1_v1.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          100,
+          180,
+          720,
+          880
+        ],
+        "R": [
+          1200,
+          130,
+          1880,
+          880
+        ]
+      }
+    },
+    "v_c1_s1_v2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          150,
+          200,
+          790,
+          880
+        ],
+        "R": [
+          1230,
+          150,
+          1890,
+          880
+        ]
+      }
+    },
+    "v_c1_s2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          60,
+          150,
+          640,
+          880
+        ],
+        "R": [
+          1180,
+          100,
+          1880,
+          880
+        ]
+      }
+    },
+    "v_c1_s3.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          60,
+          170,
+          640,
+          880
+        ],
+        "R": [
+          1180,
+          70,
+          1740,
+          880
+        ]
+      }
+    },
+    "v_c1_s3_s4.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          80,
+          170,
+          600,
+          880
+        ],
+        "R": [
+          1150,
+          50,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c1_s4.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          60,
+          190,
+          560,
+          880
+        ],
+        "R": [
+          1120,
+          70,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c1_s5.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          30,
+          110,
+          680,
+          880
+        ],
+        "R": [
+          1140,
+          140,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c1_s5_s6.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          50,
+          130,
+          700,
+          880
+        ],
+        "R": [
+          1170,
+          130,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c1_s6.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          110,
+          150,
+          600,
+          880
+        ],
+        "R": [
+          1150,
+          120,
+          1730,
+          880
+        ]
+      }
+    },
+    "v_c1_s7.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          70,
+          100,
+          680,
+          880
+        ],
+        "R": [
+          1180,
+          120,
+          1740,
+          880
+        ]
+      }
+    },
+    "v_c1_s7_s8.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          100,
+          120,
+          740,
+          880
+        ],
+        "R": [
+          1160,
+          110,
+          1730,
+          880
+        ]
+      }
+    },
+    "v_c1_s8.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          90,
+          70,
+          580,
+          880
+        ],
+        "R": [
+          1120,
+          120,
+          1680,
+          880
+        ]
+      }
+    },
+    "v_c2_s1_s2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          170,
+          100,
+          650,
+          880
+        ],
+        "R": [
+          1240,
+          70,
+          1880,
+          880
+        ]
+      }
+    },
+    "v_c2_s3_s4.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          60,
+          150,
+          600,
+          880
+        ],
+        "R": [
+          1150,
+          60,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c2_s5_s6.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          60,
+          110,
+          640,
+          880
+        ],
+        "R": [
+          1150,
+          110,
+          1680,
+          880
+        ]
+      }
+    },
+    "v_c2_s7_s8.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          90,
+          80,
+          640,
+          880
+        ],
+        "R": [
+          1150,
+          70,
+          1730,
+          880
+        ]
+      }
+    },
+    "v_c3_s1.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          130,
+          60,
+          690,
+          880
+        ],
+        "R": [
+          1180,
+          70,
+          1900,
+          880
+        ]
+      }
+    },
+    "v_c3_s2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          120,
+          60,
+          670,
+          880
+        ],
+        "R": [
+          1250,
+          40,
+          1890,
+          880
+        ]
+      }
+    },
+    "v_c3_s3.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          120,
+          140,
+          780,
+          880
+        ],
+        "R": [
+          1200,
+          90,
+          1780,
+          880
+        ]
+      }
+    },
+    "v_c3_s4.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          120,
+          170,
+          640,
+          880
+        ],
+        "R": [
+          1170,
+          80,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c3_s5.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          60,
+          120,
+          660,
+          880
+        ],
+        "R": [
+          1150,
+          150,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c3_s6.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          100,
+          140,
+          640,
+          880
+        ],
+        "R": [
+          1150,
+          110,
+          1740,
+          880
+        ]
+      }
+    },
+    "v_c3_s7.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          160,
+          100,
+          690,
+          880
+        ],
+        "R": [
+          1180,
+          130,
+          1760,
+          880
+        ]
+      }
+    },
+    "v_c3_s8.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          100,
+          100,
+          600,
+          880
+        ],
+        "R": [
+          1140,
+          60,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c4_s1.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          140,
+          90,
+          680,
+          880
+        ],
+        "R": [
+          1200,
+          90,
+          1880,
+          880
+        ]
+      }
+    },
+    "v_c4_s2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          70,
+          60,
+          720,
+          880
+        ],
+        "R": [
+          1220,
+          50,
+          1900,
+          880
+        ]
+      }
+    },
+    "v_c4_s3.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          140,
+          190,
+          650,
+          880
+        ],
+        "R": [
+          1200,
+          80,
+          1780,
+          880
+        ]
+      }
+    },
+    "v_c4_s4.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          20,
+          160,
+          590,
+          880
+        ],
+        "R": [
+          1120,
+          60,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c4_s5.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          90,
+          130,
+          640,
+          880
+        ],
+        "R": [
+          1180,
+          150,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c4_s6.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          80,
+          140,
+          640,
+          880
+        ],
+        "R": [
+          1180,
+          130,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c4_s7.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          120,
+          170,
+          640,
+          880
+        ],
+        "R": [
+          1210,
+          90,
+          1740,
+          880
+        ]
+      }
+    },
+    "v_c4_s8.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          90,
+          150,
+          600,
+          880
+        ],
+        "R": [
+          1170,
+          130,
+          1730,
+          880
+        ]
+      }
+    },
+    "v_c5_s1_s2.MOV": {
+      "subjects": {
+        "L": "s1",
+        "R": "s2"
+      },
+      "person_boxes": {
+        "L": [
+          120,
+          50,
+          640,
+          880
+        ],
+        "R": [
+          1200,
+          80,
+          1890,
+          880
+        ]
+      }
+    },
+    "v_c5_s3_s4.MOV": {
+      "subjects": {
+        "L": "s3",
+        "R": "s4"
+      },
+      "person_boxes": {
+        "L": [
+          70,
+          180,
+          590,
+          880
+        ],
+        "R": [
+          1120,
+          80,
+          1680,
+          880
+        ]
+      }
+    },
+    "v_c5_s5_s6.MOV": {
+      "subjects": {
+        "L": "s5",
+        "R": "s6"
+      },
+      "person_boxes": {
+        "L": [
+          120,
+          170,
+          620,
+          880
+        ],
+        "R": [
+          1200,
+          140,
+          1720,
+          880
+        ]
+      }
+    },
+    "v_c5_s7_s8.MOV": {
+      "subjects": {
+        "L": "s7",
+        "R": "s8"
+      },
+      "person_boxes": {
+        "L": [
+          160,
+          140,
+          620,
+          880
+        ],
+        "R": [
+          1180,
+          140,
+          1700,
+          880
+        ]
+      }
+    }
+  }
+}

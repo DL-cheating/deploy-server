@@ -1,0 +1,43 @@
+﻿video,seat_id,behavior,start_sec,end_sec,module,detail
+측면ver1,D03,ear_touch,23.3,24.2,cj,right_ear (검증 0.20)
+측면ver1,D04,tilt,24.1,31.3,cj,shift_left+lean_right
+측면ver1,D01,tilt,24.3,26.6,cj,shift_left
+측면ver1,D02,tilt,25.1,53.6,cj,shift_right+bow_deep+lean_left+shift_left+lean_right
+측면ver1,D01,tilt,28.7,35.4,cj,shift_left+lean_right
+측면ver1,D01,glasses_off,30.0,32.0,sy,자리추적 1->0
+측면ver1,D04,tilt,33.0,64.1,cj,shift_left+shift_right+lean_right+bow_deep
+측면ver1,D01,ear_touch,34.2,35.5,cj,right_ear (검증 0.67)
+측면ver1,D01,ear_touch,36.6,37.2,cj,left_ear (검증 0.20)
+측면ver1,D03,tilt,37.0,45.4,cj,shift_left+bow_deep
+측면ver1,D01,tilt,38.8,41.3,cj,bow_deep
+측면ver1,D03,ear_touch,45.7,46.1,cj,left_ear (검증 0.16)
+측면ver1,D03,glasses_off,48.0,50.0,sy,자리추적 1->0
+측면ver1,D03,tilt,51.2,52.5,cj,shift_right
+측면ver1,D02,tilt,54.4,56.7,cj,lean_left
+측면ver1,D03,ear_touch,55.3,55.6,cj,right_ear (검증 0.17)
+측면ver1,D01,tilt,55.5,57.9,cj,shift_right
+측면ver1,D01,tilt,59.2,66.0,cj,lean_right+shift_left
+측면ver1,D02,tilt,61.6,64.4,cj,bow_deep+shift_left+lean_right
+측면ver1,D04,ear_touch,63.2,72.4,cj,left_ear (검증 0.19)
+측면ver1,D02,tilt,65.6,66.8,cj,shift_left
+측면ver1,D03,tilt,65.8,71.7,cj,bow_deep+lean_left+shift_left
+측면ver1,D03,glasses_on,72.0,74.0,sy,자리추적 0->1
+측면ver1,D04,tilt,73.4,77.8,cj,lean_right
+측면ver1,D01,tilt,74.2,81.9,cj,shift_right
+측면ver1,D03,tilt,75.5,80.0,cj,bow_deep
+측면ver1,D02,tilt,78.5,90.1,cj,shift_left+lean_right
+측면ver1,D03,ear_touch,84.3,84.8,cj,left_ear (검증 0.25)
+측면ver1,D01,tilt,84.5,87.9,cj,shift_right
+측면ver1,D02,tilt,91.6,93.9,cj,lean_left
+측면ver1,D01,glasses_on,94.0,96.0,sy,자리추적 0->1
+측면ver1,D01,tilt,96.4,100.9,cj,shift_right
+측면ver1,D02,tilt,102.1,105.5,cj,lean_right
+측면ver1,D02,tilt,107.2,111.0,cj,bow_deep+lean_left
+측면ver1,D02,tilt,112.1,113.2,cj,shift_left
+측면ver1,D02,tilt,115.5,131.4,cj,shift_right+lean_right+bow_deep+lean_left
+측면ver1,D03,ear_touch,120.2,121.1,cj,right_ear (검증 0.41)
+측면ver1,D01,glasses_off,132.0,134.0,sy,자리추적 1->0
+측면ver1,D02,tilt,134.8,140.2,cj,bow_deep+lean_left
+측면ver1,D03,ear_touch,136.6,137.0,cj,right_ear (검증 0.28)
+측면ver1,D04,ear_touch,137.1,137.6,cj,right_ear (검증 0.23)
+측면ver1,D03,tilt,137.2,140.2,cj,shift_left+bow_deep

@@ -1,0 +1,95 @@
+{
+ "SC": {
+  "files": 970,
+  "source_groups": 328,
+  "removed_as_variants": 642
+ },
+ "CD": {
+  "files": 582,
+  "source_groups": 53,
+  "removed_as_variants": 529
+ },
+ "near_dup_between_sources_removed": 7,
+ "near_dup_pairs": [
+  [
+   "SC",
+   "20220525_171659_jpg"
+  ],
+  [
+   "SC",
+   "20220622_185429_jpg"
+  ],
+  [
+   "SC",
+   "IMG20220406110245_BURST003_jpg"
+  ],
+  [
+   "SC",
+   "IMG20220406110245_BURST007_jpg"
+  ],
+  [
+   "SC",
+   "frame546_jpg"
+  ],
+  [
+   "SC",
+   "frame825_jpg"
+  ],
+  [
+   "SC",
+   "frame9_jpg"
+  ]
+ ],
+ "old_images_compared": 8730,
+ "near_dup_with_existing": [],
+ "images_after_dedup": {
+  "SC": 321,
+  "CD": 53
+ },
+ "assign": {
+  "SC_ann_unmatched": 48,
+  "SC_ann": 997,
+  "SC_person_excluded_label": 329,
+  "SC_person_too_small": 21,
+  "CD_ann_unmatched": 4,
+  "CD_ann": 90,
+  "CD_person_too_small": 3,
+  "CD_person_excluded_label": 3
+ },
+ "crops_raw": {
+  "SC": {
+   "normal": 168,
+   "looking_around": 314,
+   "phone_use": 65,
+   "passing": 17,
+   "note": 1
+  },
+  "CD": {
+   "normal": 34,
+   "phone_use": 23,
+   "looking_around": 10,
+   "note": 6,
+   "passing": 3
+  }
+ },
+ "review": {
+  "dropped": 329,
+  "relabeled": 1
+ },
+ "crops_final": {
+  "SC": {
+   "phone_use": 21,
+   "note": 1,
+   "passing": 1,
+   "looking_around": 111,
+   "normal": 129
+  },
+  "CD": {
+   "phone_use": 7,
+   "note": 4,
+   "passing": 2,
+   "looking_around": 4,
+   "normal": 32
+  }
+ }
+}

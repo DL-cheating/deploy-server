@@ -1,0 +1,169 @@
+{
+ "test_new": {
+  "n": 154,
+  "accuracy": 0.5194805194805194,
+  "macro_f1": 0.49128330553435234,
+  "per_class": {
+   "normal": {
+    "precision": 0.7115384615384616,
+    "recall": 0.5441176470588235,
+    "f1": 0.6166666666666667,
+    "support": 68
+   },
+   "note": {
+    "precision": 0.15,
+    "recall": 0.46153846153846156,
+    "f1": 0.22641509433962265,
+    "support": 13
+   },
+   "passing": {
+    "precision": 0.9523809523809523,
+    "recall": 0.9090909090909091,
+    "f1": 0.9302325581395349,
+    "support": 22
+   },
+   "looking_around": {
+    "precision": 0.21052631578947367,
+    "recall": 0.2857142857142857,
+    "f1": 0.24242424242424243,
+    "support": 14
+   },
+   "phone_use": {
+    "precision": 0.5909090909090909,
+    "recall": 0.35135135135135137,
+    "f1": 0.4406779661016949,
+    "support": 37
+   }
+  },
+  "confusion_matrix": [
+   [
+    37,
+    15,
+    0,
+    13,
+    3
+   ],
+   [
+    2,
+    6,
+    1,
+    1,
+    3
+   ],
+   [
+    0,
+    1,
+    20,
+    0,
+    1
+   ],
+   [
+    5,
+    3,
+    0,
+    4,
+    2
+   ],
+   [
+    8,
+    15,
+    0,
+    1,
+    13
+   ]
+  ],
+  "fpr_normal_as_warning": 0.45588235294117646,
+  "fnr_warning_as_normal": 0.1744186046511628,
+  "auroc_normal_vs_warning": 0.8389192886456909,
+  "weighted_f1": 0.552213441418963,
+  "macro_precision": 0.5230709641235957,
+  "macro_recall": 0.5103625309507662,
+  "weighted_precision": 0.624012994296658,
+  "weighted_recall": 0.5194805194805194,
+  "warning_detection_rate": 0.8255813953488372
+ },
+ "test_old": {
+  "n": 404,
+  "accuracy": 0.943069306930693,
+  "macro_f1": 0.9271698705918043,
+  "per_class": {
+   "normal": {
+    "precision": 0.9571428571428572,
+    "recall": 0.8933333333333333,
+    "f1": 0.9241379310344827,
+    "support": 75
+   },
+   "note": {
+    "precision": 0.9655172413793104,
+    "recall": 0.9180327868852459,
+    "f1": 0.9411764705882353,
+    "support": 61
+   },
+   "passing": {
+    "precision": 0.9166666666666666,
+    "recall": 0.9565217391304348,
+    "f1": 0.9361702127659575,
+    "support": 69
+   },
+   "looking_around": {
+    "precision": 0.8181818181818182,
+    "recall": 0.8653846153846154,
+    "f1": 0.8411214953271028,
+    "support": 52
+   },
+   "phone_use": {
+    "precision": 0.9865771812080537,
+    "recall": 1.0,
+    "f1": 0.9932432432432432,
+    "support": 147
+   }
+  },
+  "confusion_matrix": [
+   [
+    67,
+    2,
+    2,
+    4,
+    0
+   ],
+   [
+    0,
+    56,
+    2,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    66,
+    3,
+    0
+   ],
+   [
+    3,
+    0,
+    2,
+    45,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    147
+   ]
+  ],
+  "fpr_normal_as_warning": 0.10666666666666667,
+  "fnr_warning_as_normal": 0.00911854103343465,
+  "auroc_normal_vs_warning": 0.9800405268490374,
+  "weighted_f1": 0.9432250711091231,
+  "macro_precision": 0.9288171529157413,
+  "macro_recall": 0.926654494946726,
+  "weighted_precision": 0.9443182331507196,
+  "weighted_recall": 0.943069306930693,
+  "warning_detection_rate": 0.9908814589665653
+ },
+ "checkpoint": "models/v2/N20_convnext_ft_s5_crop224_r4_seed7/best.pt"
+}

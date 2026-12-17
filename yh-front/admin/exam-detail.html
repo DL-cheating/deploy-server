@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>세부 시험 관리</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .info-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 588px;
+      padding: 16px 18px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-list dt {
+      flex-shrink: 0;
+      width: 72px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: #636974;
+    }
+
+    .info-list dd {
+      flex: 1 0 0;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .room-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 338px; /* 높이는 안의 줄 수에 맞춤 (좌석 배치 줄을 빼서 2줄) */
+      padding: 16px 18px;
+      overflow: visible;
+    }
+
+    .room-card .row-between > span {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .room-select {
+      height: 32px;
+      color: #000;
+      line-height: normal;
+    }
+
+    .roster-head {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-roster {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 337px;
+      padding-right: 25px;
+    }
+
+    .detail-roster__list {
+      align-self: flex-start; /* 명단이 짧거나 없어도 위에 붙음 (꽉 차면 높이 337 그대로) */
+      display: flex;
+      flex-direction: column;
+      width: 588px;
+      min-height: 0;
+      max-height: 100%;
+    }
+
+    /* + 를 눌러 펼치면 표 안에서 세로 스크롤 */
+    .detail-roster__list .roster-table {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .detail-roster__list .roster-table .thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .roster-table .tr {
+      height: 46px;
+    }
+
+    /* 좁은 화면(모바일 전): 수험자 명단 줄을 위 "시험 기본 정보" 줄과 똑같이 줄어들게
+       왼쪽(명단) = 등록된 시험 카드와 같은 기준 360, 오른쪽(배치도 칸) = 수험실 설정 카드와 같은 기준 300, 간격 14
+       → 두 줄의 왼쪽·오른쪽 폭이 같고, 오른쪽이 아래로 내려가는 시점도 같음 (배치도는 칸 가운데) */
+    html[data-mode="fluid"] .detail-roster {
+      gap: 14px;
+    }
+
+    html[data-mode="fluid"] .detail-roster__list {
+      flex: 1 1 360px;
+    }
+
+    html[data-mode="fluid"] .detail-roster > .seatmap {
+      display: flex;
+      flex: 1 1 300px;
+      justify-content: center;
+      width: auto !important;
+    }
+
+    .roster-table .thead {
+      height: 41px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="exams"></aside>
+
+    <main class="screen">
+      <div class="screen__body">
+        <a class="back" href="exams.html"><img src="../icon/chevron-left.svg" alt="" />시험 목록</a>
+
+        <div class="stack-20">
+          <section class="stack-15">
+            <div class="row-between" style="height: 32px">
+              <h1 class="section-title">시험 기본 정보</h1>
+            </div>
+
+            <div class="detail-top" style="display: flex; align-items: flex-start; gap: 14px">
+              <div class="card info-card">
+                <div class="row-between">
+                  <h2 class="section-title section-title--16" style="line-height: 23px">등록된 시험</h2>
+                  <a class="btn" href="exam-new.html">시험 정보 수정</a>
+                </div>
+                <dl class="info-list">
+                  <div><dt>시험명</dt><dd data-exam-field="title"></dd></div>
+                  <div><dt>시험일시</dt><dd data-exam-field="datetime"></dd></div>
+                  <div><dt>시험장</dt><dd data-exam-field="site"></dd></div>
+                </dl>
+              </div>
+
+              <div class="card room-card">
+                <div class="row-between" style="padding-right: 8px">
+                  <span>수험실 설정</span>
+                  <div class="dd dd--list">
+                    <button class="select room-select" type="button" data-exam-field="room">20고사실<img src="../icon/chevron-down-black.svg" alt="" /></button>
+                    <!-- 1고사실 ~ 고사장 전체 고사실(exams.json rooms)을 admin.js 가 채움 -->
+                    <div class="dd__menu" hidden data-room-options></div>
+                  </div>
+                </div>
+                <div class="row-between" style="padding-right: 15px">
+                  <span>감독관 코드</span>
+                  <a class="btn" href="supervisors.html" style="line-height: normal">코드 발급</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="detail-roster">
+            <div class="stack-15 detail-roster__list">
+              <div class="row-between">
+                <div class="roster-head">
+                  <h2 class="section-title">수험자 명단</h2>
+                  <p class="muted-13" data-exam-field="roomCount"></p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px">
+                  <!-- 명단이 있으면 "명단 수정"만, 없으면 "명단 등록"만 (admin.js renderRoster) -->
+                  <a class="btn" href="roster.html" data-roster-action="edit" hidden>명단 수정</a>
+                  <a class="btn btn--blue" href="roster.html" data-roster-action="register" hidden>명단 등록</a>
+                </div>
+              </div>
+
+              <div class="table roster-table">
+                <div class="thead">
+                  <span class="cell w35">좌석</span>
+                  <span class="cell-c w150">수험번호</span>
+                  <span class="cell-c w70">이름</span>
+                  <span class="cell-c w110">휴대전화</span>
+                  <span class="cell-c w25">비고</span>
+                </div>
+                <!-- 행: 시험별 수험자 명단으로 채움 (admin.js renderRoster) -->
+              </div>
+            </div>
+
+            <div class="seatmap" style="width: 280px; height: 303px"><div class="seat-chart" data-seat-chart role="img" aria-label="20고사실 좌석 배치도" style="--seat-zoom: calc(280 / 209)"></div></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

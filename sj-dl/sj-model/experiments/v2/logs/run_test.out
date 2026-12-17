@@ -1,0 +1,47 @@
+## N00 기존 모델
+test_new                                 acc=0.0844 macroF1=0.0311 wF1=0.0131 FPR=1.000 FNR=0.000
+test_old                                 acc=0.9480 macroF1=0.9363 wF1=0.9481 FPR=0.133 FNR=0.006
+test_new                                 acc=0.0844 macroF1=0.0311 wF1=0.0131 FPR=1.000 FNR=0.000
+test_old                                 acc=0.8020 macroF1=0.7325 wF1=0.7864 FPR=0.267 FNR=0.082
+## N01_convnext_new
+test_new                                 acc=0.5455 macroF1=0.3392 wF1=0.4485 FPR=0.118 FNR=0.605
+test_old                                 acc=0.2426 macroF1=0.1994 wF1=0.1865 FPR=0.267 FNR=0.772
+## N02_vit_new
+test_new                                 acc=0.3831 macroF1=0.3753 wF1=0.3598 FPR=0.779 FNR=0.279
+test_old                                 acc=0.2525 macroF1=0.2105 wF1=0.2537 FPR=0.573 FNR=0.483
+## N04_convnext_oldnew
+test_new                                 acc=0.6818 macroF1=0.5126 wF1=0.6314 FPR=0.118 FNR=0.407
+test_old                                 acc=0.9554 macroF1=0.9483 wF1=0.9554 FPR=0.107 FNR=0.006
+## N05_vit_oldnew
+test_new                                 acc=0.3182 macroF1=0.2578 wF1=0.2654 FPR=0.853 FNR=0.256
+test_old                                 acc=0.9381 macroF1=0.9236 wF1=0.9379 FPR=0.133 FNR=0.024
+## N13_convnext_oldnew_crop224_r4
+test_new                                 acc=0.7273 macroF1=0.5676 wF1=0.6826 FPR=0.015 FNR=0.407
+test_old                                 acc=0.9480 macroF1=0.9378 wF1=0.9475 FPR=0.107 FNR=0.018
+## N16_convnext_ft_s5_crop224_r4
+test_new                                 acc=0.6169 macroF1=0.5141 wF1=0.5886 FPR=0.132 FNR=0.337
+test_old                                 acc=0.9505 macroF1=0.9412 wF1=0.9504 FPR=0.120 FNR=0.009
+## N18_vit_ft_s5_crop224_r4
+test_new                                 acc=0.3377 macroF1=0.3280 wF1=0.3380 FPR=0.647 FNR=0.221
+test_old                                 acc=0.9035 macroF1=0.8813 wF1=0.9008 FPR=0.160 FNR=0.024
+## 앙상블 (고정 조합 적용)
+test_new: acc=0.5649 macroF1=0.3831 FPR=0.088 FNR=0.628
+test_old: acc=0.2351 macroF1=0.1872 FPR=0.280 FNR=0.766
+test_new: acc=0.6558 macroF1=0.4795 FPR=0.162 FNR=0.407
+test_old: acc=0.9554 macroF1=0.9482 FPR=0.133 FNR=0.006
+test_new: acc=0.5649 macroF1=0.5186 FPR=0.309 FNR=0.256
+test_old: acc=0.9554 macroF1=0.9446 FPR=0.093 FNR=0.006
+## 판정 기준값 (고정 b 적용)
+# N13_convnext_oldnew_crop224_r4
+test_new: b=0 F1=0.5676 FPR=0.015 FNR=0.407 | b=+0.7 F1=0.5436 FPR=0.015 FNR=0.453
+test_old: b=0 F1=0.9378 FPR=0.107 FNR=0.018 | b=+0.7 F1=0.9309 FPR=0.107 FNR=0.027
+# N16_convnext_ft_s5_crop224_r4
+test_new: b=0 F1=0.5141 FPR=0.132 FNR=0.337 | b=+1.3 F1=0.4800 FPR=0.059 FNR=0.419
+test_old: b=0 F1=0.9412 FPR=0.120 FNR=0.009 | b=+1.3 F1=0.9373 FPR=0.093 FNR=0.018
+# N18_vit_ft_s5_crop224_r4
+test_new: b=0 F1=0.3280 FPR=0.647 FNR=0.221 | b=+1.2 F1=0.3599 FPR=0.529 FNR=0.279
+test_old: b=0 F1=0.8813 FPR=0.160 FNR=0.024 | b=+1.2 F1=0.8773 FPR=0.120 FNR=0.046
+# N19
+test_new: b=0 F1=0.5186 FPR=0.309 FNR=0.256 | b=+0.1 F1=0.5187 FPR=0.265 FNR=0.267
+test_old: b=0 F1=0.9446 FPR=0.093 FNR=0.006 | b=+0.1 F1=0.9415 FPR=0.093 FNR=0.009
+DONE

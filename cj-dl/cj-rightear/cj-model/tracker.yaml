@@ -1,0 +1,9 @@
+# 교실(최대 20명)용 ByteTrack 설정 — ultralytics 기본값에서 track_buffer만 늘림
+# 귀를 만지느라 팔·머리 자세가 갑자기 바뀌어 잠깐 놓쳐도 같은 ID를 유지하도록
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 60      # 기본 30 → 60 프레임 (약 7 FPS 기준 8초)
+match_thresh: 0.8
+fuse_score: True

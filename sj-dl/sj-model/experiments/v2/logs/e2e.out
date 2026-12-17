@@ -1,0 +1,2 @@
+e2e test: n=154 not_detected=0 acc=0.6364 macroF1=0.5000 FPR=0.044 FNR=0.395
+E2E_DONE

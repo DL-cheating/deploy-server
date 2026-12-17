@@ -1,0 +1,184 @@
+[
+  {
+    "key": "final_v3",
+    "label": "이전 최종 모델 final_v3 (c.384 + v.384 클래스별 가중 앙상블)",
+    "members": [
+      {
+        "path": "models/v3/E02b_c_384/best.pt",
+        "w": [
+          0.5189979668351644,
+          0.6475953565505805,
+          0.4983483814137855,
+          0.4229934924078091,
+          1.0
+        ]
+      },
+      {
+        "path": "models/v3/E02b_v_384/best.pt",
+        "w": [
+          0.4810020331648356,
+          0.35240464344941946,
+          0.5016516185862145,
+          0.5770065075921909,
+          0.0
+        ]
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax",
+    "smooth_s": 0.0,
+    "min_on_s": 0.5,
+    "min_off_s": 1.0,
+    "note": "models/v3/SELECTION.json 에서 고정된 v3 최종 모델."
+  },
+  {
+    "key": "final_v4",
+    "label": "최종 모델 final_v4 (c.384 + v.384 앙상블)",
+    "members": [
+      {
+        "path": "weights/final/convnext_t_384.pt",
+        "w": [
+          0.44911010093227527,
+          0.8459530026109662,
+          0.46331236897274636,
+          0.45161290322580644,
+          1.0
+        ]
+      },
+      {
+        "path": "weights/final/vit_s_384.pt",
+        "w": [
+          0.5508898990677247,
+          0.15404699738903382,
+          0.5366876310272537,
+          0.5483870967741935,
+          0.0
+        ]
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax",
+    "smooth_s": 1.0,
+    "min_on_s": 0.5,
+    "min_off_s": 1.5,
+    "note": "E08: 기존 독립 평가셋(e01~e05)을 학습에 사용. 2026-12-16 최종 모델로 확정 (목표 성능 미달)."
+  },
+  {
+    "key": "c_v4",
+    "label": "c. 384 (독립셋까지 학습)",
+    "members": [
+      {
+        "path": "weights/final/convnext_t_384.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax",
+    "smooth_s": 1.0,
+    "min_on_s": 0.5,
+    "min_off_s": 1.5
+  },
+  {
+    "key": "v_v4",
+    "label": "v. 384 (독립셋까지 학습)",
+    "members": [
+      {
+        "path": "weights/final/vit_s_384.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax",
+    "smooth_s": 1.0,
+    "min_on_s": 0.5,
+    "min_off_s": 1.5
+  },
+  {
+    "key": "final_v2",
+    "label": "기존 최종 모델 (N16 c. + b=1.3)",
+    "members": [
+      {
+        "path": "models/v2/N16_convnext_ft_s5_crop224_r4/best.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 1.3,
+    "mode": "argmax",
+    "note": "notes.md 7.9 에서 선정된 기존 최종 모델. final_model_v2.pt 와 같은 가중치·같은 판정 규칙."
+  },
+  {
+    "key": "c_v2",
+    "label": "c. ConvNeXt-T (N16, b=0)",
+    "members": [
+      {
+        "path": "models/v2/N16_convnext_ft_s5_crop224_r4/best.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax"
+  },
+  {
+    "key": "v_v2",
+    "label": "v. ViT-S (N18)",
+    "members": [
+      {
+        "path": "models/v2/N18_vit_ft_s5_crop224_r4/best.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax"
+  },
+  {
+    "key": "ens_v2",
+    "label": "앙상블 c.+v. (N19, soft_cal 0.5:0.5)",
+    "members": [
+      {
+        "path": "models/v2/N16_convnext_ft_s5_crop224_r4/best.pt",
+        "w": 0.5,
+        "temp": 2.0210084824009114
+      },
+      {
+        "path": "models/v2/N18_vit_ft_s5_crop224_r4/best.pt",
+        "w": 0.5,
+        "temp": 2.5345129629484147
+      }
+    ],
+    "method": "soft_cal",
+    "normal_bias": 0.0,
+    "mode": "argmax"
+  },
+  {
+    "key": "c_v3",
+    "label": "c. ConvNeXt-T 384 (E02b)",
+    "members": [
+      {
+        "path": "models/v3/E02b_c_384/best.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax",
+    "smooth_s": 0.0,
+    "min_on_s": 0.5,
+    "min_off_s": 1.0
+  },
+  {
+    "key": "v_v3",
+    "label": "v. ViT-S 384 (E02b)",
+    "members": [
+      {
+        "path": "models/v3/E02b_v_384/best.pt"
+      }
+    ],
+    "method": "soft",
+    "normal_bias": 0.0,
+    "mode": "argmax",
+    "smooth_s": 0.0,
+    "min_on_s": 0.5,
+    "min_off_s": 1.0
+  }
+]

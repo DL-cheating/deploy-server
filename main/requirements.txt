@@ -1,0 +1,21 @@
+# 통합 환경: Python 3.13 (sy가 고정한 scipy 1.18 / scikit-learn 1.10 이 3.12 이상 필요)
+# 설치 (프로젝트 폴더에서):
+#   py -3.13 -m venv .venv313
+#   .venv313\Scripts\python -m pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+#   .venv313\Scripts\python -m pip install -r main\requirements.txt
+#   .venv313\Scripts\python -m pip install --no-deps mediapipe==1.3.0 absl-py "flatbuffers~=25.9" sounddevice cffi
+# mediapipe 는 --no-deps: opencv-contrib-python 을 같이 깔면 opencv-python 과 충돌함 (pip check 경고 1개는 정상)
+
+# sy
+opencv-python==4.12.0.88
+onnxruntime==1.32.0
+scipy==1.18.1
+scikit-learn==1.10.0
+Pillow
+
+# cj
+ultralytics==8.4.231
+lightgbm==4.7.0
+joblib
+numpy
+lap==0.5.14

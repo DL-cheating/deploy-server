@@ -1,0 +1,10 @@
+# 환경변수·비밀값 (절대 올리지 않음)
+.env
+.env.*
+!.env.example
+
+# macOS 시스템 파일
+.DS_Store
+
+# 패키지·빌드 결과
+node_modules/

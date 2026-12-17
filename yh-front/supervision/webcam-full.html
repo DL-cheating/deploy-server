@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹캠 전체화면</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="webcam-full">
+  <main class="stage webcam-full" id="view">
+    <!-- 실시간 웹캠 + 사람 인식 박스 -->
+    <video class="webcam-full__video" id="cam-video" muted playsinline hidden></video>
+    <div class="faces" id="faces"></div>
+
+    <!-- 고정 라벨 (클릭 불가) -->
+    <div class="chip webcam-full__live" aria-hidden="true">
+      <img src="../icon/rec-dot.svg" alt="" />
+      <span>실시간 화면</span>
+    </div>
+
+    <a class="webcam-full__close" href="camera-check.html" aria-label="닫기">
+      <span class="icon-box icon-box--18"><img src="../icon/x.svg" alt="" /></span>
+    </a>
+
+    <div class="chip webcam-full__room">
+      <span class="icon-box icon-box--14"><img class="icon-edit-sm" src="../icon/edit.svg" alt="" /></span>
+      <span id="room-label"></span>
+    </div>
+
+    <div class="chip webcam-full__count">
+      <span class="icon-box icon-box--11"><img class="icon-person-sm" src="../icon/person.svg" alt="" /></span>
+      <span id="count-label"></span>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+ "split": "test_new",
+ "n": 154,
+ "counts": {
+  "c_only_correct": 54,
+  "v_only_correct": 11,
+  "both_wrong": 48,
+  "ensemble_fixed": 46,
+  "ensemble_broke": 19,
+  "ens_false_positive_normal_as_warning": 21,
+  "ens_false_negative_warning_as_normal": 22
+ },
+ "ensemble_confusions": {
+  "phone_use->normal": 16,
+  "normal->looking_around": 15,
+  "phone_use->note": 15,
+  "normal->note": 5,
+  "note->normal": 4,
+  "passing->note": 3,
+  "note->looking_around": 2,
+  "looking_around->normal": 2,
+  "looking_around->phone_use": 2,
+  "normal->passing": 1,
+  "note->phone_use": 1,
+  "passing->phone_use": 1
+ },
+ "per_subject": {
+  "s5": {
+   "n": 76,
+   "acc_e": 0.461,
+   "acc_c": 0.579,
+   "acc_v": 0.316,
+   "normal_fpr_e": 0.552
+  },
+  "s6": {
+   "n": 78,
+   "acc_e": 0.667,
+   "acc_c": 0.654,
+   "acc_v": 0.359,
+   "normal_fpr_e": 0.128
+  }
+ },
+ "per_clip_type": {
+  "v_c1": {
+   "n": 54,
+   "acc_e": 0.333
+  },
+  "v_c2": {
+   "n": 46,
+   "acc_e": 0.739
+  },
+  "v_c3": {
+   "n": 28,
+   "acc_e": 0.643
+  },
+  "v_c4": {
+   "n": 19,
+   "acc_e": 0.526
+  },
+  "v_c5": {
+   "n": 7,
+   "acc_e": 1.0
+  }
+ }
+}

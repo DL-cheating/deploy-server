@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 로그인</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="app" data-pin-top>
+    <div class="auth">
+      <header class="auth__header">
+        <div class="brand" style="padding: 0">
+          <p class="brand__name">시험 감독 보조 서비스</p>
+          <p class="brand__role">관리자용</p>
+        </div>
+        <a class="btn btn--h36" href="signup.html" style="border-radius: 9px">회원가입</a>
+      </header>
+
+      <div class="auth__body scroll">
+        <form class="auth-card" style="width: 460px" action="exams.html" data-login>
+          <div class="auth-card__head">
+            <img src="../icon/shield-check.png" alt="" />
+            <h1 class="page-title">관리자 로그인</h1>
+          </div>
+
+          <div class="auth-fields">
+            <label class="auth-field">
+              <span class="auth-field__label">이메일</span>
+              <span class="auth-input"><input type="email" name="email" placeholder="name@example.com" autocomplete="username" /></span>
+            </label>
+            <label class="auth-field">
+              <span class="auth-field__label">비밀번호</span>
+              <span class="auth-input">
+                <input type="password" name="password" placeholder="비밀번호 입력" autocomplete="current-password" />
+                <button type="button" data-reveal>표시</button>
+              </span>
+            </label>
+          </div>
+
+          <div class="row-between">
+            <label class="check"><input type="checkbox" name="remember" />이메일 기억하기</label>
+            <a class="link" href="#">비밀번호 찾기</a>
+          </div>
+
+          <p class="auth-error" role="alert" hidden>이메일 또는 비밀번호가 올바르지 않습니다.</p>
+
+          <button class="auth-submit" type="submit">로그인</button>
+
+          <div class="divider"></div>
+
+          <p class="auth-switch"><span>관리자 계정이 없나요?</span><a class="link" href="signup.html">회원가입</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

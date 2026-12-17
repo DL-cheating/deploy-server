@@ -1,0 +1,1480 @@
+path,label,student_id,confidence,video,seat,frame,time_s,x0,y0,x1,y1,box_h,cue
+sj-data/v3_cache/evr34v2/r3_C_f00030.jpg,under_desk,C,low,r3,C,30,1.0,73,30,363,274,244,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f00060.jpg,under_desk,C,low,r3,C,60,2.0,73,31,365,289,258,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f00060.jpg,normal,A,high,r3,A,60,2.0,64,27,318,249,222,
+sj-data/v3_cache/evr34v2/r3_E_f00060.jpg,normal,E,high,r3,E,60,2.0,41,18,203,166,148,
+sj-data/v3_cache/evr34v2/r3_D_f00060.jpg,normal,D,high,r3,D,60,2.0,62,33,309,300,267,
+sj-data/v3_cache/evr34v2/r3_B_f00060.jpg,normal,B,high,r3,B,60,2.0,119,38,595,352,314,
+sj-data/v3_cache/evr34v2/r3_C_f00090.jpg,under_desk,C,low,r3,C,90,3.0,73,34,365,316,282,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f00120.jpg,under_desk,C,low,r3,C,120,4.0,67,37,333,340,303,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f00120.jpg,normal,A,high,r3,A,120,4.0,64,26,320,242,216,
+sj-data/v3_cache/evr34v2/r3_E_f00120.jpg,normal,E,high,r3,E,120,4.0,44,19,217,172,153,
+sj-data/v3_cache/evr34v2/r3_D_f00120.jpg,normal,D,high,r3,D,120,4.0,59,33,294,304,271,
+sj-data/v3_cache/evr34v2/r3_B_f00120.jpg,normal,B,high,r3,B,120,4.0,113,40,562,367,327,
+sj-data/v3_cache/evr34v2/r3_C_f00150.jpg,under_desk,C,low,r3,C,150,5.0,67,37,333,339,302,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f00180.jpg,under_desk,C,low,r3,C,180,6.0,67,36,334,335,299,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f00180.jpg,normal,A,high,r3,A,180,6.0,66,28,327,260,232,
+sj-data/v3_cache/evr34v2/r3_D_f00180.jpg,normal,D,high,r3,D,180,6.0,63,33,314,301,268,
+sj-data/v3_cache/evr34v2/r3_B_f00180.jpg,normal,B,high,r3,B,180,6.0,112,39,560,362,323,
+sj-data/v3_cache/evr34v2/r3_C_f00210.jpg,under_desk,C,low,r3,C,210,7.0,67,37,334,341,304,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f00240.jpg,normal,A,high,r3,A,240,8.0,41,32,202,296,264,
+sj-data/v3_cache/evr34v2/r3_D_f00240.jpg,normal,D,high,r3,D,240,8.0,62,32,308,297,265,
+sj-data/v3_cache/evr34v2/r3_B_f00240.jpg,normal,B,high,r3,B,240,8.0,112,39,557,364,325,
+sj-data/v3_cache/evr34v2/r3_C_f00300.jpg,normal,C,high,r3,C,300,10.01,84,46,420,423,377,
+sj-data/v3_cache/evr34v2/r3_A_f00300.jpg,normal,A,high,r3,A,300,10.01,92,25,459,226,201,
+sj-data/v3_cache/evr34v2/r3_D_f00300.jpg,normal,D,high,r3,D,300,10.01,62,32,308,292,260,
+sj-data/v3_cache/evr34v2/r3_C_f00360.jpg,normal,C,high,r3,C,360,12.01,95,32,472,292,260,
+sj-data/v3_cache/evr34v2/r3_A_f00360.jpg,normal,A,high,r3,A,360,12.01,55,26,273,236,210,
+sj-data/v3_cache/evr34v2/r3_D_f00360.jpg,normal,D,high,r3,D,360,12.01,62,32,307,292,260,
+sj-data/v3_cache/evr34v2/r3_C_f00420.jpg,normal,C,high,r3,C,420,14.01,95,34,474,310,276,
+sj-data/v3_cache/evr34v2/r3_A_f00420.jpg,normal,A,high,r3,A,420,14.01,57,27,284,244,217,
+sj-data/v3_cache/evr34v2/r3_D_f00420.jpg,normal,D,high,r3,D,420,14.01,63,32,315,291,259,
+sj-data/v3_cache/evr34v2/r3_B_f00420.jpg,normal,B,high,r3,B,420,14.01,111,45,553,415,370,
+sj-data/v3_cache/evr34v2/r3_C_f00456.jpg,note,C,high,r3,C,456,15.21,105,41,523,375,334,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00462.jpg,note,C,high,r3,C,462,15.41,105,41,523,377,336,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00468.jpg,note,C,high,r3,C,468,15.61,103,40,513,373,333,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00474.jpg,note,C,high,r3,C,474,15.81,102,38,508,353,315,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00480.jpg,note,C,high,r3,C,480,16.01,102,38,507,352,314,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f00480.jpg,normal,A,high,r3,A,480,16.01,41,26,202,236,210,
+sj-data/v3_cache/evr34v2/r3_E_f00480.jpg,normal,E,high,r3,E,480,16.01,42,18,210,167,149,
+sj-data/v3_cache/evr34v2/r3_D_f00480.jpg,normal,D,high,r3,D,480,16.01,63,32,313,293,261,
+sj-data/v3_cache/evr34v2/r3_B_f00480.jpg,normal,B,high,r3,B,480,16.01,114,44,567,404,360,
+sj-data/v3_cache/evr34v2/r3_C_f00486.jpg,note,C,high,r3,C,486,16.21,100,38,500,354,316,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00492.jpg,note,C,high,r3,C,492,16.41,100,38,497,352,314,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00498.jpg,note,C,high,r3,C,498,16.61,100,38,500,352,314,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00504.jpg,note,C,high,r3,C,504,16.81,101,38,502,353,315,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00510.jpg,note,C,high,r3,C,510,17.01,101,38,502,354,316,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00516.jpg,note,C,high,r3,C,516,17.21,102,39,510,356,317,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00522.jpg,note,C,high,r3,C,522,17.41,107,44,535,405,361,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00528.jpg,note,C,high,r3,C,528,17.61,108,43,539,397,354,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00534.jpg,note,C,high,r3,C,534,17.81,102,38,510,349,311,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00540.jpg,note,C,high,r3,C,540,18.01,96,37,477,343,306,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f00540.jpg,normal,A,high,r3,A,540,18.01,40,26,200,238,212,
+sj-data/v3_cache/evr34v2/r3_B_f00540.jpg,normal,B,high,r3,B,540,18.01,113,42,565,389,347,
+sj-data/v3_cache/evr34v2/r3_C_f00546.jpg,note,C,high,r3,C,546,18.21,96,38,478,351,313,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00552.jpg,note,C,high,r3,C,552,18.41,95,41,475,375,334,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00558.jpg,note,C,high,r3,C,558,18.61,94,42,468,385,343,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00564.jpg,note,C,high,r3,C,564,18.81,85,43,425,394,351,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f00570.jpg,note,C,high,r3,C,570,19.01,85,42,423,390,348,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f00570.jpg,phone_use,E,high,r3,E,570,19.01,44,19,217,175,156,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00576.jpg,note,C,high,r3,C,576,19.21,86,42,427,384,342,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f00576.jpg,phone_use,E,high,r3,E,576,19.21,41,21,203,188,167,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00582.jpg,note,C,high,r3,C,582,19.41,85,41,424,380,339,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f00582.jpg,phone_use,E,high,r3,E,582,19.41,41,21,203,190,169,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00588.jpg,note,C,high,r3,C,588,19.61,85,41,424,379,338,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f00588.jpg,phone_use,E,high,r3,E,588,19.61,41,20,204,183,163,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00594.jpg,note,C,high,r3,C,594,19.81,86,41,429,377,336,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f00594.jpg,phone_use,E,high,r3,E,594,19.81,42,20,207,181,161,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00600.jpg,note,C,high,r3,C,600,20.01,85,42,423,384,342,필통 · 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f00600.jpg,normal,A,high,r3,A,600,20.01,40,26,200,236,210,
+sj-data/v3_cache/evr34v2/r3_E_f00600.jpg,phone_use,E,high,r3,E,600,20.01,41,20,205,180,160,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00606.jpg,phone_use,E,high,r3,E,606,20.21,41,20,205,180,160,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00612.jpg,phone_use,E,high,r3,E,612,20.41,41,20,205,181,161,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00618.jpg,passing,C,high,r3,C,618,20.61,87,45,433,413,368,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00618.jpg,phone_use,E,high,r3,E,618,20.61,42,20,207,180,160,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00624.jpg,passing,C,high,r3,C,624,20.81,85,45,425,417,372,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00624.jpg,phone_use,E,high,r3,E,624,20.81,42,20,207,180,160,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00630.jpg,passing,C,high,r3,C,630,21.01,86,45,427,417,372,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00630.jpg,phone_use,E,high,r3,E,630,21.01,42,20,207,180,160,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00636.jpg,passing,C,high,r3,C,636,21.21,85,46,425,422,376,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00636.jpg,phone_use,E,high,r3,E,636,21.21,42,19,208,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00642.jpg,passing,C,high,r3,C,642,21.41,85,45,423,419,374,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00642.jpg,phone_use,E,high,r3,E,642,21.41,42,19,207,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00648.jpg,passing,C,high,r3,C,648,21.61,84,45,420,415,370,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00648.jpg,phone_use,E,high,r3,E,648,21.61,42,19,207,175,156,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00654.jpg,passing,C,high,r3,C,654,21.81,84,45,420,419,374,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00654.jpg,phone_use,E,high,r3,E,654,21.81,42,19,207,176,157,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00660.jpg,passing,C,high,r3,C,660,22.01,85,46,422,424,378,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_A_f00660.jpg,normal,A,high,r3,A,660,22.01,41,26,202,237,211,
+sj-data/v3_cache/evr34v2/r3_E_f00660.jpg,phone_use,E,high,r3,E,660,22.01,42,19,208,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00660.jpg,normal,B,high,r3,B,660,22.01,110,46,549,429,383,
+sj-data/v3_cache/evr34v2/r3_C_f00666.jpg,passing,C,high,r3,C,666,22.21,85,45,422,418,373,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00666.jpg,phone_use,E,high,r3,E,666,22.21,41,19,205,175,156,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00672.jpg,passing,C,high,r3,C,672,22.41,84,45,420,415,370,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00672.jpg,phone_use,E,high,r3,E,672,22.41,42,19,207,173,154,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00678.jpg,passing,C,high,r3,C,678,22.61,84,45,419,419,374,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00678.jpg,phone_use,E,high,r3,E,678,22.61,41,19,205,172,153,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00684.jpg,passing,C,high,r3,C,684,22.81,84,45,419,415,370,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00684.jpg,phone_use,E,high,r3,E,684,22.81,41,19,205,171,152,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00690.jpg,passing,C,high,r3,C,690,23.01,83,45,414,412,367,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00690.jpg,phone_use,E,high,r3,E,690,23.01,41,19,205,171,152,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00696.jpg,passing,C,high,r3,C,696,23.21,82,44,410,403,359,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00696.jpg,phone_use,E,high,r3,E,696,23.21,41,19,204,172,153,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00702.jpg,passing,C,high,r3,C,702,23.41,82,43,410,400,357,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00702.jpg,phone_use,E,high,r3,E,702,23.41,42,19,207,174,155,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00708.jpg,passing,C,high,r3,C,708,23.61,83,43,414,395,352,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00708.jpg,phone_use,E,high,r3,E,708,23.61,41,19,205,174,155,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00714.jpg,passing,C,high,r3,C,714,23.81,84,42,420,387,345,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00714.jpg,phone_use,E,high,r3,E,714,23.81,42,19,207,175,156,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00720.jpg,passing,C,high,r3,C,720,24.01,85,42,423,384,342,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_A_f00720.jpg,normal,A,high,r3,A,720,24.01,40,25,200,230,205,
+sj-data/v3_cache/evr34v2/r3_E_f00720.jpg,phone_use,E,high,r3,E,720,24.01,41,19,204,174,155,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00720.jpg,normal,B,high,r3,B,720,24.01,113,43,564,395,352,
+sj-data/v3_cache/evr34v2/r3_C_f00726.jpg,passing,C,high,r3,C,726,24.21,85,41,423,376,335,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00726.jpg,phone_use,E,high,r3,E,726,24.21,41,19,202,174,155,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00732.jpg,passing,C,high,r3,C,732,24.41,86,39,428,362,323,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00732.jpg,phone_use,E,high,r3,E,732,24.41,41,19,204,174,155,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00738.jpg,passing,C,high,r3,C,738,24.61,87,42,432,384,342,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00738.jpg,phone_use,E,high,r3,E,738,24.61,41,19,204,172,153,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00744.jpg,passing,C,high,r3,C,744,24.81,88,42,437,392,350,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00744.jpg,phone_use,E,high,r3,E,744,24.81,43,18,212,165,147,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00750.jpg,passing,C,high,r3,C,750,25.01,90,42,447,392,350,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00750.jpg,phone_use,E,high,r3,E,750,25.01,43,18,214,161,143,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00756.jpg,passing,C,high,r3,C,756,25.21,91,42,454,386,344,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00756.jpg,phone_use,E,high,r3,E,756,25.21,43,17,214,157,140,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00762.jpg,passing,C,high,r3,C,762,25.41,97,42,484,388,346,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00762.jpg,phone_use,E,high,r3,E,762,25.41,43,17,215,157,140,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00768.jpg,passing,C,high,r3,C,768,25.61,121,44,605,407,363,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00768.jpg,phone_use,E,high,r3,E,768,25.61,43,17,214,154,137,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00774.jpg,passing,C,high,r3,C,774,25.81,118,45,588,415,370,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00774.jpg,phone_use,E,high,r3,E,774,25.81,43,17,214,152,135,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00780.jpg,passing,C,high,r3,C,780,26.01,105,46,525,425,379,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_A_f00780.jpg,normal,A,high,r3,A,780,26.01,40,25,199,232,207,
+sj-data/v3_cache/evr34v2/r3_E_f00780.jpg,phone_use,E,high,r3,E,780,26.01,43,17,214,151,134,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00780.jpg,passing,B,high,r3,B,780,26.01,109,46,542,422,376,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_C_f00786.jpg,passing,C,high,r3,C,786,26.21,112,51,557,470,419,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00786.jpg,phone_use,E,high,r3,E,786,26.21,43,17,213,152,135,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00786.jpg,passing,B,high,r3,B,786,26.21,117,44,583,408,364,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_C_f00792.jpg,passing,C,high,r3,C,792,26.41,105,52,525,481,429,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00792.jpg,phone_use,E,high,r3,E,792,26.41,43,17,213,153,136,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00792.jpg,passing,B,high,r3,B,792,26.41,126,45,630,417,372,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_C_f00798.jpg,passing,C,high,r3,C,798,26.61,114,50,568,461,411,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00798.jpg,phone_use,E,high,r3,E,798,26.61,43,17,214,153,136,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00798.jpg,passing,B,high,r3,B,798,26.61,120,46,599,425,379,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00804.jpg,phone_use,E,high,r3,E,804,26.81,43,17,215,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00804.jpg,passing,B,high,r3,B,804,26.81,123,48,615,441,393,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00810.jpg,phone_use,E,high,r3,E,810,27.02,43,17,213,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00810.jpg,passing,B,high,r3,B,810,27.02,145,47,722,433,386,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00816.jpg,phone_use,E,high,r3,E,816,27.22,43,17,214,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00816.jpg,passing,B,high,r3,B,816,27.22,154,44,769,408,364,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00822.jpg,phone_use,E,high,r3,E,822,27.42,43,17,214,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00822.jpg,passing,B,high,r3,B,822,27.42,159,43,795,395,352,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00828.jpg,phone_use,E,high,r3,E,828,27.62,43,17,213,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00828.jpg,passing,B,high,r3,B,828,27.62,157,43,783,401,358,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00834.jpg,phone_use,E,high,r3,E,834,27.82,43,17,214,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00834.jpg,passing,B,high,r3,B,834,27.82,151,44,754,408,364,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_A_f00840.jpg,normal,A,high,r3,A,840,28.02,40,26,200,235,209,
+sj-data/v3_cache/evr34v2/r3_E_f00840.jpg,phone_use,E,high,r3,E,840,28.02,43,17,213,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00840.jpg,passing,B,high,r3,B,840,28.02,134,47,667,438,391,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_C_f00846.jpg,passing,C,high,r3,C,846,28.22,110,41,549,375,334,쪽지 건네기(접기 포함)
+sj-data/v3_cache/evr34v2/r3_E_f00846.jpg,phone_use,E,high,r3,E,846,28.22,44,17,218,155,138,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00846.jpg,passing,B,high,r3,B,846,28.22,110,43,549,394,351,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00852.jpg,phone_use,E,high,r3,E,852,28.42,43,17,214,152,135,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00852.jpg,passing,B,high,r3,B,852,28.42,106,44,528,410,366,쪽지 받기
+sj-data/v3_cache/evr34v2/r3_E_f00858.jpg,phone_use,E,high,r3,E,858,28.62,43,17,214,151,134,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00864.jpg,phone_use,E,high,r3,E,864,28.82,43,17,214,152,135,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00870.jpg,phone_use,E,high,r3,E,870,29.02,43,17,213,152,135,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f00870.jpg,under_desk,B,low,r3,B,870,29.02,114,48,567,441,393,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f00876.jpg,phone_use,E,high,r3,E,876,29.22,43,17,214,151,134,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00882.jpg,phone_use,E,high,r3,E,882,29.42,42,17,208,153,136,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00888.jpg,phone_use,E,high,r3,E,888,29.62,43,17,213,154,137,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f00894.jpg,phone_use,E,high,r3,E,894,29.82,44,17,218,156,139,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f00899.jpg,normal,C,high,r3,C,899,29.98,97,33,483,305,272,
+sj-data/v3_cache/evr34v2/r3_A_f00899.jpg,normal,A,high,r3,A,899,29.98,40,25,199,233,208,
+sj-data/v3_cache/evr34v2/r3_B_f00899.jpg,under_desk,B,low,r3,B,899,29.98,107,46,533,422,376,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f00959.jpg,normal,C,high,r3,C,959,31.98,96,34,477,310,276,
+sj-data/v3_cache/evr34v2/r3_A_f00959.jpg,normal,A,high,r3,A,959,31.98,48,25,239,230,205,
+sj-data/v3_cache/evr34v2/r3_B_f00959.jpg,normal,B,high,r3,B,959,31.98,113,44,562,403,359,
+sj-data/v3_cache/evr34v2/r3_E_f00989.jpg,phone_use,E,medium,r3,E,989,32.99,48,17,238,157,140,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01019.jpg,normal,C,high,r3,C,1019,33.99,89,48,442,442,394,
+sj-data/v3_cache/evr34v2/r3_A_f01019.jpg,normal,A,high,r3,A,1019,33.99,68,28,338,260,232,
+sj-data/v3_cache/evr34v2/r3_E_f01019.jpg,phone_use,E,medium,r3,E,1019,33.99,47,16,234,142,126,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_D_f01019.jpg,normal,D,high,r3,D,1019,33.99,56,28,280,261,233,
+sj-data/v3_cache/evr34v2/r3_E_f01049.jpg,phone_use,E,medium,r3,E,1049,34.99,44,16,220,147,131,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01079.jpg,normal,C,high,r3,C,1079,35.99,94,45,468,412,367,
+sj-data/v3_cache/evr34v2/r3_A_f01079.jpg,normal,A,high,r3,A,1079,35.99,67,28,334,254,226,
+sj-data/v3_cache/evr34v2/r3_E_f01079.jpg,phone_use,E,medium,r3,E,1079,35.99,43,16,215,149,133,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_D_f01079.jpg,normal,D,high,r3,D,1079,35.99,56,29,279,264,235,
+sj-data/v3_cache/evr34v2/r3_E_f01109.jpg,phone_use,E,medium,r3,E,1109,36.99,44,16,218,148,132,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01139.jpg,normal,C,high,r3,C,1139,37.99,97,34,485,313,279,
+sj-data/v3_cache/evr34v2/r3_A_f01139.jpg,normal,A,high,r3,A,1139,37.99,67,27,333,248,221,
+sj-data/v3_cache/evr34v2/r3_E_f01139.jpg,phone_use,E,medium,r3,E,1139,37.99,45,16,222,148,132,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_D_f01139.jpg,normal,D,high,r3,D,1139,37.99,57,28,283,259,231,
+sj-data/v3_cache/evr34v2/r3_E_f01169.jpg,phone_use,E,medium,r3,E,1169,38.99,46,17,229,155,138,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_A_f01199.jpg,normal,A,high,r3,A,1199,39.99,67,27,333,248,221,
+sj-data/v3_cache/evr34v2/r3_E_f01199.jpg,phone_use,E,medium,r3,E,1199,39.99,46,17,228,157,140,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_D_f01199.jpg,normal,D,high,r3,D,1199,39.99,63,28,315,257,229,
+sj-data/v3_cache/evr34v2/r3_E_f01229.jpg,phone_use,E,medium,r3,E,1229,40.99,40,14,199,129,115,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_A_f01259.jpg,normal,A,high,r3,A,1259,41.99,67,27,334,248,221,
+sj-data/v3_cache/evr34v2/r3_E_f01259.jpg,phone_use,E,medium,r3,E,1259,41.99,40,16,197,143,127,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_D_f01259.jpg,normal,D,high,r3,D,1259,41.99,58,37,290,338,301,
+sj-data/v3_cache/evr34v2/r3_B_f01259.jpg,normal,B,high,r3,B,1259,41.99,109,42,543,388,346,
+sj-data/v3_cache/evr34v2/r3_E_f01289.jpg,phone_use,E,medium,r3,E,1289,42.99,41,15,204,139,124,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_A_f01319.jpg,normal,A,high,r3,A,1319,43.99,64,30,320,272,242,
+sj-data/v3_cache/evr34v2/r3_E_f01319.jpg,phone_use,E,medium,r3,E,1319,43.99,46,17,229,156,139,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f01349.jpg,phone_use,E,medium,r3,E,1349,44.99,47,17,232,153,136,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01379.jpg,normal,C,high,r3,C,1379,45.99,89,45,444,413,368,
+sj-data/v3_cache/evr34v2/r3_A_f01379.jpg,normal,A,high,r3,A,1379,45.99,64,28,319,256,228,
+sj-data/v3_cache/evr34v2/r3_E_f01379.jpg,phone_use,E,medium,r3,E,1379,45.99,47,16,235,148,132,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f01409.jpg,phone_use,E,medium,r3,E,1409,46.99,47,18,234,161,143,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f01427.jpg,phone_use,E,high,r3,E,1427,47.59,48,19,240,176,157,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_E_f01433.jpg,phone_use,E,high,r3,E,1433,47.79,49,19,243,176,157,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_A_f01439.jpg,normal,A,high,r3,A,1439,47.99,66,27,327,246,219,
+sj-data/v3_cache/evr34v2/r3_E_f01439.jpg,phone_use,E,high,r3,E,1439,47.99,49,19,242,176,157,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01445.jpg,note,C,low,r3,C,1445,48.19,104,49,517,451,402,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01445.jpg,phone_use,E,high,r3,E,1445,48.19,48,19,238,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01451.jpg,note,C,low,r3,C,1451,48.39,102,49,509,452,403,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01451.jpg,phone_use,E,high,r3,E,1451,48.39,48,20,240,179,159,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01457.jpg,note,C,low,r3,C,1457,48.59,105,49,523,457,408,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01457.jpg,phone_use,E,high,r3,E,1457,48.59,48,19,240,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01463.jpg,note,C,low,r3,C,1463,48.79,101,50,502,461,411,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01463.jpg,phone_use,E,high,r3,E,1463,48.79,48,19,239,176,157,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01469.jpg,note,C,low,r3,C,1469,48.99,91,49,453,450,401,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01469.jpg,phone_use,E,high,r3,E,1469,48.99,49,19,242,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01475.jpg,note,C,low,r3,C,1475,49.19,90,47,448,437,390,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01475.jpg,phone_use,E,high,r3,E,1475,49.19,48,20,240,185,165,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01481.jpg,note,C,low,r3,C,1481,49.39,91,47,452,434,387,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01481.jpg,phone_use,E,high,r3,E,1481,49.39,48,21,240,189,168,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01487.jpg,note,C,low,r3,C,1487,49.59,91,46,454,428,382,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01487.jpg,phone_use,E,high,r3,E,1487,49.59,48,20,239,183,163,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01493.jpg,note,C,low,r3,C,1493,49.79,91,46,454,428,382,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01493.jpg,phone_use,E,high,r3,E,1493,49.79,49,18,243,166,148,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01499.jpg,note,C,low,r3,C,1499,49.99,91,46,453,427,381,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01499.jpg,phone_use,E,high,r3,E,1499,49.99,50,18,247,160,142,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01499.jpg,normal,B,high,r3,B,1499,49.99,109,42,542,392,350,
+sj-data/v3_cache/evr34v2/r3_C_f01505.jpg,note,C,low,r3,C,1505,50.19,92,47,457,432,385,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01505.jpg,phone_use,E,high,r3,E,1505,50.19,49,18,243,163,145,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01511.jpg,note,C,low,r3,C,1511,50.39,91,48,452,448,400,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01511.jpg,phone_use,E,high,r3,E,1511,50.39,49,18,245,160,142,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01517.jpg,note,C,low,r3,C,1517,50.59,91,49,453,450,401,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01517.jpg,phone_use,E,high,r3,E,1517,50.59,50,17,247,158,141,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01523.jpg,note,C,low,r3,C,1523,50.79,90,49,449,450,401,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01523.jpg,phone_use,E,high,r3,E,1523,50.79,50,16,249,147,131,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01529.jpg,note,C,low,r3,C,1529,51.0,90,49,449,451,402,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01529.jpg,phone_use,E,high,r3,E,1529,51.0,49,17,244,156,139,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01535.jpg,note,C,low,r3,C,1535,51.2,90,47,450,437,390,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01535.jpg,phone_use,E,high,r3,E,1535,51.2,50,16,247,147,131,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01541.jpg,note,C,low,r3,C,1541,51.4,91,47,452,433,386,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01541.jpg,phone_use,E,high,r3,E,1541,51.4,50,16,249,146,130,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01547.jpg,note,C,low,r3,C,1547,51.6,89,49,443,451,402,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01547.jpg,phone_use,E,high,r3,E,1547,51.6,50,16,249,147,131,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01553.jpg,note,C,low,r3,C,1553,51.8,90,47,448,435,388,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01553.jpg,phone_use,E,high,r3,E,1553,51.8,49,16,242,149,133,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01559.jpg,note,C,low,r3,C,1559,52.0,90,47,447,432,385,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01559.jpg,phone_use,E,high,r3,E,1559,52.0,49,16,243,149,133,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01565.jpg,note,C,low,r3,C,1565,52.2,90,46,448,429,383,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01565.jpg,phone_use,E,high,r3,E,1565,52.2,49,17,242,152,135,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01565.jpg,looking_around,B,high,r3,B,1565,52.2,112,45,559,414,369,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01571.jpg,note,C,low,r3,C,1571,52.4,90,46,448,427,381,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01571.jpg,phone_use,E,high,r3,E,1571,52.4,50,16,248,147,131,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01571.jpg,looking_around,B,high,r3,B,1571,52.4,112,46,558,423,377,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01577.jpg,note,C,low,r3,C,1577,52.6,90,46,448,426,380,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01577.jpg,phone_use,E,high,r3,E,1577,52.6,49,18,245,164,146,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01577.jpg,looking_around,B,high,r3,B,1577,52.6,109,47,544,435,388,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01583.jpg,note,C,low,r3,C,1583,52.8,88,46,438,427,381,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01583.jpg,phone_use,E,high,r3,E,1583,52.8,49,19,244,177,158,손에 든 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01583.jpg,looking_around,B,high,r3,B,1583,52.8,107,47,532,437,390,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01589.jpg,note,C,low,r3,C,1589,53.0,88,46,439,426,380,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01589.jpg,looking_around,B,high,r3,B,1589,53.0,108,48,539,440,392,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01595.jpg,note,C,low,r3,C,1595,53.2,90,47,447,431,384,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01595.jpg,looking_around,B,high,r3,B,1595,53.2,106,48,528,443,395,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01601.jpg,note,C,low,r3,C,1601,53.4,95,46,475,428,382,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01601.jpg,looking_around,B,high,r3,B,1601,53.4,108,48,540,440,392,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01607.jpg,note,C,low,r3,C,1607,53.6,94,46,468,429,383,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01607.jpg,looking_around,B,high,r3,B,1607,53.6,106,48,529,444,396,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01613.jpg,note,C,low,r3,C,1613,53.8,88,46,439,425,379,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01613.jpg,looking_around,B,high,r3,B,1613,53.8,107,47,534,438,391,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01619.jpg,note,C,low,r3,C,1619,54.0,88,46,437,425,379,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01619.jpg,phone_use,E,medium,r3,E,1619,54.0,49,21,243,194,173,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01619.jpg,looking_around,B,high,r3,B,1619,54.0,108,48,540,440,392,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01625.jpg,note,C,low,r3,C,1625,54.2,87,47,432,431,384,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01625.jpg,looking_around,B,high,r3,B,1625,54.2,108,47,539,438,391,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01631.jpg,note,C,low,r3,C,1631,54.4,86,45,429,419,374,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01631.jpg,looking_around,B,high,r3,B,1631,54.4,110,48,548,440,392,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01637.jpg,note,C,low,r3,C,1637,54.6,87,41,433,382,341,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01637.jpg,looking_around,B,high,r3,B,1637,54.6,114,47,568,431,384,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_C_f01643.jpg,note,C,low,r3,C,1643,54.8,87,36,435,330,294,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f01643.jpg,looking_around,B,high,r3,B,1643,54.8,113,46,562,424,378,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_E_f01649.jpg,phone_use,E,medium,r3,E,1649,55.0,50,18,248,168,150,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_C_f01679.jpg,under_desk,C,low,r3,C,1679,56.0,74,36,369,336,300,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01679.jpg,phone_use,E,medium,r3,E,1679,56.0,45,18,224,164,146,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01679.jpg,normal,B,high,r3,B,1679,56.0,126,41,627,382,341,
+sj-data/v3_cache/evr34v2/r3_E_f01709.jpg,phone_use,E,medium,r3,E,1709,57.0,49,19,244,173,154,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_A_f01739.jpg,under_desk,A,low,r3,A,1739,58.0,56,21,278,194,173,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01739.jpg,phone_use,E,medium,r3,E,1739,58.0,48,22,239,200,178,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01739.jpg,normal,B,high,r3,B,1739,58.0,128,40,638,372,332,
+sj-data/v3_cache/evr34v2/r3_A_f01769.jpg,under_desk,A,low,r3,A,1769,59.0,50,19,249,173,154,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01769.jpg,phone_use,E,medium,r3,E,1769,59.0,50,18,247,161,143,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_A_f01799.jpg,under_desk,A,low,r3,A,1799,60.0,51,21,254,193,172,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01799.jpg,phone_use,E,medium,r3,E,1799,60.0,49,20,244,186,166,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01799.jpg,looking_around,B,high,r3,B,1799,60.0,120,41,598,378,337,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01805.jpg,looking_around,B,high,r3,B,1805,60.2,117,43,583,395,352,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01811.jpg,looking_around,B,high,r3,B,1811,60.4,111,45,554,420,375,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01817.jpg,looking_around,B,high,r3,B,1817,60.6,111,47,554,434,387,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01823.jpg,looking_around,B,high,r3,B,1823,60.8,108,49,539,451,402,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_A_f01829.jpg,under_desk,A,low,r3,A,1829,61.0,51,20,252,186,166,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01829.jpg,phone_use,E,medium,r3,E,1829,61.0,49,22,243,200,178,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01829.jpg,looking_around,B,high,r3,B,1829,61.0,108,49,537,455,406,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01835.jpg,looking_around,B,high,r3,B,1835,61.2,107,49,535,454,405,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01841.jpg,looking_around,B,high,r3,B,1841,61.4,108,49,537,453,404,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01847.jpg,looking_around,B,high,r3,B,1847,61.6,108,49,537,457,408,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01853.jpg,looking_around,B,high,r3,B,1853,61.8,108,49,537,456,407,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_A_f01859.jpg,under_desk,A,low,r3,A,1859,62.0,52,20,257,184,164,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01859.jpg,phone_use,E,medium,r3,E,1859,62.0,43,23,214,211,188,책상 위에 놓인 휴대폰
+sj-data/v3_cache/evr34v2/r3_B_f01859.jpg,looking_around,B,high,r3,B,1859,62.0,107,49,533,453,404,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01865.jpg,looking_around,B,high,r3,B,1865,62.2,107,50,533,460,410,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_B_f01871.jpg,looking_around,B,high,r3,B,1871,62.4,106,50,529,463,413,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_E_f01877.jpg,looking_around,E,medium,r3,E,1877,62.6,43,23,212,213,190,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_B_f01877.jpg,looking_around,B,high,r3,B,1877,62.6,107,50,533,464,414,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_E_f01883.jpg,looking_around,E,medium,r3,E,1883,62.8,41,23,203,210,187,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_B_f01883.jpg,looking_around,B,high,r3,B,1883,62.8,106,50,530,466,416,뒤 돌아보기
+sj-data/v3_cache/evr34v2/r3_A_f01889.jpg,under_desk,A,low,r3,A,1889,63.0,52,20,258,184,164,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f01889.jpg,looking_around,E,medium,r3,E,1889,63.0,40,23,199,213,190,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_C_f01895.jpg,note,C,low,r3,C,1895,63.2,93,35,463,322,287,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01895.jpg,looking_around,E,medium,r3,E,1895,63.2,40,23,200,213,190,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_C_f01901.jpg,note,C,low,r3,C,1901,63.4,92,42,460,392,350,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01901.jpg,looking_around,E,medium,r3,E,1901,63.4,40,23,200,212,189,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_C_f01907.jpg,note,C,low,r3,C,1907,63.6,92,44,459,403,359,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01907.jpg,looking_around,E,medium,r3,E,1907,63.6,41,23,202,212,189,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_C_f01913.jpg,note,C,low,r3,C,1913,63.8,95,41,472,376,335,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f01913.jpg,looking_around,E,medium,r3,E,1913,63.8,40,23,200,210,187,다른 응시자와 시선 마주치기
+sj-data/v3_cache/evr34v2/r3_C_f01919.jpg,note,C,low,r3,C,1919,64.0,95,37,472,345,308,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f01919.jpg,under_desk,A,low,r3,A,1919,64.0,52,20,259,185,165,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f01919.jpg,normal,B,high,r3,B,1919,64.0,120,43,600,395,352,
+sj-data/v3_cache/evr34v2/r3_C_f01925.jpg,note,C,low,r3,C,1925,64.2,93,35,464,323,288,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01931.jpg,note,C,low,r3,C,1931,64.4,92,34,460,317,283,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01937.jpg,note,C,low,r3,C,1937,64.6,93,35,462,323,288,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01943.jpg,note,C,low,r3,C,1943,64.8,93,35,463,322,287,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01949.jpg,note,C,low,r3,C,1949,65.0,93,35,463,322,287,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01955.jpg,note,C,low,r3,C,1955,65.2,93,35,462,319,284,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01961.jpg,note,C,low,r3,C,1961,65.4,92,34,459,316,282,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01967.jpg,note,C,low,r3,C,1967,65.6,92,34,459,315,281,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01973.jpg,note,C,low,r3,C,1973,65.8,92,35,459,319,284,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01979.jpg,note,C,low,r3,C,1979,66.0,91,34,454,315,281,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f01979.jpg,normal,A,high,r3,A,1979,66.0,63,28,313,254,226,
+sj-data/v3_cache/evr34v2/r3_E_f01979.jpg,normal,E,high,r3,E,1979,66.0,46,17,227,155,138,
+sj-data/v3_cache/evr34v2/r3_B_f01979.jpg,normal,B,high,r3,B,1979,66.0,120,41,597,381,340,
+sj-data/v3_cache/evr34v2/r3_C_f01985.jpg,note,C,low,r3,C,1985,66.2,91,34,455,314,280,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01991.jpg,note,C,low,r3,C,1991,66.4,91,34,455,314,280,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f01997.jpg,note,C,low,r3,C,1997,66.6,91,34,454,314,280,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02003.jpg,note,C,low,r3,C,2003,66.8,93,34,463,317,283,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02009.jpg,note,C,low,r3,C,2009,67.0,93,34,462,317,283,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02015.jpg,note,C,low,r3,C,2015,67.2,93,34,465,313,279,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02021.jpg,note,C,low,r3,C,2021,67.4,93,34,465,313,279,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02027.jpg,note,C,low,r3,C,2027,67.6,94,35,469,320,285,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02033.jpg,note,C,low,r3,C,2033,67.8,94,34,468,313,279,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02039.jpg,note,C,low,r3,C,2039,68.0,93,34,465,314,280,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_E_f02039.jpg,normal,E,high,r3,E,2039,68.0,46,17,228,156,139,
+sj-data/v3_cache/evr34v2/r3_C_f02045.jpg,note,C,low,r3,C,2045,68.2,94,34,469,315,281,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02051.jpg,note,C,low,r3,C,2051,68.4,93,34,465,312,278,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02057.jpg,note,C,low,r3,C,2057,68.6,94,34,470,315,281,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02063.jpg,note,C,low,r3,C,2063,68.81,94,34,469,313,279,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f02069.jpg,note,C,low,r3,C,2069,69.01,103,35,513,321,286,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f02069.jpg,under_desk,B,low,r3,B,2069,69.01,92,42,459,384,342,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02075.jpg,note,C,low,r3,C,2075,69.21,104,36,518,329,293,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_B_f02099.jpg,under_desk,B,low,r3,B,2099,70.01,96,39,478,361,322,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02129.jpg,under_desk,C,low,r3,C,2129,71.01,77,34,383,315,281,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f02129.jpg,under_desk,B,low,r3,B,2129,71.01,85,41,425,376,335,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02159.jpg,under_desk,C,low,r3,C,2159,72.01,75,37,374,345,308,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02159.jpg,normal,E,high,r3,E,2159,72.01,40,17,200,157,140,
+sj-data/v3_cache/evr34v2/r3_B_f02159.jpg,under_desk,B,low,r3,B,2159,72.01,87,40,432,366,326,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02165.jpg,looking_around,C,high,r3,C,2165,72.21,75,37,373,345,308,옆사람 보기
+sj-data/v3_cache/evr34v2/r3_C_f02171.jpg,looking_around,C,high,r3,C,2171,72.41,74,37,370,339,302,옆사람 보기
+sj-data/v3_cache/evr34v2/r3_C_f02177.jpg,looking_around,C,high,r3,C,2177,72.61,75,37,372,338,301,옆사람 보기
+sj-data/v3_cache/evr34v2/r3_C_f02183.jpg,looking_around,C,high,r3,C,2183,72.81,75,36,374,335,299,옆사람 보기
+sj-data/v3_cache/evr34v2/r3_C_f02189.jpg,under_desk,C,low,r3,C,2189,73.01,76,35,380,325,290,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02219.jpg,under_desk,C,low,r3,C,2219,74.01,82,30,408,279,249,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02249.jpg,under_desk,C,low,r3,C,2249,75.01,74,36,369,333,297,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02279.jpg,under_desk,C,low,r3,C,2279,76.01,72,36,359,328,292,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02339.jpg,normal,C,high,r3,C,2339,78.01,87,41,434,376,335,
+sj-data/v3_cache/evr34v2/r3_C_f02399.jpg,normal,C,high,r3,C,2399,80.01,88,34,439,311,277,
+sj-data/v3_cache/evr34v2/r3_A_f02399.jpg,normal,A,high,r3,A,2399,80.01,64,29,317,266,237,
+sj-data/v3_cache/evr34v2/r3_B_f02429.jpg,under_desk,B,low,r3,B,2429,81.01,94,43,469,400,357,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02459.jpg,normal,C,high,r3,C,2459,82.01,87,37,435,345,308,
+sj-data/v3_cache/evr34v2/r3_A_f02459.jpg,normal,A,high,r3,A,2459,82.01,63,28,314,259,231,
+sj-data/v3_cache/evr34v2/r3_E_f02459.jpg,note,E,low,r3,E,2459,82.01,39,19,193,172,153,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02459.jpg,under_desk,B,low,r3,B,2459,82.01,96,41,478,377,336,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02465.jpg,note,E,low,r3,E,2465,82.21,40,18,197,168,150,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02471.jpg,note,E,low,r3,E,2471,82.41,40,17,197,156,139,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02477.jpg,note,E,low,r3,E,2477,82.61,41,16,203,149,133,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02483.jpg,note,E,low,r3,E,2483,82.81,41,16,205,148,132,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02489.jpg,note,E,low,r3,E,2489,83.01,41,17,205,151,134,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02489.jpg,under_desk,B,low,r3,B,2489,83.01,95,42,473,386,344,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02495.jpg,note,E,low,r3,E,2495,83.21,42,17,207,151,134,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02501.jpg,note,E,low,r3,E,2501,83.41,41,16,205,148,132,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02507.jpg,note,E,low,r3,E,2507,83.61,41,17,204,151,134,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02513.jpg,note,E,low,r3,E,2513,83.81,41,17,204,151,134,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_C_f02519.jpg,normal,C,high,r3,C,2519,84.01,81,37,405,342,305,
+sj-data/v3_cache/evr34v2/r3_A_f02519.jpg,normal,A,high,r3,A,2519,84.01,60,28,299,257,229,
+sj-data/v3_cache/evr34v2/r3_E_f02519.jpg,note,E,low,r3,E,2519,84.01,41,17,205,152,135,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02519.jpg,under_desk,B,low,r3,B,2519,84.01,96,39,479,357,318,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02525.jpg,note,E,low,r3,E,2525,84.21,41,17,205,152,135,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02531.jpg,note,E,low,r3,E,2531,84.41,42,17,207,154,137,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02537.jpg,note,E,low,r3,E,2537,84.61,42,17,207,156,139,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02543.jpg,note,E,low,r3,E,2543,84.81,40,18,200,163,145,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02549.jpg,note,E,low,r3,E,2549,85.01,40,18,198,163,145,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02549.jpg,under_desk,B,low,r3,B,2549,85.01,96,42,478,385,343,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02555.jpg,note,E,low,r3,E,2555,85.21,40,18,198,166,148,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02561.jpg,note,E,low,r3,E,2561,85.41,39,18,195,165,147,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02567.jpg,note,E,low,r3,E,2567,85.61,39,18,194,164,146,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02573.jpg,note,E,low,r3,E,2573,85.81,40,18,197,160,142,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_C_f02579.jpg,normal,C,high,r3,C,2579,86.01,87,33,433,303,270,
+sj-data/v3_cache/evr34v2/r3_A_f02579.jpg,normal,A,high,r3,A,2579,86.01,65,27,324,246,219,
+sj-data/v3_cache/evr34v2/r3_E_f02579.jpg,note,E,low,r3,E,2579,86.01,39,18,193,164,146,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02579.jpg,under_desk,B,low,r3,B,2579,86.01,96,42,480,385,343,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02585.jpg,note,E,low,r3,E,2585,86.21,39,18,193,165,147,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02591.jpg,note,E,low,r3,E,2591,86.41,39,18,195,162,144,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02597.jpg,note,E,low,r3,E,2597,86.61,39,18,195,164,146,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02603.jpg,note,E,low,r3,E,2603,86.82,39,19,194,174,155,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02609.jpg,note,E,low,r3,E,2609,87.02,39,19,194,174,155,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02609.jpg,under_desk,B,low,r3,B,2609,87.02,98,39,487,363,324,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02615.jpg,note,E,low,r3,E,2615,87.22,39,19,193,174,155,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02621.jpg,note,E,low,r3,E,2621,87.42,39,19,193,173,154,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02627.jpg,note,E,low,r3,E,2627,87.62,39,19,195,176,157,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02633.jpg,note,E,low,r3,E,2633,87.82,39,18,194,168,150,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02639.jpg,note,E,low,r3,E,2639,88.02,40,18,197,164,146,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02639.jpg,under_desk,B,low,r3,B,2639,88.02,97,40,483,373,333,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02645.jpg,note,E,low,r3,E,2645,88.22,40,18,200,160,142,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02651.jpg,note,E,low,r3,E,2651,88.42,41,18,205,160,142,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02657.jpg,note,E,low,r3,E,2657,88.62,43,17,212,155,138,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02663.jpg,note,E,low,r3,E,2663,88.82,43,18,213,162,144,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02669.jpg,note,E,low,r3,E,2669,89.02,41,19,204,172,153,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02669.jpg,under_desk,B,low,r3,B,2669,89.02,98,41,487,376,335,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02675.jpg,note,E,low,r3,E,2675,89.22,41,19,203,172,153,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02681.jpg,note,E,low,r3,E,2681,89.42,40,19,199,173,154,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02687.jpg,note,E,low,r3,E,2687,89.62,40,19,197,173,154,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02692.jpg,note,E,low,r3,E,2692,89.78,39,19,195,175,156,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02698.jpg,note,E,low,r3,E,2698,89.98,39,19,195,176,157,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02698.jpg,under_desk,B,low,r3,B,2698,89.98,97,41,485,377,336,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02704.jpg,note,E,low,r3,E,2704,90.18,39,19,195,174,155,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02710.jpg,note,E,low,r3,E,2710,90.38,40,20,199,181,161,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02716.jpg,note,E,low,r3,E,2716,90.58,41,21,204,190,169,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02722.jpg,note,E,low,r3,E,2722,90.78,42,21,210,195,174,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_E_f02728.jpg,note,E,low,r3,E,2728,90.98,43,21,215,195,174,무릎 위 쪽지 내려다보기
+sj-data/v3_cache/evr34v2/r3_B_f02728.jpg,under_desk,B,low,r3,B,2728,90.98,97,41,484,375,334,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02758.jpg,normal,E,high,r3,E,2758,91.98,48,17,240,156,139,
+sj-data/v3_cache/evr34v2/r3_D_f02758.jpg,normal,D,high,r3,D,2758,91.98,61,29,305,269,240,
+sj-data/v3_cache/evr34v2/r3_B_f02758.jpg,under_desk,B,low,r3,B,2758,91.98,97,41,483,377,336,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f02788.jpg,under_desk,B,low,r3,B,2788,92.99,97,41,484,381,340,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02818.jpg,under_desk,C,low,r3,C,2818,93.99,67,39,333,356,317,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02818.jpg,normal,E,high,r3,E,2818,93.99,48,17,239,156,139,
+sj-data/v3_cache/evr34v2/r3_D_f02818.jpg,normal,D,high,r3,D,2818,93.99,61,28,302,258,230,
+sj-data/v3_cache/evr34v2/r3_B_f02818.jpg,under_desk,B,low,r3,B,2818,93.99,91,33,455,307,274,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02848.jpg,under_desk,C,low,r3,C,2848,94.99,68,37,338,344,307,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f02848.jpg,under_desk,B,low,r3,B,2848,94.99,85,47,422,436,389,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02878.jpg,under_desk,C,low,r3,C,2878,95.99,69,37,343,341,304,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_D_f02878.jpg,normal,D,high,r3,D,2878,95.99,58,30,288,279,249,
+sj-data/v3_cache/evr34v2/r3_B_f02878.jpg,under_desk,B,low,r3,B,2878,95.99,95,42,473,388,346,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02908.jpg,under_desk,C,low,r3,C,2908,96.99,71,36,352,331,295,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f02908.jpg,under_desk,B,low,r3,B,2908,96.99,96,40,480,373,333,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_E_f02938.jpg,normal,E,high,r3,E,2938,97.99,46,19,227,174,155,
+sj-data/v3_cache/evr34v2/r3_D_f02938.jpg,normal,D,high,r3,D,2938,97.99,58,28,289,254,226,
+sj-data/v3_cache/evr34v2/r3_B_f02938.jpg,under_desk,B,low,r3,B,2938,97.99,91,40,454,370,330,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f02968.jpg,under_desk,B,low,r3,B,2968,98.99,93,40,463,369,329,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f02998.jpg,normal,C,high,r3,C,2998,99.99,88,42,437,389,347,
+sj-data/v3_cache/evr34v2/r3_E_f02998.jpg,normal,E,high,r3,E,2998,99.99,46,17,228,158,141,
+sj-data/v3_cache/evr34v2/r3_D_f02998.jpg,normal,D,high,r3,D,2998,99.99,57,27,284,250,223,
+sj-data/v3_cache/evr34v2/r3_B_f02998.jpg,under_desk,B,low,r3,B,2998,99.99,93,39,465,357,318,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03028.jpg,under_desk,B,low,r3,B,3028,100.99,96,36,477,335,299,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03058.jpg,normal,C,high,r3,C,3058,101.99,87,42,435,390,348,
+sj-data/v3_cache/evr34v2/r3_A_f03058.jpg,normal,A,high,r3,A,3058,101.99,65,29,322,263,234,
+sj-data/v3_cache/evr34v2/r3_E_f03058.jpg,normal,E,high,r3,E,3058,101.99,47,18,232,161,143,
+sj-data/v3_cache/evr34v2/r3_D_f03058.jpg,normal,D,high,r3,D,3058,101.99,57,27,283,251,224,
+sj-data/v3_cache/evr34v2/r3_B_f03058.jpg,under_desk,B,low,r3,B,3058,101.99,96,36,477,334,298,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03088.jpg,under_desk,B,low,r3,B,3088,102.99,95,36,474,333,297,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03118.jpg,normal,C,high,r3,C,3118,103.99,88,41,439,380,339,
+sj-data/v3_cache/evr34v2/r3_A_f03118.jpg,normal,A,high,r3,A,3118,103.99,64,28,318,254,226,
+sj-data/v3_cache/evr34v2/r3_E_f03118.jpg,normal,E,high,r3,E,3118,103.99,46,17,230,152,135,
+sj-data/v3_cache/evr34v2/r3_D_f03118.jpg,normal,D,high,r3,D,3118,103.99,57,28,285,254,226,
+sj-data/v3_cache/evr34v2/r3_B_f03118.jpg,under_desk,B,low,r3,B,3118,103.99,96,36,480,335,299,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03148.jpg,under_desk,B,low,r3,B,3148,104.99,97,36,482,334,298,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f03178.jpg,normal,A,high,r3,A,3178,105.99,64,28,317,256,228,
+sj-data/v3_cache/evr34v2/r3_E_f03178.jpg,normal,E,high,r3,E,3178,105.99,47,18,232,160,142,
+sj-data/v3_cache/evr34v2/r3_D_f03178.jpg,normal,D,high,r3,D,3178,105.99,57,28,283,256,228,
+sj-data/v3_cache/evr34v2/r3_B_f03178.jpg,under_desk,B,low,r3,B,3178,105.99,96,37,478,343,306,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03208.jpg,under_desk,B,low,r3,B,3208,106.99,105,35,523,319,284,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03238.jpg,normal,C,high,r3,C,3238,107.99,88,41,440,376,335,
+sj-data/v3_cache/evr34v2/r3_A_f03238.jpg,normal,A,high,r3,A,3238,107.99,61,27,302,246,219,
+sj-data/v3_cache/evr34v2/r3_E_f03238.jpg,normal,E,high,r3,E,3238,107.99,46,18,229,168,150,
+sj-data/v3_cache/evr34v2/r3_D_f03238.jpg,normal,D,high,r3,D,3238,107.99,57,28,284,260,232,
+sj-data/v3_cache/evr34v2/r3_B_f03238.jpg,under_desk,B,low,r3,B,3238,107.99,105,33,523,302,269,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03298.jpg,normal,C,high,r3,C,3298,109.99,89,40,443,371,331,
+sj-data/v3_cache/evr34v2/r3_A_f03298.jpg,normal,A,high,r3,A,3298,109.99,61,27,303,245,218,
+sj-data/v3_cache/evr34v2/r3_E_f03298.jpg,normal,E,high,r3,E,3298,109.99,47,17,232,157,140,
+sj-data/v3_cache/evr34v2/r3_D_f03298.jpg,normal,D,high,r3,D,3298,109.99,55,30,275,277,247,
+sj-data/v3_cache/evr34v2/r3_B_f03298.jpg,under_desk,B,low,r3,B,3298,109.99,95,30,474,276,246,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03328.jpg,under_desk,B,low,r3,B,3328,111.0,100,22,498,201,179,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03358.jpg,normal,C,high,r3,C,3358,112.0,89,40,443,371,331,
+sj-data/v3_cache/evr34v2/r3_A_f03358.jpg,normal,A,high,r3,A,3358,112.0,56,28,277,258,230,
+sj-data/v3_cache/evr34v2/r3_E_f03358.jpg,normal,E,high,r3,E,3358,112.0,45,17,224,153,136,
+sj-data/v3_cache/evr34v2/r3_D_f03358.jpg,normal,D,high,r3,D,3358,112.0,60,28,298,254,226,
+sj-data/v3_cache/evr34v2/r3_C_f03418.jpg,normal,C,high,r3,C,3418,114.0,89,40,442,373,333,
+sj-data/v3_cache/evr34v2/r3_A_f03418.jpg,normal,A,high,r3,A,3418,114.0,55,27,274,245,218,
+sj-data/v3_cache/evr34v2/r3_E_f03418.jpg,normal,E,high,r3,E,3418,114.0,44,17,219,158,141,
+sj-data/v3_cache/evr34v2/r3_D_f03418.jpg,normal,D,high,r3,D,3418,114.0,60,29,299,263,234,
+sj-data/v3_cache/evr34v2/r3_C_f03478.jpg,normal,C,high,r3,C,3478,116.0,89,40,442,371,331,
+sj-data/v3_cache/evr34v2/r3_A_f03478.jpg,normal,A,high,r3,A,3478,116.0,55,27,275,244,217,
+sj-data/v3_cache/evr34v2/r3_E_f03478.jpg,normal,E,high,r3,E,3478,116.0,43,16,213,147,131,
+sj-data/v3_cache/evr34v2/r3_D_f03478.jpg,normal,D,high,r3,D,3478,116.0,60,28,300,260,232,
+sj-data/v3_cache/evr34v2/r3_A_f03538.jpg,normal,A,high,r3,A,3538,118.0,55,27,274,245,218,
+sj-data/v3_cache/evr34v2/r3_E_f03538.jpg,normal,E,high,r3,E,3538,118.0,43,17,213,155,138,
+sj-data/v3_cache/evr34v2/r3_D_f03538.jpg,normal,D,high,r3,D,3538,118.0,59,32,295,296,264,
+sj-data/v3_cache/evr34v2/r3_C_f03598.jpg,normal,C,high,r3,C,3598,120.0,88,40,439,372,332,
+sj-data/v3_cache/evr34v2/r3_A_f03598.jpg,normal,A,high,r3,A,3598,120.0,55,27,275,244,217,
+sj-data/v3_cache/evr34v2/r3_E_f03598.jpg,normal,E,high,r3,E,3598,120.0,37,16,185,142,126,
+sj-data/v3_cache/evr34v2/r3_B_f03598.jpg,normal,B,high,r3,B,3598,120.0,114,42,568,388,346,
+sj-data/v3_cache/evr34v2/r3_C_f03628.jpg,under_desk,C,low,r3,C,3628,121.0,91,36,452,333,297,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03658.jpg,under_desk,C,low,r3,C,3658,122.0,70,36,349,333,297,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f03658.jpg,normal,A,high,r3,A,3658,122.0,55,26,274,241,215,
+sj-data/v3_cache/evr34v2/r3_E_f03658.jpg,normal,E,high,r3,E,3658,122.0,37,16,185,142,126,
+sj-data/v3_cache/evr34v2/r3_D_f03658.jpg,normal,D,high,r3,D,3658,122.0,59,31,293,287,256,
+sj-data/v3_cache/evr34v2/r3_B_f03658.jpg,normal,B,high,r3,B,3658,122.0,124,43,620,395,352,
+sj-data/v3_cache/evr34v2/r3_C_f03688.jpg,under_desk,C,low,r3,C,3688,123.0,64,34,320,315,281,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03718.jpg,under_desk,C,low,r3,C,3718,124.0,66,35,327,325,290,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f03718.jpg,normal,A,high,r3,A,3718,124.0,55,27,275,244,217,
+sj-data/v3_cache/evr34v2/r3_E_f03718.jpg,normal,E,high,r3,E,3718,124.0,41,23,204,208,185,
+sj-data/v3_cache/evr34v2/r3_D_f03718.jpg,normal,D,high,r3,D,3718,124.0,62,32,308,296,264,
+sj-data/v3_cache/evr34v2/r3_B_f03718.jpg,normal,B,high,r3,B,3718,124.0,127,41,634,379,338,
+sj-data/v3_cache/evr34v2/r3_D_f03748.jpg,under_desk,D,low,r3,D,3748,125.0,64,55,320,510,455,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f03778.jpg,normal,A,high,r3,A,3778,126.0,56,26,277,241,215,
+sj-data/v3_cache/evr34v2/r3_E_f03778.jpg,normal,E,high,r3,E,3778,126.0,40,23,198,209,186,
+sj-data/v3_cache/evr34v2/r3_D_f03778.jpg,under_desk,D,low,r3,D,3778,126.0,54,26,268,242,216,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03778.jpg,normal,B,high,r3,B,3778,126.0,128,41,637,377,336,
+sj-data/v3_cache/evr34v2/r3_D_f03808.jpg,under_desk,D,low,r3,D,3808,127.0,53,25,264,232,207,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f03838.jpg,normal,A,high,r3,A,3838,128.0,55,26,275,242,216,
+sj-data/v3_cache/evr34v2/r3_E_f03838.jpg,normal,E,high,r3,E,3838,128.0,39,23,195,209,186,
+sj-data/v3_cache/evr34v2/r3_D_f03838.jpg,under_desk,D,low,r3,D,3838,128.0,56,46,280,429,383,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03838.jpg,normal,B,high,r3,B,3838,128.0,128,41,637,379,338,
+sj-data/v3_cache/evr34v2/r3_D_f03868.jpg,under_desk,D,low,r3,D,3868,129.01,52,24,260,218,194,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03898.jpg,normal,C,high,r3,C,3898,130.01,87,39,433,360,321,
+sj-data/v3_cache/evr34v2/r3_A_f03898.jpg,normal,A,high,r3,A,3898,130.01,56,25,279,232,207,
+sj-data/v3_cache/evr34v2/r3_E_f03898.jpg,normal,E,high,r3,E,3898,130.01,40,23,197,208,185,
+sj-data/v3_cache/evr34v2/r3_D_f03898.jpg,under_desk,D,low,r3,D,3898,130.01,53,24,263,216,192,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03898.jpg,normal,B,high,r3,B,3898,130.01,114,43,570,397,354,
+sj-data/v3_cache/evr34v2/r3_D_f03928.jpg,under_desk,D,low,r3,D,3928,131.01,53,24,262,216,192,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f03958.jpg,normal,C,high,r3,C,3958,132.01,88,39,437,361,322,
+sj-data/v3_cache/evr34v2/r3_A_f03958.jpg,normal,A,high,r3,A,3958,132.01,56,25,279,233,208,
+sj-data/v3_cache/evr34v2/r3_E_f03958.jpg,normal,E,high,r3,E,3958,132.01,40,23,199,207,184,
+sj-data/v3_cache/evr34v2/r3_D_f03958.jpg,under_desk,D,low,r3,D,3958,132.01,51,25,255,232,207,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f03958.jpg,normal,B,high,r3,B,3958,132.01,116,41,579,380,339,
+sj-data/v3_cache/evr34v2/r3_D_f03988.jpg,under_desk,D,low,r3,D,3988,133.01,53,24,265,221,197,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_D_f03994.jpg,looking_around,D,high,r3,D,3994,133.21,53,24,263,218,194,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04000.jpg,looking_around,D,high,r3,D,4000,133.41,53,24,263,216,192,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04006.jpg,looking_around,D,high,r3,D,4006,133.61,54,23,267,212,189,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04012.jpg,looking_around,D,high,r3,D,4012,133.81,54,23,267,209,186,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04018.jpg,normal,C,high,r3,C,4018,134.01,87,39,433,364,325,
+sj-data/v3_cache/evr34v2/r3_A_f04018.jpg,normal,A,high,r3,A,4018,134.01,60,25,300,229,204,
+sj-data/v3_cache/evr34v2/r3_E_f04018.jpg,normal,E,high,r3,E,4018,134.01,41,22,202,203,181,
+sj-data/v3_cache/evr34v2/r3_D_f04018.jpg,looking_around,D,high,r3,D,4018,134.01,54,23,268,208,185,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_B_f04018.jpg,normal,B,high,r3,B,4018,134.01,114,43,568,397,354,
+sj-data/v3_cache/evr34v2/r3_D_f04024.jpg,looking_around,D,high,r3,D,4024,134.21,54,23,268,209,186,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04030.jpg,looking_around,D,high,r3,D,4030,134.41,54,23,267,208,185,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04036.jpg,looking_around,D,high,r3,D,4036,134.61,54,23,268,207,184,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04042.jpg,looking_around,D,high,r3,D,4042,134.81,54,23,267,207,184,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04048.jpg,looking_around,D,high,r3,D,4048,135.01,54,22,268,205,183,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04054.jpg,looking_around,D,high,r3,D,4054,135.21,54,22,268,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04060.jpg,looking_around,D,high,r3,D,4060,135.41,54,22,269,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04066.jpg,looking_around,D,high,r3,D,4066,135.61,54,22,269,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04072.jpg,looking_around,D,high,r3,D,4072,135.81,54,22,269,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04078.jpg,normal,C,high,r3,C,4078,136.01,87,39,434,364,325,
+sj-data/v3_cache/evr34v2/r3_A_f04078.jpg,normal,A,high,r3,A,4078,136.01,60,23,297,214,191,
+sj-data/v3_cache/evr34v2/r3_E_f04078.jpg,normal,E,high,r3,E,4078,136.01,41,22,202,204,182,
+sj-data/v3_cache/evr34v2/r3_D_f04078.jpg,looking_around,D,high,r3,D,4078,136.01,54,22,269,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_B_f04078.jpg,normal,B,high,r3,B,4078,136.01,116,41,579,382,341,
+sj-data/v3_cache/evr34v2/r3_D_f04084.jpg,looking_around,D,high,r3,D,4084,136.21,54,22,269,204,182,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04090.jpg,looking_around,D,high,r3,D,4090,136.41,54,22,268,204,182,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04096.jpg,looking_around,D,high,r3,D,4096,136.61,54,22,269,202,180,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04102.jpg,looking_around,D,high,r3,D,4102,136.81,54,22,268,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04108.jpg,under_desk,D,low,r3,D,4108,137.01,54,23,267,208,185,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04138.jpg,normal,C,high,r3,C,4138,138.01,87,40,434,366,326,
+sj-data/v3_cache/evr34v2/r3_A_f04138.jpg,normal,A,high,r3,A,4138,138.01,60,23,297,212,189,
+sj-data/v3_cache/evr34v2/r3_E_f04138.jpg,normal,E,high,r3,E,4138,138.01,41,22,202,204,182,
+sj-data/v3_cache/evr34v2/r3_D_f04138.jpg,under_desk,D,low,r3,D,4138,138.01,54,23,267,211,188,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04138.jpg,normal,B,high,r3,B,4138,138.01,116,41,578,382,341,
+sj-data/v3_cache/evr34v2/r3_D_f04168.jpg,under_desk,D,low,r3,D,4168,139.01,52,24,260,221,197,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04198.jpg,normal,C,high,r3,C,4198,140.01,87,40,434,367,327,
+sj-data/v3_cache/evr34v2/r3_A_f04198.jpg,normal,A,high,r3,A,4198,140.01,60,23,299,213,190,
+sj-data/v3_cache/evr34v2/r3_E_f04198.jpg,normal,E,high,r3,E,4198,140.01,41,22,202,201,179,
+sj-data/v3_cache/evr34v2/r3_D_f04198.jpg,under_desk,D,low,r3,D,4198,140.01,54,51,267,475,424,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04198.jpg,normal,B,high,r3,B,4198,140.01,116,41,578,380,339,
+sj-data/v3_cache/evr34v2/r3_D_f04204.jpg,looking_around,D,high,r3,D,4204,140.21,51,25,252,227,202,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04210.jpg,looking_around,D,high,r3,D,4210,140.41,52,23,260,213,190,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04216.jpg,looking_around,D,high,r3,D,4216,140.61,53,23,262,208,185,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04222.jpg,looking_around,D,high,r3,D,4222,140.81,53,22,264,202,180,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04228.jpg,note,C,low,r3,C,4228,141.01,100,41,500,380,339,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_D_f04228.jpg,looking_around,D,high,r3,D,4228,141.01,53,22,264,198,176,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04234.jpg,note,C,low,r3,C,4234,141.21,102,41,509,382,341,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_D_f04234.jpg,looking_around,D,high,r3,D,4234,141.21,53,22,263,200,178,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04240.jpg,note,C,low,r3,C,4240,141.41,102,42,510,385,343,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_D_f04240.jpg,looking_around,D,high,r3,D,4240,141.41,53,23,262,207,184,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04246.jpg,note,C,low,r3,C,4246,141.61,102,42,507,385,343,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_D_f04246.jpg,looking_around,D,high,r3,D,4246,141.61,52,23,258,211,188,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04252.jpg,note,C,low,r3,C,4252,141.81,102,41,507,379,338,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_D_f04252.jpg,looking_around,D,high,r3,D,4252,141.81,52,23,257,214,191,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04258.jpg,note,C,low,r3,C,4258,142.01,94,41,468,378,337,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f04258.jpg,normal,A,high,r3,A,4258,142.01,60,23,297,211,188,
+sj-data/v3_cache/evr34v2/r3_E_f04258.jpg,normal,E,high,r3,E,4258,142.01,41,22,202,201,179,
+sj-data/v3_cache/evr34v2/r3_D_f04258.jpg,looking_around,D,high,r3,D,4258,142.01,52,23,259,208,185,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_B_f04258.jpg,normal,B,high,r3,B,4258,142.01,116,41,577,379,338,
+sj-data/v3_cache/evr34v2/r3_D_f04264.jpg,looking_around,D,high,r3,D,4264,142.21,53,22,263,204,182,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04270.jpg,looking_around,D,high,r3,D,4270,142.41,53,22,264,202,180,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04276.jpg,looking_around,D,high,r3,D,4276,142.61,53,22,265,199,177,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04282.jpg,looking_around,D,high,r3,D,4282,142.81,53,22,265,202,180,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04288.jpg,looking_around,D,high,r3,D,4288,143.01,53,22,264,203,181,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04294.jpg,looking_around,D,high,r3,D,4294,143.21,53,22,265,202,180,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04300.jpg,looking_around,D,high,r3,D,4300,143.41,53,21,263,195,174,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04306.jpg,looking_around,D,high,r3,D,4306,143.61,53,21,264,194,173,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_D_f04312.jpg,looking_around,D,high,r3,D,4312,143.81,53,23,263,207,184,옆사람 훔쳐보기
+sj-data/v3_cache/evr34v2/r3_C_f04318.jpg,normal,C,high,r3,C,4318,144.01,88,41,437,376,335,
+sj-data/v3_cache/evr34v2/r3_A_f04318.jpg,normal,A,high,r3,A,4318,144.01,61,23,303,210,187,
+sj-data/v3_cache/evr34v2/r3_E_f04318.jpg,normal,E,high,r3,E,4318,144.01,40,22,200,204,182,
+sj-data/v3_cache/evr34v2/r3_D_f04318.jpg,under_desk,D,low,r3,D,4318,144.01,53,24,263,216,192,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04318.jpg,normal,B,high,r3,B,4318,144.01,118,41,589,376,335,
+sj-data/v3_cache/evr34v2/r3_D_f04348.jpg,under_desk,D,low,r3,D,4348,145.01,53,23,264,213,190,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04378.jpg,normal,C,high,r3,C,4378,146.01,87,40,435,372,332,
+sj-data/v3_cache/evr34v2/r3_A_f04378.jpg,normal,A,high,r3,A,4378,146.01,61,23,303,210,187,
+sj-data/v3_cache/evr34v2/r3_E_f04378.jpg,normal,E,high,r3,E,4378,146.01,40,22,200,204,182,
+sj-data/v3_cache/evr34v2/r3_D_f04378.jpg,under_desk,D,low,r3,D,4378,146.01,54,23,268,211,188,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04378.jpg,normal,B,high,r3,B,4378,146.01,119,41,594,380,339,
+sj-data/v3_cache/evr34v2/r3_D_f04408.jpg,under_desk,D,low,r3,D,4408,147.02,54,23,267,211,188,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04438.jpg,normal,C,high,r3,C,4438,148.02,97,33,483,304,271,
+sj-data/v3_cache/evr34v2/r3_A_f04438.jpg,normal,A,high,r3,A,4438,148.02,61,23,303,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f04438.jpg,normal,E,high,r3,E,4438,148.02,40,22,200,203,181,
+sj-data/v3_cache/evr34v2/r3_D_f04438.jpg,under_desk,D,low,r3,D,4438,148.02,50,26,250,236,210,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04438.jpg,normal,B,high,r3,B,4438,148.02,117,42,582,386,344,
+sj-data/v3_cache/evr34v2/r3_D_f04468.jpg,under_desk,D,low,r3,D,4468,149.02,50,26,247,241,215,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04497.jpg,normal,C,high,r3,C,4497,149.98,103,28,515,254,226,
+sj-data/v3_cache/evr34v2/r3_A_f04497.jpg,normal,A,high,r3,A,4497,149.98,61,23,304,211,188,
+sj-data/v3_cache/evr34v2/r3_E_f04497.jpg,normal,E,high,r3,E,4497,149.98,40,22,200,203,181,
+sj-data/v3_cache/evr34v2/r3_D_f04497.jpg,under_desk,D,low,r3,D,4497,149.98,51,25,252,233,208,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04497.jpg,normal,B,high,r3,B,4497,149.98,116,41,577,379,338,
+sj-data/v3_cache/evr34v2/r3_D_f04527.jpg,under_desk,D,low,r3,D,4527,150.98,51,25,254,233,208,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04557.jpg,normal,C,high,r3,C,4557,151.98,103,28,514,254,226,
+sj-data/v3_cache/evr34v2/r3_A_f04557.jpg,normal,A,high,r3,A,4557,151.98,61,23,303,212,189,
+sj-data/v3_cache/evr34v2/r3_E_f04557.jpg,normal,E,high,r3,E,4557,151.98,40,22,200,203,181,
+sj-data/v3_cache/evr34v2/r3_D_f04557.jpg,under_desk,D,low,r3,D,4557,151.98,50,26,250,235,209,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04557.jpg,normal,B,high,r3,B,4557,151.98,116,41,579,379,338,
+sj-data/v3_cache/evr34v2/r3_C_f04617.jpg,normal,C,high,r3,C,4617,153.99,104,28,517,254,226,
+sj-data/v3_cache/evr34v2/r3_A_f04617.jpg,normal,A,high,r3,A,4617,153.99,61,23,304,213,190,
+sj-data/v3_cache/evr34v2/r3_E_f04617.jpg,normal,E,high,r3,E,4617,153.99,40,22,200,199,177,
+sj-data/v3_cache/evr34v2/r3_D_f04617.jpg,under_desk,D,low,r3,D,4617,153.99,58,32,287,291,259,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04617.jpg,normal,B,high,r3,B,4617,153.99,116,41,577,379,338,
+sj-data/v3_cache/evr34v2/r3_D_f04647.jpg,under_desk,D,low,r3,D,4647,154.99,58,30,288,276,246,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04677.jpg,normal,C,high,r3,C,4677,155.99,104,27,517,252,225,
+sj-data/v3_cache/evr34v2/r3_A_f04677.jpg,normal,A,high,r3,A,4677,155.99,61,23,303,213,190,
+sj-data/v3_cache/evr34v2/r3_E_f04677.jpg,normal,E,high,r3,E,4677,155.99,40,20,200,183,163,
+sj-data/v3_cache/evr34v2/r3_D_f04677.jpg,under_desk,D,low,r3,D,4677,155.99,58,29,290,268,239,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04677.jpg,normal,B,high,r3,B,4677,155.99,113,37,564,344,307,
+sj-data/v3_cache/evr34v2/r3_D_f04707.jpg,under_desk,D,low,r3,D,4707,156.99,59,29,292,266,237,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04737.jpg,normal,C,high,r3,C,4737,157.99,104,27,519,252,225,
+sj-data/v3_cache/evr34v2/r3_A_f04737.jpg,normal,A,high,r3,A,4737,157.99,61,23,303,213,190,
+sj-data/v3_cache/evr34v2/r3_E_f04737.jpg,normal,E,high,r3,E,4737,157.99,41,21,203,188,167,
+sj-data/v3_cache/evr34v2/r3_D_f04737.jpg,under_desk,D,low,r3,D,4737,157.99,58,29,290,269,240,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04737.jpg,normal,B,high,r3,B,4737,157.99,116,39,580,364,325,
+sj-data/v3_cache/evr34v2/r3_D_f04767.jpg,under_desk,D,low,r3,D,4767,158.99,59,29,292,268,239,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04773.jpg,note,C,low,r3,C,4773,159.19,98,30,489,277,247,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f04779.jpg,note,C,low,r3,C,4779,159.39,98,30,489,276,246,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f04785.jpg,note,C,low,r3,C,4785,159.59,98,30,490,274,244,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f04791.jpg,note,C,low,r3,C,4791,159.79,98,29,490,267,238,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_C_f04797.jpg,note,C,low,r3,C,4797,159.99,99,29,494,263,234,필통 속 쪽지 보기
+sj-data/v3_cache/evr34v2/r3_A_f04797.jpg,normal,A,high,r3,A,4797,159.99,58,23,290,213,190,
+sj-data/v3_cache/evr34v2/r3_E_f04797.jpg,normal,E,high,r3,E,4797,159.99,41,21,203,188,167,
+sj-data/v3_cache/evr34v2/r3_D_f04797.jpg,under_desk,D,low,r3,D,4797,159.99,58,29,290,264,235,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04797.jpg,normal,B,high,r3,B,4797,159.99,115,41,573,375,334,
+sj-data/v3_cache/evr34v2/r3_D_f04827.jpg,under_desk,D,low,r3,D,4827,160.99,59,29,292,266,237,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f04857.jpg,normal,C,high,r3,C,4857,161.99,102,27,509,252,225,
+sj-data/v3_cache/evr34v2/r3_A_f04857.jpg,normal,A,high,r3,A,4857,161.99,60,23,298,213,190,
+sj-data/v3_cache/evr34v2/r3_E_f04857.jpg,normal,E,high,r3,E,4857,161.99,41,21,203,192,171,
+sj-data/v3_cache/evr34v2/r3_D_f04857.jpg,under_desk,D,low,r3,D,4857,161.99,59,30,293,276,246,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f04857.jpg,normal,B,high,r3,B,4857,161.99,116,41,579,379,338,
+sj-data/v3_cache/evr34v2/r3_C_f04917.jpg,normal,C,high,r3,C,4917,163.99,84,43,418,395,352,
+sj-data/v3_cache/evr34v2/r3_A_f04917.jpg,normal,A,high,r3,A,4917,163.99,59,23,294,214,191,
+sj-data/v3_cache/evr34v2/r3_E_f04917.jpg,normal,E,high,r3,E,4917,163.99,47,20,235,185,165,
+sj-data/v3_cache/evr34v2/r3_D_f04917.jpg,normal,D,high,r3,D,4917,163.99,66,31,330,287,256,
+sj-data/v3_cache/evr34v2/r3_B_f04917.jpg,normal,B,high,r3,B,4917,163.99,116,42,580,384,342,
+sj-data/v3_cache/evr34v2/r3_B_f04959.jpg,looking_around,B,high,r3,B,4959,165.39,117,40,585,366,326,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_B_f04965.jpg,looking_around,B,high,r3,B,4965,165.59,117,42,585,388,346,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_B_f04971.jpg,looking_around,B,high,r3,B,4971,165.79,115,44,574,407,363,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_C_f04977.jpg,under_desk,C,low,r3,C,4977,165.99,81,42,403,392,350,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f04977.jpg,normal,A,high,r3,A,4977,165.99,59,23,294,212,189,
+sj-data/v3_cache/evr34v2/r3_E_f04977.jpg,normal,E,high,r3,E,4977,165.99,47,17,232,155,138,
+sj-data/v3_cache/evr34v2/r3_D_f04977.jpg,normal,D,high,r3,D,4977,165.99,68,32,339,291,259,
+sj-data/v3_cache/evr34v2/r3_B_f04977.jpg,looking_around,B,high,r3,B,4977,165.99,115,45,572,413,368,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_B_f04983.jpg,looking_around,B,high,r3,B,4983,166.19,114,45,567,414,369,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_B_f04989.jpg,looking_around,B,high,r3,B,4989,166.39,114,43,569,401,358,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_B_f04995.jpg,looking_around,B,high,r3,B,4995,166.59,113,45,565,413,368,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_B_f05001.jpg,looking_around,B,high,r3,B,5001,166.79,114,45,569,413,368,옆 둘러보기
+sj-data/v3_cache/evr34v2/r3_C_f05007.jpg,under_desk,C,low,r3,C,5007,166.99,79,42,393,385,343,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f05037.jpg,under_desk,C,low,r3,C,5037,167.99,77,41,383,380,339,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f05037.jpg,normal,A,high,r3,A,5037,167.99,59,23,294,209,186,
+sj-data/v3_cache/evr34v2/r3_E_f05037.jpg,normal,E,high,r3,E,5037,167.99,46,18,230,161,143,
+sj-data/v3_cache/evr34v2/r3_B_f05037.jpg,normal,B,high,r3,B,5037,167.99,112,43,560,399,356,
+sj-data/v3_cache/evr34v2/r3_D_f05067.jpg,under_desk,D,low,r3,D,5067,168.99,56,32,277,296,264,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f05097.jpg,normal,C,high,r3,C,5097,169.99,79,43,392,395,352,
+sj-data/v3_cache/evr34v2/r3_A_f05097.jpg,normal,A,high,r3,A,5097,169.99,61,24,305,217,193,
+sj-data/v3_cache/evr34v2/r3_E_f05097.jpg,normal,E,high,r3,E,5097,169.99,46,18,230,163,145,
+sj-data/v3_cache/evr34v2/r3_D_f05097.jpg,under_desk,D,low,r3,D,5097,169.99,58,31,289,284,253,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f05097.jpg,normal,B,high,r3,B,5097,169.99,116,42,577,385,343,
+sj-data/v3_cache/evr34v2/r3_C_f05157.jpg,normal,C,high,r3,C,5157,172.0,78,42,388,390,348,
+sj-data/v3_cache/evr34v2/r3_A_f05157.jpg,normal,A,high,r3,A,5157,172.0,60,23,300,210,187,
+sj-data/v3_cache/evr34v2/r3_E_f05157.jpg,normal,E,high,r3,E,5157,172.0,47,17,232,157,140,
+sj-data/v3_cache/evr34v2/r3_D_f05157.jpg,normal,D,high,r3,D,5157,172.0,65,31,325,286,255,
+sj-data/v3_cache/evr34v2/r3_B_f05157.jpg,normal,B,high,r3,B,5157,172.0,116,41,577,382,341,
+sj-data/v3_cache/evr34v2/r3_C_f05217.jpg,normal,C,high,r3,C,5217,174.0,78,42,389,391,349,
+sj-data/v3_cache/evr34v2/r3_A_f05217.jpg,normal,A,high,r3,A,5217,174.0,60,23,299,207,184,
+sj-data/v3_cache/evr34v2/r3_E_f05217.jpg,normal,E,high,r3,E,5217,174.0,47,16,234,149,133,
+sj-data/v3_cache/evr34v2/r3_D_f05217.jpg,normal,D,high,r3,D,5217,174.0,67,31,332,284,253,
+sj-data/v3_cache/evr34v2/r3_B_f05217.jpg,normal,B,high,r3,B,5217,174.0,115,41,573,381,340,
+sj-data/v3_cache/evr34v2/r3_C_f05277.jpg,normal,C,high,r3,C,5277,176.0,78,42,388,389,347,
+sj-data/v3_cache/evr34v2/r3_A_f05277.jpg,normal,A,high,r3,A,5277,176.0,61,23,302,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f05277.jpg,normal,E,high,r3,E,5277,176.0,49,15,242,137,122,
+sj-data/v3_cache/evr34v2/r3_D_f05277.jpg,normal,D,high,r3,D,5277,176.0,66,31,329,285,254,
+sj-data/v3_cache/evr34v2/r3_B_f05277.jpg,normal,B,high,r3,B,5277,176.0,116,41,578,381,340,
+sj-data/v3_cache/evr34v2/r3_C_f05337.jpg,normal,C,high,r3,C,5337,178.0,78,42,388,390,348,
+sj-data/v3_cache/evr34v2/r3_A_f05337.jpg,normal,A,high,r3,A,5337,178.0,60,23,300,209,186,
+sj-data/v3_cache/evr34v2/r3_E_f05337.jpg,normal,E,high,r3,E,5337,178.0,47,16,233,146,130,
+sj-data/v3_cache/evr34v2/r3_D_f05337.jpg,normal,D,high,r3,D,5337,178.0,65,31,325,289,258,
+sj-data/v3_cache/evr34v2/r3_B_f05337.jpg,normal,B,high,r3,B,5337,178.0,115,41,572,380,339,
+sj-data/v3_cache/evr34v2/r3_C_f05397.jpg,normal,C,high,r3,C,5397,180.0,78,42,388,386,344,
+sj-data/v3_cache/evr34v2/r3_A_f05397.jpg,normal,A,high,r3,A,5397,180.0,61,22,302,205,183,
+sj-data/v3_cache/evr34v2/r3_E_f05397.jpg,normal,E,high,r3,E,5397,180.0,49,15,242,138,123,
+sj-data/v3_cache/evr34v2/r3_D_f05397.jpg,normal,D,high,r3,D,5397,180.0,68,28,340,260,232,
+sj-data/v3_cache/evr34v2/r3_B_f05397.jpg,normal,B,high,r3,B,5397,180.0,114,39,570,363,324,
+sj-data/v3_cache/evr34v2/r3_C_f05457.jpg,normal,C,high,r3,C,5457,182.0,79,42,393,388,346,
+sj-data/v3_cache/evr34v2/r3_A_f05457.jpg,normal,A,high,r3,A,5457,182.0,61,22,303,205,183,
+sj-data/v3_cache/evr34v2/r3_E_f05457.jpg,normal,E,high,r3,E,5457,182.0,47,17,233,157,140,
+sj-data/v3_cache/evr34v2/r3_D_f05457.jpg,normal,D,high,r3,D,5457,182.0,69,28,344,256,228,
+sj-data/v3_cache/evr34v2/r3_B_f05457.jpg,normal,B,high,r3,B,5457,182.0,118,39,588,356,317,
+sj-data/v3_cache/evr34v2/r3_C_f05517.jpg,normal,C,high,r3,C,5517,184.0,95,30,475,278,248,
+sj-data/v3_cache/evr34v2/r3_A_f05517.jpg,normal,A,high,r3,A,5517,184.0,61,23,303,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f05517.jpg,normal,E,high,r3,E,5517,184.0,47,17,233,155,138,
+sj-data/v3_cache/evr34v2/r3_D_f05517.jpg,normal,D,high,r3,D,5517,184.0,70,28,349,255,227,
+sj-data/v3_cache/evr34v2/r3_B_f05517.jpg,normal,B,high,r3,B,5517,184.0,119,39,593,361,322,
+sj-data/v3_cache/evr34v2/r3_C_f05577.jpg,normal,C,high,r3,C,5577,186.0,85,34,424,314,280,
+sj-data/v3_cache/evr34v2/r3_A_f05577.jpg,normal,A,high,r3,A,5577,186.0,61,23,302,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f05577.jpg,normal,E,high,r3,E,5577,186.0,46,17,229,151,134,
+sj-data/v3_cache/evr34v2/r3_D_f05577.jpg,normal,D,high,r3,D,5577,186.0,70,28,348,261,233,
+sj-data/v3_cache/evr34v2/r3_B_f05577.jpg,normal,B,high,r3,B,5577,186.0,117,39,585,357,318,
+sj-data/v3_cache/evr34v2/r3_C_f05637.jpg,normal,C,high,r3,C,5637,188.0,94,33,470,307,274,
+sj-data/v3_cache/evr34v2/r3_A_f05637.jpg,normal,A,high,r3,A,5637,188.0,58,23,289,214,191,
+sj-data/v3_cache/evr34v2/r3_E_f05637.jpg,normal,E,high,r3,E,5637,188.0,46,16,229,146,130,
+sj-data/v3_cache/evr34v2/r3_D_f05637.jpg,normal,D,high,r3,D,5637,188.0,70,28,347,259,231,
+sj-data/v3_cache/evr34v2/r3_B_f05637.jpg,normal,B,high,r3,B,5637,188.0,118,39,587,360,321,
+sj-data/v3_cache/evr34v2/r3_C_f05697.jpg,normal,C,high,r3,C,5697,190.01,94,32,468,298,266,
+sj-data/v3_cache/evr34v2/r3_A_f05697.jpg,normal,A,high,r3,A,5697,190.01,58,23,290,211,188,
+sj-data/v3_cache/evr34v2/r3_E_f05697.jpg,normal,E,high,r3,E,5697,190.01,46,15,230,140,125,
+sj-data/v3_cache/evr34v2/r3_D_f05697.jpg,normal,D,high,r3,D,5697,190.01,70,28,348,258,230,
+sj-data/v3_cache/evr34v2/r3_B_f05697.jpg,normal,B,high,r3,B,5697,190.01,118,39,587,358,319,
+sj-data/v3_cache/evr34v2/r3_C_f05757.jpg,normal,C,high,r3,C,5757,192.01,94,32,469,297,265,
+sj-data/v3_cache/evr34v2/r3_A_f05757.jpg,normal,A,high,r3,A,5757,192.01,58,23,288,212,189,
+sj-data/v3_cache/evr34v2/r3_E_f05757.jpg,normal,E,high,r3,E,5757,192.01,47,15,234,140,125,
+sj-data/v3_cache/evr34v2/r3_D_f05757.jpg,normal,D,high,r3,D,5757,192.01,70,28,347,258,230,
+sj-data/v3_cache/evr34v2/r3_B_f05757.jpg,normal,B,high,r3,B,5757,192.01,117,39,583,360,321,
+sj-data/v3_cache/evr34v2/r3_C_f05817.jpg,normal,C,high,r3,C,5817,194.01,94,32,469,294,262,
+sj-data/v3_cache/evr34v2/r3_A_f05817.jpg,normal,A,high,r3,A,5817,194.01,58,23,288,211,188,
+sj-data/v3_cache/evr34v2/r3_E_f05817.jpg,normal,E,high,r3,E,5817,194.01,47,16,235,142,126,
+sj-data/v3_cache/evr34v2/r3_D_f05817.jpg,normal,D,high,r3,D,5817,194.01,70,28,348,258,230,
+sj-data/v3_cache/evr34v2/r3_B_f05817.jpg,normal,B,high,r3,B,5817,194.01,118,39,587,359,320,
+sj-data/v3_cache/evr34v2/r3_C_f05877.jpg,normal,C,high,r3,C,5877,196.01,94,32,469,294,262,
+sj-data/v3_cache/evr34v2/r3_A_f05877.jpg,normal,A,high,r3,A,5877,196.01,58,23,289,212,189,
+sj-data/v3_cache/evr34v2/r3_E_f05877.jpg,normal,E,high,r3,E,5877,196.01,47,16,234,143,127,
+sj-data/v3_cache/evr34v2/r3_D_f05877.jpg,normal,D,high,r3,D,5877,196.01,70,28,349,257,229,
+sj-data/v3_cache/evr34v2/r3_B_f05877.jpg,normal,B,high,r3,B,5877,196.01,118,39,587,356,317,
+sj-data/v3_cache/evr34v2/r3_C_f05937.jpg,normal,C,high,r3,C,5937,198.01,94,32,470,297,265,
+sj-data/v3_cache/evr34v2/r3_A_f05937.jpg,normal,A,high,r3,A,5937,198.01,58,23,289,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f05937.jpg,normal,E,high,r3,E,5937,198.01,47,16,234,142,126,
+sj-data/v3_cache/evr34v2/r3_D_f05937.jpg,normal,D,high,r3,D,5937,198.01,70,28,348,255,227,
+sj-data/v3_cache/evr34v2/r3_B_f05937.jpg,normal,B,high,r3,B,5937,198.01,117,39,582,359,320,
+sj-data/v3_cache/evr34v2/r3_C_f05997.jpg,normal,C,high,r3,C,5997,200.01,94,32,469,295,263,
+sj-data/v3_cache/evr34v2/r3_A_f05997.jpg,normal,A,high,r3,A,5997,200.01,58,23,290,209,186,
+sj-data/v3_cache/evr34v2/r3_E_f05997.jpg,normal,E,high,r3,E,5997,200.01,47,16,232,146,130,
+sj-data/v3_cache/evr34v2/r3_D_f05997.jpg,normal,D,high,r3,D,5997,200.01,70,28,348,257,229,
+sj-data/v3_cache/evr34v2/r3_B_f05997.jpg,normal,B,high,r3,B,5997,200.01,117,39,583,357,318,
+sj-data/v3_cache/evr34v2/r3_C_f06057.jpg,normal,C,high,r3,C,6057,202.01,88,44,438,406,362,
+sj-data/v3_cache/evr34v2/r3_A_f06057.jpg,normal,A,high,r3,A,6057,202.01,58,23,290,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f06057.jpg,normal,E,high,r3,E,6057,202.01,47,15,233,139,124,
+sj-data/v3_cache/evr34v2/r3_D_f06057.jpg,normal,D,high,r3,D,6057,202.01,70,28,349,255,227,
+sj-data/v3_cache/evr34v2/r3_B_f06057.jpg,normal,B,high,r3,B,6057,202.01,118,38,587,354,316,
+sj-data/v3_cache/evr34v2/r3_C_f06117.jpg,under_desk,C,low,r3,C,6117,204.01,74,39,370,360,321,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f06117.jpg,normal,A,high,r3,A,6117,204.01,58,23,290,208,185,
+sj-data/v3_cache/evr34v2/r3_E_f06117.jpg,normal,E,high,r3,E,6117,204.01,44,21,218,189,168,
+sj-data/v3_cache/evr34v2/r3_D_f06117.jpg,normal,D,high,r3,D,6117,204.01,70,27,348,248,221,
+sj-data/v3_cache/evr34v2/r3_C_f06147.jpg,under_desk,C,low,r3,C,6147,205.01,69,39,345,356,317,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f06177.jpg,under_desk,C,low,r3,C,6177,206.01,70,39,348,356,317,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f06177.jpg,normal,A,high,r3,A,6177,206.01,59,23,293,209,186,
+sj-data/v3_cache/evr34v2/r3_E_f06177.jpg,normal,E,high,r3,E,6177,206.01,41,22,203,204,182,
+sj-data/v3_cache/evr34v2/r3_D_f06177.jpg,normal,D,high,r3,D,6177,206.01,69,30,345,275,245,
+sj-data/v3_cache/evr34v2/r3_B_f06177.jpg,normal,B,high,r3,B,6177,206.01,97,36,483,329,293,
+sj-data/v3_cache/evr34v2/r3_C_f06207.jpg,under_desk,C,low,r3,C,6207,207.02,71,38,352,354,316,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f06237.jpg,under_desk,C,low,r3,C,6237,208.02,70,38,347,353,315,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f06237.jpg,normal,A,high,r3,A,6237,208.02,57,23,285,210,187,
+sj-data/v3_cache/evr34v2/r3_E_f06237.jpg,normal,E,high,r3,E,6237,208.02,46,20,227,179,159,
+sj-data/v3_cache/evr34v2/r3_D_f06237.jpg,normal,D,high,r3,D,6237,208.02,69,29,343,263,234,
+sj-data/v3_cache/evr34v2/r3_B_f06237.jpg,normal,B,high,r3,B,6237,208.02,96,33,480,303,270,
+sj-data/v3_cache/evr34v2/r3_C_f06267.jpg,under_desk,C,low,r3,C,6267,209.02,70,38,348,352,314,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f06296.jpg,under_desk,C,low,r3,C,6296,209.98,70,38,347,353,315,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f06296.jpg,normal,A,high,r3,A,6296,209.98,58,23,287,209,186,
+sj-data/v3_cache/evr34v2/r3_E_f06296.jpg,normal,E,high,r3,E,6296,209.98,46,19,228,171,152,
+sj-data/v3_cache/evr34v2/r3_D_f06296.jpg,normal,D,high,r3,D,6296,209.98,69,29,343,264,235,
+sj-data/v3_cache/evr34v2/r3_C_f06326.jpg,under_desk,C,low,r3,C,6326,210.98,70,38,347,352,314,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f06326.jpg,under_desk,B,low,r3,B,6326,210.98,86,42,428,390,348,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f06356.jpg,under_desk,C,low,r3,C,6356,211.98,70,38,348,353,315,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_A_f06356.jpg,normal,A,high,r3,A,6356,211.98,57,23,285,211,188,
+sj-data/v3_cache/evr34v2/r3_E_f06356.jpg,normal,E,high,r3,E,6356,211.98,46,19,229,177,158,
+sj-data/v3_cache/evr34v2/r3_D_f06356.jpg,normal,D,high,r3,D,6356,211.98,64,29,318,267,238,
+sj-data/v3_cache/evr34v2/r3_B_f06356.jpg,under_desk,B,low,r3,B,6356,211.98,86,41,430,381,340,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_C_f06386.jpg,under_desk,C,low,r3,C,6386,212.99,70,38,348,354,316,책상 아래 손
+sj-data/v3_cache/evr34v2/r3_B_f06386.jpg,under_desk,B,low,r3,B,6386,212.99,87,41,432,377,336,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f00050.jpg,normal,D,high,r4,D,50,2.0,43,23,214,207,184,
+sj-data/v3_cache/evr34v2/r4_B_f00050.jpg,normal,B,high,r4,B,50,2.0,46,19,229,172,153,
+sj-data/v3_cache/evr34v2/r4_A_f00050.jpg,normal,A,high,r4,A,50,2.0,67,33,334,308,275,
+sj-data/v3_cache/evr34v2/r4_C_f00050.jpg,normal,C,high,r4,C,50,2.0,104,46,518,429,383,
+sj-data/v3_cache/evr34v2/r4_C_f00075.jpg,note,C,low,r4,C,75,3.0,101,49,505,451,402,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00080.jpg,note,C,low,r4,C,80,3.2,98,51,490,468,417,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00085.jpg,note,C,low,r4,C,85,3.4,97,51,482,473,422,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00090.jpg,note,C,low,r4,C,90,3.6,96,51,478,470,419,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00095.jpg,note,C,low,r4,C,95,3.8,95,51,474,470,419,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00100.jpg,normal,D,high,r4,D,100,4.0,43,23,215,209,186,
+sj-data/v3_cache/evr34v2/r4_B_f00100.jpg,normal,B,high,r4,B,100,4.0,51,21,252,193,172,
+sj-data/v3_cache/evr34v2/r4_A_f00100.jpg,normal,A,high,r4,A,100,4.0,56,32,279,294,262,
+sj-data/v3_cache/evr34v2/r4_C_f00100.jpg,note,C,low,r4,C,100,4.0,97,50,482,463,413,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00105.jpg,note,C,low,r4,C,105,4.2,101,49,502,452,403,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00110.jpg,note,C,low,r4,C,110,4.4,97,49,483,455,406,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00115.jpg,note,C,low,r4,C,115,4.6,96,50,480,463,413,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00120.jpg,note,C,low,r4,C,120,4.8,93,50,465,459,409,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00125.jpg,note,C,low,r4,C,125,5.0,93,49,464,456,407,몸 기울여 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00150.jpg,normal,D,high,r4,D,150,6.0,44,23,218,211,188,
+sj-data/v3_cache/evr34v2/r4_A_f00150.jpg,normal,A,high,r4,A,150,6.0,56,31,280,288,257,
+sj-data/v3_cache/evr34v2/r4_C_f00150.jpg,normal,C,high,r4,C,150,6.0,100,39,499,357,318,
+sj-data/v3_cache/evr34v2/r4_E_f00155.jpg,note,E,low,r4,E,155,6.2,52,22,258,199,177,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00160.jpg,note,E,low,r4,E,160,6.4,52,22,260,199,177,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00165.jpg,note,E,low,r4,E,165,6.6,54,21,267,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00170.jpg,note,E,low,r4,E,170,6.8,54,21,267,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00175.jpg,note,E,low,r4,E,175,7.0,54,21,269,192,171,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00180.jpg,note,E,low,r4,E,180,7.2,53,21,264,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00185.jpg,note,E,low,r4,E,185,7.4,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00190.jpg,note,E,low,r4,E,190,7.6,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00195.jpg,note,E,low,r4,E,195,7.8,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00200.jpg,note,E,low,r4,E,200,8.0,54,21,267,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00200.jpg,normal,D,high,r4,D,200,8.0,43,23,215,210,187,
+sj-data/v3_cache/evr34v2/r4_A_f00200.jpg,normal,A,high,r4,A,200,8.0,58,31,287,287,256,
+sj-data/v3_cache/evr34v2/r4_C_f00200.jpg,normal,C,high,r4,C,200,8.0,100,38,499,354,316,
+sj-data/v3_cache/evr34v2/r4_E_f00205.jpg,note,E,low,r4,E,205,8.2,54,21,267,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00210.jpg,note,E,low,r4,E,210,8.4,54,21,267,193,172,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00215.jpg,note,E,low,r4,E,215,8.6,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00220.jpg,note,E,low,r4,E,220,8.8,54,21,269,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00225.jpg,note,E,low,r4,E,225,9.0,54,21,267,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00230.jpg,note,E,low,r4,E,230,9.2,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00235.jpg,note,E,low,r4,E,235,9.4,54,21,268,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00240.jpg,note,E,low,r4,E,240,9.6,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00245.jpg,note,E,low,r4,E,245,9.8,54,21,268,194,173,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00250.jpg,note,E,low,r4,E,250,10.0,54,21,268,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00250.jpg,normal,D,high,r4,D,250,10.0,41,22,205,204,182,
+sj-data/v3_cache/evr34v2/r4_A_f00250.jpg,normal,A,high,r4,A,250,10.0,62,29,309,269,240,
+sj-data/v3_cache/evr34v2/r4_E_f00255.jpg,note,E,low,r4,E,255,10.2,54,21,268,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00260.jpg,note,E,low,r4,E,260,10.4,54,21,268,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00265.jpg,note,E,low,r4,E,265,10.6,54,21,267,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00270.jpg,note,E,low,r4,E,270,10.8,54,21,267,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00275.jpg,note,E,low,r4,E,275,11.0,54,21,267,190,169,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00280.jpg,note,E,low,r4,E,280,11.2,52,21,259,192,171,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00285.jpg,note,E,low,r4,E,285,11.4,52,21,257,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00290.jpg,note,E,low,r4,E,290,11.6,51,21,253,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00295.jpg,note,E,low,r4,E,295,11.8,51,21,255,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00300.jpg,note,E,low,r4,E,300,12.0,52,21,260,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00300.jpg,normal,D,high,r4,D,300,12.0,37,21,184,195,174,
+sj-data/v3_cache/evr34v2/r4_B_f00300.jpg,normal,B,high,r4,B,300,12.0,47,20,234,180,160,
+sj-data/v3_cache/evr34v2/r4_A_f00300.jpg,normal,A,high,r4,A,300,12.0,63,31,314,283,252,
+sj-data/v3_cache/evr34v2/r4_E_f00305.jpg,note,E,low,r4,E,305,12.21,52,22,259,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00310.jpg,note,E,low,r4,E,310,12.41,52,21,260,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00315.jpg,note,E,low,r4,E,315,12.61,52,21,259,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00320.jpg,note,E,low,r4,E,320,12.81,52,21,259,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00325.jpg,note,E,low,r4,E,325,13.01,53,22,262,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00325.jpg,looking_around,C,medium,r4,C,325,13.01,86,51,427,472,421,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f00330.jpg,note,E,low,r4,E,330,13.21,53,21,262,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00330.jpg,looking_around,C,medium,r4,C,330,13.21,79,53,395,488,435,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f00335.jpg,note,E,low,r4,E,335,13.41,53,22,262,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00335.jpg,looking_around,C,medium,r4,C,335,13.41,74,55,370,506,451,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f00340.jpg,note,E,low,r4,E,340,13.61,53,21,262,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00340.jpg,looking_around,C,medium,r4,C,340,13.61,70,56,350,520,464,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f00345.jpg,note,E,low,r4,E,345,13.81,53,22,262,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f00345.jpg,looking_around,C,medium,r4,C,345,13.81,66,58,329,534,476,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f00350.jpg,note,E,low,r4,E,350,14.01,53,21,262,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00350.jpg,normal,D,high,r4,D,350,14.01,38,22,189,198,176,
+sj-data/v3_cache/evr34v2/r4_B_f00350.jpg,normal,B,high,r4,B,350,14.01,50,21,247,194,173,
+sj-data/v3_cache/evr34v2/r4_E_f00355.jpg,note,E,low,r4,E,355,14.21,53,21,263,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00360.jpg,note,E,low,r4,E,360,14.41,53,21,263,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00365.jpg,note,E,low,r4,E,365,14.61,53,21,263,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00370.jpg,note,E,low,r4,E,370,14.81,53,21,263,195,174,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00375.jpg,note,E,low,r4,E,375,15.01,51,22,255,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_A_f00375.jpg,under_desk,A,low,r4,A,375,15.01,60,28,297,261,233,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f00380.jpg,note,E,low,r4,E,380,15.21,52,22,257,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00385.jpg,note,E,low,r4,E,385,15.41,52,22,257,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00390.jpg,note,E,low,r4,E,390,15.61,53,21,263,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00395.jpg,note,E,low,r4,E,395,15.81,51,22,255,200,178,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00400.jpg,note,E,low,r4,E,400,16.01,51,22,255,200,178,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00400.jpg,normal,D,high,r4,D,400,16.01,39,22,192,202,180,
+sj-data/v3_cache/evr34v2/r4_B_f00400.jpg,normal,B,high,r4,B,400,16.01,48,19,239,173,154,
+sj-data/v3_cache/evr34v2/r4_A_f00400.jpg,under_desk,A,low,r4,A,400,16.01,59,30,293,278,248,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f00400.jpg,normal,C,high,r4,C,400,16.01,104,41,518,380,339,
+sj-data/v3_cache/evr34v2/r4_E_f00405.jpg,note,E,low,r4,E,405,16.21,52,22,257,200,178,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00410.jpg,note,E,low,r4,E,410,16.41,52,22,257,199,177,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00415.jpg,note,E,low,r4,E,415,16.61,53,21,263,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00420.jpg,note,E,low,r4,E,420,16.81,52,22,257,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00425.jpg,note,E,low,r4,E,425,17.01,53,22,263,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_A_f00425.jpg,under_desk,A,low,r4,A,425,17.01,58,30,290,278,248,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f00430.jpg,note,E,low,r4,E,430,17.21,53,22,263,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00435.jpg,note,E,low,r4,E,435,17.41,53,21,263,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00440.jpg,note,E,low,r4,E,440,17.61,53,21,262,196,175,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f00445.jpg,note,E,low,r4,E,445,17.81,53,22,262,198,176,소매 안 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f00450.jpg,normal,D,high,r4,D,450,18.01,39,22,193,204,182,
+sj-data/v3_cache/evr34v2/r4_B_f00450.jpg,normal,B,high,r4,B,450,18.01,49,20,244,183,163,
+sj-data/v3_cache/evr34v2/r4_A_f00450.jpg,under_desk,A,low,r4,A,450,18.01,58,30,290,279,249,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f00450.jpg,normal,C,high,r4,C,450,18.01,101,41,505,377,336,
+sj-data/v3_cache/evr34v2/r4_D_f00500.jpg,normal,D,high,r4,D,500,20.01,38,21,190,193,172,
+sj-data/v3_cache/evr34v2/r4_B_f00500.jpg,normal,B,high,r4,B,500,20.01,51,22,255,199,177,
+sj-data/v3_cache/evr34v2/r4_A_f00500.jpg,normal,A,high,r4,A,500,20.01,66,29,330,269,240,
+sj-data/v3_cache/evr34v2/r4_C_f00505.jpg,looking_around,C,medium,r4,C,505,20.21,79,49,394,453,404,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_C_f00510.jpg,looking_around,C,medium,r4,C,510,20.41,78,50,390,461,411,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_C_f00515.jpg,looking_around,C,medium,r4,C,515,20.61,77,53,382,494,441,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_C_f00520.jpg,looking_around,C,medium,r4,C,520,20.81,71,54,355,498,444,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f00550.jpg,normal,D,high,r4,D,550,22.01,38,22,188,203,181,
+sj-data/v3_cache/evr34v2/r4_B_f00550.jpg,normal,B,high,r4,B,550,22.01,51,21,255,188,167,
+sj-data/v3_cache/evr34v2/r4_C_f00550.jpg,normal,C,high,r4,C,550,22.01,88,50,439,463,413,
+sj-data/v3_cache/evr34v2/r4_D_f00600.jpg,normal,D,high,r4,D,600,24.01,39,23,193,209,186,
+sj-data/v3_cache/evr34v2/r4_B_f00600.jpg,normal,B,high,r4,B,600,24.01,51,21,255,190,169,
+sj-data/v3_cache/evr34v2/r4_C_f00600.jpg,normal,C,high,r4,C,600,24.01,104,40,518,371,331,
+sj-data/v3_cache/evr34v2/r4_E_f00650.jpg,normal,E,high,r4,E,650,26.01,53,23,265,211,188,
+sj-data/v3_cache/evr34v2/r4_D_f00650.jpg,normal,D,high,r4,D,650,26.01,38,22,190,202,180,
+sj-data/v3_cache/evr34v2/r4_B_f00650.jpg,under_desk,B,low,r4,B,650,26.01,47,19,234,173,154,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f00650.jpg,normal,C,high,r4,C,650,26.01,96,44,478,408,364,
+sj-data/v3_cache/evr34v2/r4_B_f00675.jpg,phone_use,B,low,r4,B,675,27.01,49,19,244,176,157,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00680.jpg,phone_use,B,low,r4,B,680,27.21,50,19,249,176,157,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00685.jpg,phone_use,B,low,r4,B,685,27.41,48,19,238,175,156,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00690.jpg,phone_use,B,low,r4,B,690,27.61,47,19,233,177,158,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00695.jpg,phone_use,B,low,r4,B,695,27.81,46,19,228,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_E_f00700.jpg,normal,E,high,r4,E,700,28.01,54,30,269,273,243,
+sj-data/v3_cache/evr34v2/r4_D_f00700.jpg,normal,D,high,r4,D,700,28.01,38,22,189,200,178,
+sj-data/v3_cache/evr34v2/r4_B_f00700.jpg,phone_use,B,low,r4,B,700,28.01,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_C_f00700.jpg,normal,C,high,r4,C,700,28.01,103,38,515,352,314,
+sj-data/v3_cache/evr34v2/r4_B_f00705.jpg,phone_use,B,low,r4,B,705,28.21,45,19,222,170,151,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00710.jpg,phone_use,B,low,r4,B,710,28.41,45,19,222,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00715.jpg,phone_use,B,low,r4,B,715,28.61,44,19,219,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00720.jpg,phone_use,B,low,r4,B,720,28.81,44,19,218,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00725.jpg,phone_use,B,low,r4,B,725,29.01,44,19,218,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00730.jpg,phone_use,B,low,r4,B,730,29.21,44,19,220,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00735.jpg,phone_use,B,low,r4,B,735,29.41,44,19,220,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00740.jpg,phone_use,B,low,r4,B,740,29.61,44,19,220,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00745.jpg,phone_use,B,low,r4,B,745,29.81,44,19,220,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_E_f00750.jpg,normal,E,high,r4,E,750,30.01,54,23,269,211,188,
+sj-data/v3_cache/evr34v2/r4_D_f00750.jpg,normal,D,high,r4,D,750,30.01,39,23,194,208,185,
+sj-data/v3_cache/evr34v2/r4_B_f00750.jpg,phone_use,B,low,r4,B,750,30.01,44,19,219,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_C_f00750.jpg,normal,C,high,r4,C,750,30.01,96,45,478,413,368,
+sj-data/v3_cache/evr34v2/r4_B_f00755.jpg,phone_use,B,low,r4,B,755,30.21,44,19,219,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00760.jpg,phone_use,B,low,r4,B,760,30.41,44,19,219,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00765.jpg,phone_use,B,low,r4,B,765,30.61,44,19,219,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00770.jpg,phone_use,B,low,r4,B,770,30.81,45,19,222,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00775.jpg,phone_use,B,low,r4,B,775,31.01,44,19,220,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00780.jpg,phone_use,B,low,r4,B,780,31.21,45,19,224,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00785.jpg,phone_use,B,low,r4,B,785,31.41,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00790.jpg,phone_use,B,low,r4,B,790,31.61,45,19,222,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00795.jpg,phone_use,B,low,r4,B,795,31.81,45,19,222,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_E_f00800.jpg,normal,E,high,r4,E,800,32.01,55,29,274,270,241,
+sj-data/v3_cache/evr34v2/r4_D_f00800.jpg,normal,D,high,r4,D,800,32.01,37,22,185,203,181,
+sj-data/v3_cache/evr34v2/r4_B_f00800.jpg,phone_use,B,low,r4,B,800,32.01,45,19,222,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_C_f00800.jpg,normal,C,high,r4,C,800,32.01,112,45,558,420,375,
+sj-data/v3_cache/evr34v2/r4_B_f00805.jpg,phone_use,B,low,r4,B,805,32.21,44,19,220,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00810.jpg,phone_use,B,low,r4,B,810,32.41,44,19,220,174,155,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00815.jpg,phone_use,B,low,r4,B,815,32.61,44,19,220,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00820.jpg,phone_use,B,low,r4,B,820,32.81,47,19,232,170,151,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00825.jpg,phone_use,B,low,r4,B,825,33.01,44,19,219,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00830.jpg,phone_use,B,low,r4,B,830,33.21,44,19,218,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00835.jpg,phone_use,B,low,r4,B,835,33.41,45,19,223,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00840.jpg,phone_use,B,low,r4,B,840,33.61,45,19,223,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00845.jpg,phone_use,B,low,r4,B,845,33.81,45,19,223,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_E_f00850.jpg,normal,E,high,r4,E,850,34.01,55,26,272,242,216,
+sj-data/v3_cache/evr34v2/r4_D_f00850.jpg,normal,D,high,r4,D,850,34.01,43,22,213,205,183,
+sj-data/v3_cache/evr34v2/r4_B_f00850.jpg,phone_use,B,low,r4,B,850,34.01,45,19,223,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_C_f00850.jpg,normal,C,high,r4,C,850,34.01,101,43,505,397,354,
+sj-data/v3_cache/evr34v2/r4_B_f00855.jpg,phone_use,B,low,r4,B,855,34.21,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00860.jpg,phone_use,B,low,r4,B,860,34.41,44,19,220,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00865.jpg,phone_use,B,low,r4,B,865,34.61,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00870.jpg,phone_use,B,low,r4,B,870,34.81,44,19,220,170,151,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00875.jpg,phone_use,B,low,r4,B,875,35.01,45,19,222,170,151,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00880.jpg,phone_use,B,low,r4,B,880,35.21,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00885.jpg,phone_use,B,low,r4,B,885,35.41,45,19,222,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00890.jpg,phone_use,B,low,r4,B,890,35.61,45,19,222,170,151,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_B_f00895.jpg,phone_use,B,low,r4,B,895,35.81,45,19,222,172,153,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_E_f00900.jpg,looking_around,E,medium,r4,E,900,36.01,55,28,274,259,231,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_D_f00900.jpg,normal,D,high,r4,D,900,36.01,43,22,214,199,177,
+sj-data/v3_cache/evr34v2/r4_B_f00900.jpg,phone_use,B,low,r4,B,900,36.01,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00900.jpg,looking_around,A,medium,r4,A,900,36.01,61,31,302,282,251,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_C_f00900.jpg,normal,C,high,r4,C,900,36.01,104,40,518,369,329,
+sj-data/v3_cache/evr34v2/r4_E_f00905.jpg,looking_around,E,medium,r4,E,905,36.21,55,29,275,263,234,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00905.jpg,phone_use,B,low,r4,B,905,36.21,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00905.jpg,looking_around,A,medium,r4,A,905,36.21,61,31,302,282,251,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00910.jpg,looking_around,E,medium,r4,E,910,36.42,55,29,275,265,236,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00910.jpg,phone_use,B,low,r4,B,910,36.42,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00910.jpg,looking_around,A,medium,r4,A,910,36.42,60,31,300,282,251,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00915.jpg,looking_around,E,medium,r4,E,915,36.62,55,29,275,264,235,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00915.jpg,phone_use,B,low,r4,B,915,36.62,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00915.jpg,looking_around,A,medium,r4,A,915,36.62,60,30,299,280,250,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00920.jpg,looking_around,E,medium,r4,E,920,36.82,55,29,275,264,235,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00920.jpg,phone_use,B,low,r4,B,920,36.82,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00920.jpg,looking_around,A,medium,r4,A,920,36.82,60,30,300,279,249,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00925.jpg,looking_around,E,medium,r4,E,925,37.02,55,29,274,264,235,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00925.jpg,phone_use,B,low,r4,B,925,37.02,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00925.jpg,looking_around,A,medium,r4,A,925,37.02,60,30,299,279,249,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00930.jpg,looking_around,E,medium,r4,E,930,37.22,55,29,274,263,234,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00930.jpg,phone_use,B,low,r4,B,930,37.22,45,18,224,168,150,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00930.jpg,looking_around,A,medium,r4,A,930,37.22,60,30,300,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_B_f00935.jpg,phone_use,B,low,r4,B,935,37.42,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00935.jpg,looking_around,A,medium,r4,A,935,37.42,61,30,302,278,248,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_B_f00940.jpg,phone_use,B,low,r4,B,940,37.62,45,19,223,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00940.jpg,looking_around,A,medium,r4,A,940,37.62,61,30,302,278,248,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_B_f00945.jpg,phone_use,B,low,r4,B,945,37.82,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00945.jpg,looking_around,A,medium,r4,A,945,37.82,60,30,299,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_D_f00950.jpg,normal,D,high,r4,D,950,38.02,44,22,217,202,180,
+sj-data/v3_cache/evr34v2/r4_B_f00950.jpg,phone_use,B,low,r4,B,950,38.02,45,19,222,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00950.jpg,looking_around,A,medium,r4,A,950,38.02,60,30,300,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_B_f00955.jpg,phone_use,B,low,r4,B,955,38.22,44,19,220,171,152,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00955.jpg,looking_around,A,medium,r4,A,955,38.22,60,30,299,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_B_f00960.jpg,phone_use,B,low,r4,B,960,38.42,44,19,218,170,151,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00960.jpg,looking_around,A,medium,r4,A,960,38.42,60,30,299,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_B_f00965.jpg,phone_use,B,low,r4,B,965,38.62,44,19,220,173,154,책상 아래 휴대폰(기기 안 보임)
+sj-data/v3_cache/evr34v2/r4_A_f00965.jpg,looking_around,A,medium,r4,A,965,38.62,59,32,295,292,260,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f00970.jpg,looking_around,A,medium,r4,A,970,38.82,60,32,299,292,260,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00975.jpg,looking_around,E,medium,r4,E,975,39.02,55,27,272,245,218,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_B_f00975.jpg,under_desk,B,low,r4,B,975,39.02,48,19,237,172,153,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_A_f00975.jpg,looking_around,A,medium,r4,A,975,39.02,59,32,294,291,259,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00980.jpg,looking_around,E,medium,r4,E,980,39.22,55,28,273,257,229,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_A_f00980.jpg,looking_around,A,medium,r4,A,980,39.22,60,30,300,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00985.jpg,looking_around,E,medium,r4,E,985,39.42,55,28,274,261,233,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_A_f00985.jpg,looking_around,A,medium,r4,A,985,39.42,59,31,295,288,257,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00990.jpg,looking_around,E,medium,r4,E,990,39.62,55,29,273,263,234,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_A_f00990.jpg,looking_around,A,medium,r4,A,990,39.62,60,30,300,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f00995.jpg,looking_around,E,medium,r4,E,995,39.82,55,28,273,257,229,다른 사람 응시
+sj-data/v3_cache/evr34v2/r4_A_f00995.jpg,looking_around,A,medium,r4,A,995,39.82,60,30,300,275,245,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_D_f01000.jpg,normal,D,high,r4,D,1000,40.02,43,22,214,203,181,
+sj-data/v3_cache/evr34v2/r4_B_f01000.jpg,under_desk,B,low,r4,B,1000,40.02,46,22,230,198,176,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_A_f01000.jpg,looking_around,A,medium,r4,A,1000,40.02,60,30,300,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_C_f01000.jpg,normal,C,high,r4,C,1000,40.02,106,42,527,391,349,
+sj-data/v3_cache/evr34v2/r4_A_f01005.jpg,looking_around,A,medium,r4,A,1005,40.22,60,30,300,275,245,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01010.jpg,looking_around,A,medium,r4,A,1010,40.42,60,30,299,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01015.jpg,looking_around,A,medium,r4,A,1015,40.62,60,30,298,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01020.jpg,looking_around,A,medium,r4,A,1020,40.82,60,30,299,275,245,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01025.jpg,looking_around,E,high,r4,E,1025,41.02,57,27,282,244,217,고개 돌려 응시
+sj-data/v3_cache/evr34v2/r4_A_f01025.jpg,looking_around,A,medium,r4,A,1025,41.02,60,30,300,274,244,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01030.jpg,looking_around,E,high,r4,E,1030,41.22,56,27,277,247,220,고개 돌려 응시
+sj-data/v3_cache/evr34v2/r4_A_f01030.jpg,looking_around,A,medium,r4,A,1030,41.22,60,30,300,279,249,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01035.jpg,looking_around,E,high,r4,E,1035,41.42,56,27,277,250,223,고개 돌려 응시
+sj-data/v3_cache/evr34v2/r4_A_f01035.jpg,looking_around,A,medium,r4,A,1035,41.42,61,30,303,275,245,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01040.jpg,looking_around,E,high,r4,E,1040,41.62,56,27,277,249,222,고개 돌려 응시
+sj-data/v3_cache/evr34v2/r4_A_f01040.jpg,looking_around,A,medium,r4,A,1040,41.62,61,30,302,274,244,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01045.jpg,looking_around,E,high,r4,E,1045,41.82,56,27,277,250,223,고개 돌려 응시
+sj-data/v3_cache/evr34v2/r4_A_f01045.jpg,looking_around,A,medium,r4,A,1045,41.82,59,31,294,285,254,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01050.jpg,looking_around,A,medium,r4,A,1050,42.02,61,30,302,275,245,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_C_f01050.jpg,normal,C,high,r4,C,1050,42.02,102,26,507,236,210,
+sj-data/v3_cache/evr34v2/r4_A_f01055.jpg,looking_around,A,medium,r4,A,1055,42.22,60,31,299,284,253,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01060.jpg,looking_around,A,medium,r4,A,1060,42.42,60,30,300,274,244,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01065.jpg,looking_around,A,medium,r4,A,1065,42.62,61,30,303,274,244,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01070.jpg,looking_around,A,medium,r4,A,1070,42.82,61,30,302,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01075.jpg,looking_around,A,medium,r4,A,1075,43.02,61,30,302,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01080.jpg,looking_around,A,medium,r4,A,1080,43.22,61,30,302,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01085.jpg,looking_around,A,medium,r4,A,1085,43.42,60,30,300,278,248,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01090.jpg,looking_around,A,medium,r4,A,1090,43.62,61,30,302,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01095.jpg,looking_around,A,medium,r4,A,1095,43.82,61,30,302,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01100.jpg,normal,E,high,r4,E,1100,44.02,55,23,274,212,189,
+sj-data/v3_cache/evr34v2/r4_A_f01100.jpg,looking_around,A,medium,r4,A,1100,44.02,61,30,302,276,246,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_C_f01100.jpg,normal,C,high,r4,C,1100,44.02,95,23,472,207,184,
+sj-data/v3_cache/evr34v2/r4_A_f01105.jpg,looking_around,A,medium,r4,A,1105,44.22,60,30,300,277,247,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01110.jpg,looking_around,A,medium,r4,A,1110,44.42,60,30,300,278,248,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01115.jpg,looking_around,A,medium,r4,A,1115,44.62,60,30,300,280,250,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_A_f01120.jpg,looking_around,A,medium,r4,A,1120,44.82,60,30,300,280,250,고개 돌리기
+sj-data/v3_cache/evr34v2/r4_E_f01150.jpg,normal,E,high,r4,E,1150,46.02,55,22,272,204,182,
+sj-data/v3_cache/evr34v2/r4_A_f01150.jpg,normal,A,high,r4,A,1150,46.02,60,30,299,276,246,
+sj-data/v3_cache/evr34v2/r4_C_f01150.jpg,normal,C,high,r4,C,1150,46.02,103,22,514,198,176,
+sj-data/v3_cache/evr34v2/r4_E_f01200.jpg,normal,E,high,r4,E,1200,48.02,55,23,274,207,184,
+sj-data/v3_cache/evr34v2/r4_A_f01200.jpg,normal,A,high,r4,A,1200,48.02,60,29,300,264,235,
+sj-data/v3_cache/evr34v2/r4_C_f01205.jpg,looking_around,C,medium,r4,C,1205,48.22,101,26,504,237,211,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_C_f01210.jpg,looking_around,C,medium,r4,C,1210,48.42,87,35,435,323,288,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_C_f01214.jpg,looking_around,C,medium,r4,C,1214,48.58,71,42,352,388,346,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_C_f01219.jpg,looking_around,C,medium,r4,C,1219,48.78,72,43,360,400,357,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_A_f01249.jpg,normal,A,high,r4,A,1249,49.98,61,30,302,273,243,
+sj-data/v3_cache/evr34v2/r4_C_f01299.jpg,normal,C,high,r4,C,1299,51.98,105,39,525,358,319,
+sj-data/v3_cache/evr34v2/r4_C_f01349.jpg,normal,C,high,r4,C,1349,53.98,106,40,527,367,327,
+sj-data/v3_cache/evr34v2/r4_C_f01399.jpg,normal,C,high,r4,C,1399,55.98,106,38,530,349,311,
+sj-data/v3_cache/evr34v2/r4_D_f01449.jpg,normal,D,high,r4,D,1449,57.98,41,22,204,205,183,
+sj-data/v3_cache/evr34v2/r4_B_f01449.jpg,normal,B,high,r4,B,1449,57.98,57,18,283,161,143,
+sj-data/v3_cache/evr34v2/r4_C_f01449.jpg,normal,C,high,r4,C,1449,57.98,106,40,529,371,331,
+sj-data/v3_cache/evr34v2/r4_D_f01494.jpg,note,D,high,r4,D,1494,59.78,39,21,195,193,172,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01499.jpg,note,D,high,r4,D,1499,59.98,40,22,198,201,179,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01499.jpg,normal,B,high,r4,B,1499,59.98,49,19,245,177,158,
+sj-data/v3_cache/evr34v2/r4_C_f01499.jpg,normal,C,high,r4,C,1499,59.98,106,40,528,372,332,
+sj-data/v3_cache/evr34v2/r4_D_f01504.jpg,note,D,high,r4,D,1504,60.18,40,23,200,208,185,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01509.jpg,note,D,high,r4,D,1509,60.38,40,22,200,205,183,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01514.jpg,note,D,high,r4,D,1514,60.58,40,22,199,204,182,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01519.jpg,note,D,high,r4,D,1519,60.79,40,22,199,202,180,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01524.jpg,note,D,high,r4,D,1524,60.99,41,22,202,199,177,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01529.jpg,note,D,high,r4,D,1529,61.19,40,21,200,192,171,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01534.jpg,note,D,high,r4,D,1534,61.39,41,21,202,191,170,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01539.jpg,note,D,high,r4,D,1539,61.59,41,21,202,194,173,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01544.jpg,note,D,high,r4,D,1544,61.79,41,21,202,194,173,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01549.jpg,under_desk,E,low,r4,E,1549,61.99,56,25,280,227,202,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01549.jpg,note,D,high,r4,D,1549,61.99,41,21,203,192,171,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01549.jpg,normal,B,high,r4,B,1549,61.99,52,19,259,174,155,
+sj-data/v3_cache/evr34v2/r4_A_f01549.jpg,normal,A,high,r4,A,1549,61.99,67,30,333,274,244,
+sj-data/v3_cache/evr34v2/r4_C_f01549.jpg,normal,C,high,r4,C,1549,61.99,106,40,530,372,332,
+sj-data/v3_cache/evr34v2/r4_D_f01554.jpg,note,D,high,r4,D,1554,62.19,41,21,202,189,168,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01559.jpg,note,D,high,r4,D,1559,62.39,42,21,207,192,171,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01564.jpg,note,D,high,r4,D,1564,62.59,41,21,204,190,169,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01569.jpg,note,D,high,r4,D,1569,62.79,41,21,203,189,168,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01574.jpg,under_desk,E,low,r4,E,1574,62.99,55,20,275,180,160,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01574.jpg,note,D,high,r4,D,1574,62.99,41,21,203,191,170,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01579.jpg,note,D,high,r4,D,1579,63.19,41,21,204,189,168,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01584.jpg,note,D,high,r4,D,1584,63.39,41,21,204,190,169,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01589.jpg,note,D,high,r4,D,1589,63.59,41,21,205,195,174,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01594.jpg,note,D,high,r4,D,1594,63.79,43,22,214,198,176,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01599.jpg,under_desk,E,low,r4,E,1599,63.99,58,25,288,230,205,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01599.jpg,note,D,high,r4,D,1599,63.99,44,21,219,192,171,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01599.jpg,normal,B,high,r4,B,1599,63.99,52,20,257,180,160,
+sj-data/v3_cache/evr34v2/r4_A_f01599.jpg,normal,A,high,r4,A,1599,63.99,66,30,327,276,246,
+sj-data/v3_cache/evr34v2/r4_C_f01599.jpg,normal,C,high,r4,C,1599,63.99,107,41,532,375,334,
+sj-data/v3_cache/evr34v2/r4_E_f01604.jpg,looking_around,E,high,r4,E,1604,64.19,58,25,288,233,208,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01604.jpg,note,D,high,r4,D,1604,64.19,44,19,218,173,154,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01609.jpg,looking_around,E,high,r4,E,1609,64.39,58,25,288,231,206,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01609.jpg,note,D,high,r4,D,1609,64.39,44,18,220,163,145,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01614.jpg,looking_around,E,high,r4,E,1614,64.59,58,25,288,232,207,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01614.jpg,note,D,high,r4,D,1614,64.59,45,16,225,148,132,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01619.jpg,looking_around,E,high,r4,E,1619,64.79,58,25,288,233,208,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01619.jpg,note,D,high,r4,D,1619,64.79,45,17,224,152,135,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01624.jpg,under_desk,E,low,r4,E,1624,64.99,57,25,285,226,201,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01624.jpg,note,D,high,r4,D,1624,64.99,45,17,223,152,135,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01629.jpg,note,D,high,r4,D,1629,65.19,45,16,223,148,132,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01634.jpg,note,D,high,r4,D,1634,65.39,45,16,224,146,130,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01639.jpg,note,D,high,r4,D,1639,65.59,45,16,223,146,130,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01644.jpg,note,D,high,r4,D,1644,65.79,45,16,223,148,132,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01649.jpg,under_desk,E,low,r4,E,1649,65.99,58,23,287,214,191,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01649.jpg,note,D,high,r4,D,1649,65.99,45,16,222,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01649.jpg,normal,B,high,r4,B,1649,65.99,50,20,247,180,160,
+sj-data/v3_cache/evr34v2/r4_A_f01649.jpg,normal,A,high,r4,A,1649,65.99,58,27,290,251,224,
+sj-data/v3_cache/evr34v2/r4_E_f01654.jpg,looking_around,E,high,r4,E,1654,66.19,58,24,289,219,195,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01654.jpg,note,D,high,r4,D,1654,66.19,45,16,222,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01659.jpg,looking_around,E,high,r4,E,1659,66.39,58,25,287,228,203,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01659.jpg,note,D,high,r4,D,1659,66.39,45,16,222,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01664.jpg,looking_around,E,high,r4,E,1664,66.59,58,25,287,230,205,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01664.jpg,note,D,high,r4,D,1664,66.59,45,16,223,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01669.jpg,looking_around,E,high,r4,E,1669,66.79,58,25,288,230,205,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01669.jpg,note,D,high,r4,D,1669,66.79,45,16,225,146,130,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01674.jpg,looking_around,E,high,r4,E,1674,66.99,58,26,287,239,213,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01674.jpg,note,D,high,r4,D,1674,66.99,45,16,225,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01679.jpg,looking_around,E,high,r4,E,1679,67.19,58,25,287,232,207,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01679.jpg,note,D,high,r4,D,1679,67.19,45,16,222,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01684.jpg,looking_around,E,high,r4,E,1684,67.39,58,26,287,239,213,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01684.jpg,note,D,high,r4,D,1684,67.39,45,16,222,149,133,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01689.jpg,looking_around,E,high,r4,E,1689,67.59,57,26,284,242,216,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01689.jpg,note,D,high,r4,D,1689,67.59,45,16,222,148,132,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01694.jpg,looking_around,E,high,r4,E,1694,67.79,58,25,287,233,208,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01694.jpg,note,D,high,r4,D,1694,67.79,45,16,224,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01699.jpg,looking_around,E,high,r4,E,1699,67.99,58,27,288,244,217,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01699.jpg,note,D,high,r4,D,1699,67.99,45,16,225,146,130,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01699.jpg,normal,B,high,r4,B,1699,67.99,51,20,253,186,166,
+sj-data/v3_cache/evr34v2/r4_E_f01704.jpg,looking_around,E,high,r4,E,1704,68.19,58,25,288,233,208,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01704.jpg,note,D,high,r4,D,1704,68.19,46,16,227,146,130,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01709.jpg,looking_around,E,high,r4,E,1709,68.39,58,25,289,232,207,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01709.jpg,note,D,high,r4,D,1709,68.39,45,16,224,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01714.jpg,looking_around,E,high,r4,E,1714,68.59,58,25,289,232,207,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01714.jpg,note,D,high,r4,D,1714,68.59,45,16,225,147,131,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01719.jpg,looking_around,E,high,r4,E,1719,68.79,58,27,287,245,218,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01719.jpg,note,D,high,r4,D,1719,68.79,45,16,224,149,133,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01724.jpg,looking_around,E,high,r4,E,1724,68.99,58,26,288,235,209,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01724.jpg,note,D,high,r4,D,1724,68.99,45,17,224,151,134,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01729.jpg,looking_around,E,high,r4,E,1729,69.19,57,26,285,237,211,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_D_f01729.jpg,note,D,high,r4,D,1729,69.19,45,16,225,149,133,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01734.jpg,note,D,high,r4,D,1734,69.39,45,17,224,154,137,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01739.jpg,note,D,high,r4,D,1739,69.59,45,17,223,153,136,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01744.jpg,note,D,high,r4,D,1744,69.79,45,17,224,153,136,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01749.jpg,under_desk,E,low,r4,E,1749,69.99,58,26,288,237,211,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01749.jpg,note,D,high,r4,D,1749,69.99,45,17,224,155,138,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01749.jpg,normal,B,high,r4,B,1749,69.99,52,21,257,194,173,
+sj-data/v3_cache/evr34v2/r4_D_f01754.jpg,note,D,high,r4,D,1754,70.19,44,18,219,161,143,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01759.jpg,note,D,high,r4,D,1759,70.39,44,18,219,166,148,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01764.jpg,note,D,high,r4,D,1764,70.59,45,19,222,174,155,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01769.jpg,note,D,high,r4,D,1769,70.79,44,20,220,184,164,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01774.jpg,under_desk,E,low,r4,E,1774,70.99,58,25,287,229,204,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f01774.jpg,note,D,high,r4,D,1774,70.99,45,20,222,185,165,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01779.jpg,note,D,high,r4,D,1779,71.19,46,21,228,191,170,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01784.jpg,note,D,high,r4,D,1784,71.39,46,22,227,205,183,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01789.jpg,note,D,high,r4,D,1789,71.59,44,23,218,210,187,노란 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_E_f01799.jpg,under_desk,E,low,r4,E,1799,71.99,58,25,288,227,202,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f01799.jpg,normal,B,high,r4,B,1799,71.99,51,21,255,193,172,
+sj-data/v3_cache/evr34v2/r4_E_f01804.jpg,looking_around,E,high,r4,E,1804,72.19,58,25,290,231,206,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01809.jpg,looking_around,E,high,r4,E,1809,72.39,58,26,290,240,214,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01814.jpg,looking_around,E,high,r4,E,1814,72.59,58,26,290,236,210,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01819.jpg,looking_around,E,high,r4,E,1819,72.79,58,26,288,241,215,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01824.jpg,looking_around,E,high,r4,E,1824,72.99,58,26,290,236,210,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01829.jpg,looking_around,E,high,r4,E,1829,73.19,58,26,288,242,216,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01834.jpg,looking_around,E,high,r4,E,1834,73.39,58,27,289,248,221,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01839.jpg,looking_around,E,high,r4,E,1839,73.59,58,26,290,240,214,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01844.jpg,looking_around,E,high,r4,E,1844,73.79,58,26,290,239,213,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_E_f01849.jpg,looking_around,E,high,r4,E,1849,73.99,58,26,290,235,209,옆사람 보기
+sj-data/v3_cache/evr34v2/r4_B_f01849.jpg,normal,B,high,r4,B,1849,73.99,51,21,255,195,174,
+sj-data/v3_cache/evr34v2/r4_C_f01849.jpg,normal,C,high,r4,C,1849,73.99,101,40,503,372,332,
+sj-data/v3_cache/evr34v2/r4_E_f01874.jpg,under_desk,E,low,r4,E,1874,74.99,58,23,288,212,189,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f01899.jpg,normal,B,high,r4,B,1899,75.99,51,21,255,195,174,
+sj-data/v3_cache/evr34v2/r4_C_f01899.jpg,normal,C,high,r4,C,1899,75.99,101,41,504,376,335,
+sj-data/v3_cache/evr34v2/r4_B_f01949.jpg,normal,B,high,r4,B,1949,77.99,51,21,255,196,175,
+sj-data/v3_cache/evr34v2/r4_C_f01949.jpg,normal,C,high,r4,C,1949,77.99,102,48,508,444,396,
+sj-data/v3_cache/evr34v2/r4_D_f01984.jpg,note,D,low,r4,D,1984,79.39,44,20,220,185,165,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01989.jpg,note,D,low,r4,D,1989,79.59,43,20,215,183,163,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01994.jpg,note,D,low,r4,D,1994,79.79,43,20,215,184,164,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f01999.jpg,note,D,low,r4,D,1999,79.99,43,20,215,181,161,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f01999.jpg,normal,B,high,r4,B,1999,79.99,48,18,238,168,150,
+sj-data/v3_cache/evr34v2/r4_C_f01999.jpg,normal,C,high,r4,C,1999,79.99,102,54,508,503,449,
+sj-data/v3_cache/evr34v2/r4_D_f02004.jpg,note,D,low,r4,D,2004,80.19,43,19,213,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02009.jpg,note,D,low,r4,D,2009,80.39,44,20,219,179,159,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02014.jpg,note,D,low,r4,D,2014,80.59,43,19,215,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02019.jpg,note,D,low,r4,D,2019,80.79,44,19,217,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02024.jpg,note,D,low,r4,D,2024,80.99,43,19,215,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02029.jpg,note,D,low,r4,D,2029,81.19,43,19,215,172,153,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02034.jpg,note,D,low,r4,D,2034,81.39,43,19,214,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02039.jpg,note,D,low,r4,D,2039,81.59,43,19,215,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02044.jpg,note,D,low,r4,D,2044,81.79,43,19,214,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02049.jpg,note,D,low,r4,D,2049,81.99,44,19,217,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_B_f02049.jpg,normal,B,high,r4,B,2049,81.99,45,18,223,163,145,
+sj-data/v3_cache/evr34v2/r4_A_f02049.jpg,normal,A,high,r4,A,2049,81.99,62,32,309,297,265,
+sj-data/v3_cache/evr34v2/r4_C_f02049.jpg,normal,C,high,r4,C,2049,81.99,102,42,508,390,348,
+sj-data/v3_cache/evr34v2/r4_D_f02054.jpg,note,D,low,r4,D,2054,82.19,44,19,217,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02059.jpg,note,D,low,r4,D,2059,82.39,43,19,215,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02064.jpg,note,D,low,r4,D,2064,82.59,44,19,217,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02069.jpg,note,D,low,r4,D,2069,82.79,44,19,218,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02074.jpg,note,D,low,r4,D,2074,82.99,44,19,218,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02079.jpg,note,D,low,r4,D,2079,83.19,44,19,218,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02084.jpg,note,D,low,r4,D,2084,83.39,44,19,218,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02089.jpg,note,D,low,r4,D,2089,83.59,44,19,218,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02094.jpg,note,D,low,r4,D,2094,83.79,44,19,218,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02099.jpg,note,D,low,r4,D,2099,83.99,44,19,219,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f02099.jpg,normal,C,high,r4,C,2099,83.99,103,42,512,388,346,
+sj-data/v3_cache/evr34v2/r4_D_f02104.jpg,note,D,low,r4,D,2104,84.19,44,19,219,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02109.jpg,note,D,low,r4,D,2109,84.39,44,19,219,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02114.jpg,note,D,low,r4,D,2114,84.59,44,19,219,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02119.jpg,note,D,low,r4,D,2119,84.79,44,19,219,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02124.jpg,note,D,low,r4,D,2124,85.0,45,19,222,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02129.jpg,note,D,low,r4,D,2129,85.2,45,19,222,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02134.jpg,note,D,low,r4,D,2134,85.4,45,19,222,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02139.jpg,note,D,low,r4,D,2139,85.6,45,19,223,177,158,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02144.jpg,note,D,low,r4,D,2144,85.8,45,19,222,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02149.jpg,note,D,low,r4,D,2149,86.0,45,19,223,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02154.jpg,note,D,low,r4,D,2154,86.2,45,19,222,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02159.jpg,note,D,low,r4,D,2159,86.4,44,19,220,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02164.jpg,note,D,low,r4,D,2164,86.6,44,19,220,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02169.jpg,note,D,low,r4,D,2169,86.8,44,19,219,172,153,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02174.jpg,note,D,low,r4,D,2174,87.0,44,19,220,174,155,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02179.jpg,note,D,low,r4,D,2179,87.2,44,19,220,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02184.jpg,note,D,low,r4,D,2184,87.4,44,19,220,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02189.jpg,note,D,low,r4,D,2189,87.6,45,19,222,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02194.jpg,note,D,low,r4,D,2194,87.8,45,19,222,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02199.jpg,note,D,low,r4,D,2199,88.0,45,19,223,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f02199.jpg,normal,C,high,r4,C,2199,88.0,103,44,515,410,366,
+sj-data/v3_cache/evr34v2/r4_D_f02204.jpg,note,D,low,r4,D,2204,88.2,44,20,220,180,160,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02209.jpg,note,D,low,r4,D,2209,88.4,45,20,222,180,160,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02214.jpg,note,D,low,r4,D,2214,88.6,44,20,220,179,159,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02219.jpg,note,D,low,r4,D,2219,88.8,45,19,222,176,157,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02224.jpg,note,D,low,r4,D,2224,89.0,45,19,223,177,158,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02229.jpg,note,D,low,r4,D,2229,89.2,44,20,220,179,159,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02234.jpg,note,D,low,r4,D,2234,89.4,45,19,222,175,156,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02239.jpg,note,D,low,r4,D,2239,89.6,45,19,223,173,154,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02244.jpg,note,D,low,r4,D,2244,89.8,44,19,220,171,152,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02249.jpg,note,D,low,r4,D,2249,90.0,45,19,222,171,152,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_C_f02249.jpg,normal,C,high,r4,C,2249,90.0,104,42,518,390,348,
+sj-data/v3_cache/evr34v2/r4_D_f02254.jpg,note,D,low,r4,D,2254,90.2,44,19,220,172,153,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02259.jpg,note,D,low,r4,D,2259,90.4,44,19,220,170,151,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02264.jpg,note,D,low,r4,D,2264,90.6,45,18,222,168,150,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02269.jpg,note,D,low,r4,D,2269,90.8,45,18,222,167,149,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02274.jpg,note,D,low,r4,D,2274,91.0,44,19,220,172,153,손바닥 쪽지 보기
+sj-data/v3_cache/evr34v2/r4_D_f02299.jpg,normal,D,high,r4,D,2299,92.0,46,21,229,196,175,
+sj-data/v3_cache/evr34v2/r4_A_f02299.jpg,normal,A,high,r4,A,2299,92.0,65,29,324,264,235,
+sj-data/v3_cache/evr34v2/r4_C_f02299.jpg,normal,C,high,r4,C,2299,92.0,100,43,499,394,351,
+sj-data/v3_cache/evr34v2/r4_D_f02349.jpg,normal,D,high,r4,D,2349,94.0,46,21,229,195,174,
+sj-data/v3_cache/evr34v2/r4_A_f02349.jpg,normal,A,high,r4,A,2349,94.0,61,25,305,233,208,
+sj-data/v3_cache/evr34v2/r4_C_f02349.jpg,normal,C,high,r4,C,2349,94.0,100,42,500,385,343,
+sj-data/v3_cache/evr34v2/r4_B_f02399.jpg,normal,B,high,r4,B,2399,96.0,53,21,262,191,170,
+sj-data/v3_cache/evr34v2/r4_A_f02399.jpg,normal,A,high,r4,A,2399,96.0,66,25,329,229,204,
+sj-data/v3_cache/evr34v2/r4_C_f02399.jpg,normal,C,high,r4,C,2399,96.0,100,40,500,370,330,
+sj-data/v3_cache/evr34v2/r4_D_f02429.jpg,looking_around,D,medium,r4,D,2429,97.2,41,20,204,186,166,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02434.jpg,looking_around,D,medium,r4,D,2434,97.4,42,21,207,188,167,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02439.jpg,looking_around,D,medium,r4,D,2439,97.6,42,20,209,185,165,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02444.jpg,looking_around,D,medium,r4,D,2444,97.8,43,20,212,185,165,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_B_f02449.jpg,normal,B,high,r4,B,2449,98.0,51,20,253,184,164,
+sj-data/v3_cache/evr34v2/r4_A_f02449.jpg,normal,A,high,r4,A,2449,98.0,68,24,337,220,196,
+sj-data/v3_cache/evr34v2/r4_C_f02449.jpg,normal,C,high,r4,C,2449,98.0,100,39,500,362,323,
+sj-data/v3_cache/evr34v2/r4_B_f02499.jpg,normal,B,high,r4,B,2499,100.0,52,20,260,181,161,
+sj-data/v3_cache/evr34v2/r4_A_f02499.jpg,normal,A,high,r4,A,2499,100.0,68,24,337,218,194,
+sj-data/v3_cache/evr34v2/r4_C_f02499.jpg,normal,C,high,r4,C,2499,100.0,100,39,500,362,323,
+sj-data/v3_cache/evr34v2/r4_A_f02549.jpg,normal,A,high,r4,A,2549,102.0,69,23,342,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f02549.jpg,normal,C,high,r4,C,2549,102.0,98,40,490,371,331,
+sj-data/v3_cache/evr34v2/r4_D_f02599.jpg,normal,D,high,r4,D,2599,104.0,43,21,213,195,174,
+sj-data/v3_cache/evr34v2/r4_A_f02599.jpg,normal,A,high,r4,A,2599,104.0,70,23,350,211,188,
+sj-data/v3_cache/evr34v2/r4_C_f02599.jpg,normal,C,high,r4,C,2599,104.0,100,38,500,353,315,
+sj-data/v3_cache/evr34v2/r4_B_f02624.jpg,under_desk,B,low,r4,B,2624,105.0,47,16,234,142,126,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f02649.jpg,normal,D,high,r4,D,2649,106.0,43,21,213,192,171,
+sj-data/v3_cache/evr34v2/r4_B_f02649.jpg,under_desk,B,low,r4,B,2649,106.0,49,16,245,143,127,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_A_f02649.jpg,normal,A,high,r4,A,2649,106.0,69,23,344,207,184,
+sj-data/v3_cache/evr34v2/r4_C_f02649.jpg,normal,C,high,r4,C,2649,106.0,86,47,427,431,384,
+sj-data/v3_cache/evr34v2/r4_D_f02699.jpg,normal,D,high,r4,D,2699,108.0,42,22,209,198,176,
+sj-data/v3_cache/evr34v2/r4_B_f02699.jpg,under_desk,B,low,r4,B,2699,108.0,54,15,267,136,121,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_A_f02699.jpg,normal,A,high,r4,A,2699,108.0,68,23,338,210,187,
+sj-data/v3_cache/evr34v2/r4_C_f02699.jpg,normal,C,high,r4,C,2699,108.0,108,45,539,412,367,
+sj-data/v3_cache/evr34v2/r4_B_f02724.jpg,under_desk,B,low,r4,B,2724,109.0,53,16,263,144,128,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f02749.jpg,under_desk,B,low,r4,B,2749,110.01,52,15,257,138,123,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_A_f02749.jpg,normal,A,high,r4,A,2749,110.01,69,24,343,216,192,
+sj-data/v3_cache/evr34v2/r4_C_f02749.jpg,normal,C,high,r4,C,2749,110.01,103,37,512,341,304,
+sj-data/v3_cache/evr34v2/r4_D_f02774.jpg,under_desk,D,low,r4,D,2774,111.01,43,23,212,207,184,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f02799.jpg,normal,E,high,r4,E,2799,112.01,57,20,285,183,163,
+sj-data/v3_cache/evr34v2/r4_D_f02799.jpg,under_desk,D,low,r4,D,2799,112.01,43,22,212,205,183,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f02799.jpg,normal,B,high,r4,B,2799,112.01,53,17,262,155,138,
+sj-data/v3_cache/evr34v2/r4_A_f02799.jpg,normal,A,high,r4,A,2799,112.01,70,23,349,213,190,
+sj-data/v3_cache/evr34v2/r4_C_f02799.jpg,normal,C,high,r4,C,2799,112.01,102,37,510,340,303,
+sj-data/v3_cache/evr34v2/r4_D_f02824.jpg,under_desk,D,low,r4,D,2824,113.01,41,21,203,190,169,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f02829.jpg,looking_around,D,high,r4,D,2829,113.21,39,21,194,189,168,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02834.jpg,looking_around,D,high,r4,D,2834,113.41,38,20,190,185,165,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02839.jpg,looking_around,D,high,r4,D,2839,113.61,37,20,185,181,161,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02844.jpg,looking_around,D,high,r4,D,2844,113.81,38,20,189,179,159,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f02849.jpg,normal,E,high,r4,E,2849,114.01,45,45,222,418,373,
+sj-data/v3_cache/evr34v2/r4_D_f02849.jpg,looking_around,D,high,r4,D,2849,114.01,38,19,187,176,157,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_B_f02849.jpg,normal,B,high,r4,B,2849,114.01,52,19,258,172,153,
+sj-data/v3_cache/evr34v2/r4_A_f02849.jpg,normal,A,high,r4,A,2849,114.01,70,23,348,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f02849.jpg,normal,C,high,r4,C,2849,114.01,102,37,508,338,301,
+sj-data/v3_cache/evr34v2/r4_D_f02854.jpg,looking_around,D,high,r4,D,2854,114.21,37,19,185,175,156,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02859.jpg,looking_around,D,high,r4,D,2859,114.41,38,19,187,176,157,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02864.jpg,looking_around,D,high,r4,D,2864,114.61,40,20,200,180,160,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02869.jpg,looking_around,D,high,r4,D,2869,114.81,42,19,207,177,158,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02874.jpg,looking_around,D,high,r4,D,2874,115.01,39,20,194,181,161,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02879.jpg,looking_around,D,high,r4,D,2879,115.21,38,19,187,177,158,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02884.jpg,looking_around,D,high,r4,D,2884,115.41,37,19,182,177,158,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02889.jpg,looking_around,D,high,r4,D,2889,115.61,35,19,174,176,157,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02894.jpg,looking_around,D,high,r4,D,2894,115.81,34,19,168,176,157,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_E_f02899.jpg,normal,E,high,r4,E,2899,116.01,43,30,213,276,246,
+sj-data/v3_cache/evr34v2/r4_D_f02899.jpg,looking_around,D,high,r4,D,2899,116.01,36,19,177,171,152,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_A_f02899.jpg,normal,A,high,r4,A,2899,116.01,66,23,330,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f02899.jpg,normal,C,high,r4,C,2899,116.01,102,37,510,338,301,
+sj-data/v3_cache/evr34v2/r4_D_f02904.jpg,looking_around,D,high,r4,D,2904,116.21,38,19,188,171,152,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02909.jpg,looking_around,D,high,r4,D,2909,116.41,39,19,194,170,151,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02914.jpg,looking_around,D,high,r4,D,2914,116.61,41,19,203,173,154,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02919.jpg,looking_around,D,high,r4,D,2919,116.81,47,19,235,171,152,뒤돌아보기
+sj-data/v3_cache/evr34v2/r4_D_f02924.jpg,under_desk,D,low,r4,D,2924,117.01,37,19,185,173,154,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f02949.jpg,normal,E,high,r4,E,2949,118.01,49,21,243,190,169,
+sj-data/v3_cache/evr34v2/r4_D_f02949.jpg,under_desk,D,low,r4,D,2949,118.01,43,20,214,182,162,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f02949.jpg,normal,B,high,r4,B,2949,118.01,53,19,264,176,157,
+sj-data/v3_cache/evr34v2/r4_A_f02949.jpg,normal,A,high,r4,A,2949,118.01,66,23,329,211,188,
+sj-data/v3_cache/evr34v2/r4_C_f02949.jpg,normal,C,high,r4,C,2949,118.01,103,36,513,336,300,
+sj-data/v3_cache/evr34v2/r4_D_f02974.jpg,under_desk,D,low,r4,D,2974,119.01,44,20,220,180,160,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f02999.jpg,normal,E,high,r4,E,2999,120.01,47,22,233,200,178,
+sj-data/v3_cache/evr34v2/r4_D_f02999.jpg,under_desk,D,low,r4,D,2999,120.01,45,20,225,180,160,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f02999.jpg,normal,B,high,r4,B,2999,120.01,52,22,257,201,179,
+sj-data/v3_cache/evr34v2/r4_A_f02999.jpg,normal,A,high,r4,A,2999,120.01,66,23,329,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f02999.jpg,normal,C,high,r4,C,2999,120.01,103,37,515,343,306,
+sj-data/v3_cache/evr34v2/r4_D_f03024.jpg,under_desk,D,low,r4,D,3024,121.01,44,20,220,183,163,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f03049.jpg,normal,E,high,r4,E,3049,122.01,45,22,223,200,178,
+sj-data/v3_cache/evr34v2/r4_D_f03049.jpg,under_desk,D,low,r4,D,3049,122.01,44,19,217,177,158,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f03049.jpg,normal,B,high,r4,B,3049,122.01,53,21,265,188,167,
+sj-data/v3_cache/evr34v2/r4_A_f03049.jpg,normal,A,high,r4,A,3049,122.01,66,23,328,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f03049.jpg,normal,C,high,r4,C,3049,122.01,103,37,515,342,305,
+sj-data/v3_cache/evr34v2/r4_D_f03074.jpg,under_desk,D,low,r4,D,3074,123.01,44,19,218,174,155,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f03099.jpg,under_desk,D,low,r4,D,3099,124.01,46,18,229,168,150,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f03099.jpg,normal,B,high,r4,B,3099,124.01,53,20,264,184,164,
+sj-data/v3_cache/evr34v2/r4_A_f03099.jpg,normal,A,high,r4,A,3099,124.01,66,23,328,214,191,
+sj-data/v3_cache/evr34v2/r4_C_f03099.jpg,normal,C,high,r4,C,3099,124.01,103,37,515,340,303,
+sj-data/v3_cache/evr34v2/r4_E_f03124.jpg,under_desk,E,low,r4,E,3124,125.01,87,31,434,284,253,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f03124.jpg,under_desk,D,low,r4,D,3124,125.01,46,21,228,189,168,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f03149.jpg,under_desk,E,low,r4,E,3149,126.01,64,32,317,297,265,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_D_f03149.jpg,under_desk,D,low,r4,D,3149,126.01,43,21,214,193,172,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f03149.jpg,normal,B,high,r4,B,3149,126.01,53,20,263,185,165,
+sj-data/v3_cache/evr34v2/r4_A_f03149.jpg,normal,A,high,r4,A,3149,126.01,69,23,342,213,190,
+sj-data/v3_cache/evr34v2/r4_C_f03149.jpg,normal,C,high,r4,C,3149,126.01,105,37,524,341,304,
+sj-data/v3_cache/evr34v2/r4_D_f03174.jpg,under_desk,D,low,r4,D,3174,127.01,43,21,213,193,172,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f03199.jpg,normal,E,high,r4,E,3199,128.01,56,22,278,205,183,
+sj-data/v3_cache/evr34v2/r4_D_f03199.jpg,under_desk,D,low,r4,D,3199,128.01,41,21,205,195,174,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f03199.jpg,normal,B,high,r4,B,3199,128.01,53,18,264,165,147,
+sj-data/v3_cache/evr34v2/r4_A_f03199.jpg,normal,A,high,r4,A,3199,128.01,66,24,327,216,192,
+sj-data/v3_cache/evr34v2/r4_C_f03199.jpg,normal,C,high,r4,C,3199,128.01,104,37,517,339,302,
+sj-data/v3_cache/evr34v2/r4_D_f03224.jpg,under_desk,D,low,r4,D,3224,129.01,43,21,214,195,174,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f03249.jpg,normal,E,high,r4,E,3249,130.01,57,21,284,195,174,
+sj-data/v3_cache/evr34v2/r4_D_f03249.jpg,under_desk,D,low,r4,D,3249,130.01,45,21,225,194,173,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f03249.jpg,normal,B,high,r4,B,3249,130.01,53,20,262,183,163,
+sj-data/v3_cache/evr34v2/r4_A_f03249.jpg,normal,A,high,r4,A,3249,130.01,66,24,327,216,192,
+sj-data/v3_cache/evr34v2/r4_C_f03249.jpg,normal,C,high,r4,C,3249,130.01,104,37,517,338,301,
+sj-data/v3_cache/evr34v2/r4_D_f03274.jpg,under_desk,D,low,r4,D,3274,131.01,43,21,214,194,173,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f03299.jpg,normal,E,high,r4,E,3299,132.01,56,21,279,190,169,
+sj-data/v3_cache/evr34v2/r4_B_f03299.jpg,normal,B,high,r4,B,3299,132.01,53,20,263,184,164,
+sj-data/v3_cache/evr34v2/r4_A_f03299.jpg,normal,A,high,r4,A,3299,132.01,65,23,323,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f03299.jpg,normal,C,high,r4,C,3299,132.01,103,37,515,339,302,
+sj-data/v3_cache/evr34v2/r4_E_f03349.jpg,normal,E,high,r4,E,3349,134.02,55,22,272,200,178,
+sj-data/v3_cache/evr34v2/r4_D_f03349.jpg,normal,D,high,r4,D,3349,134.02,42,20,207,179,159,
+sj-data/v3_cache/evr34v2/r4_B_f03349.jpg,normal,B,high,r4,B,3349,134.02,53,20,263,185,165,
+sj-data/v3_cache/evr34v2/r4_A_f03349.jpg,normal,A,high,r4,A,3349,134.02,65,23,322,213,190,
+sj-data/v3_cache/evr34v2/r4_C_f03349.jpg,normal,C,high,r4,C,3349,134.02,103,36,514,336,300,
+sj-data/v3_cache/evr34v2/r4_E_f03399.jpg,normal,E,high,r4,E,3399,136.02,51,22,254,198,176,
+sj-data/v3_cache/evr34v2/r4_D_f03399.jpg,normal,D,high,r4,D,3399,136.02,42,17,209,155,138,
+sj-data/v3_cache/evr34v2/r4_B_f03399.jpg,normal,B,high,r4,B,3399,136.02,53,20,264,185,165,
+sj-data/v3_cache/evr34v2/r4_A_f03399.jpg,normal,A,high,r4,A,3399,136.02,64,23,320,211,188,
+sj-data/v3_cache/evr34v2/r4_C_f03399.jpg,normal,C,high,r4,C,3399,136.02,103,37,515,339,302,
+sj-data/v3_cache/evr34v2/r4_E_f03449.jpg,normal,E,high,r4,E,3449,138.02,51,22,254,202,180,
+sj-data/v3_cache/evr34v2/r4_D_f03449.jpg,normal,D,high,r4,D,3449,138.02,42,19,207,177,158,
+sj-data/v3_cache/evr34v2/r4_B_f03449.jpg,normal,B,high,r4,B,3449,138.02,53,20,265,183,163,
+sj-data/v3_cache/evr34v2/r4_A_f03449.jpg,normal,A,high,r4,A,3449,138.02,65,23,322,212,189,
+sj-data/v3_cache/evr34v2/r4_C_f03449.jpg,normal,C,high,r4,C,3449,138.02,104,37,517,339,302,
+sj-data/v3_cache/evr34v2/r4_E_f03499.jpg,normal,E,high,r4,E,3499,140.02,51,22,255,202,180,
+sj-data/v3_cache/evr34v2/r4_D_f03499.jpg,normal,D,high,r4,D,3499,140.02,42,19,207,175,156,
+sj-data/v3_cache/evr34v2/r4_B_f03499.jpg,normal,B,high,r4,B,3499,140.02,53,20,265,185,165,
+sj-data/v3_cache/evr34v2/r4_A_f03499.jpg,normal,A,high,r4,A,3499,140.02,64,23,320,211,188,
+sj-data/v3_cache/evr34v2/r4_C_f03499.jpg,normal,C,high,r4,C,3499,140.02,103,39,512,362,323,
+sj-data/v3_cache/evr34v2/r4_E_f03549.jpg,normal,E,high,r4,E,3549,142.02,51,22,255,203,181,
+sj-data/v3_cache/evr34v2/r4_D_f03549.jpg,normal,D,high,r4,D,3549,142.02,42,19,207,173,154,
+sj-data/v3_cache/evr34v2/r4_B_f03549.jpg,normal,B,high,r4,B,3549,142.02,53,20,264,185,165,
+sj-data/v3_cache/evr34v2/r4_A_f03549.jpg,normal,A,high,r4,A,3549,142.02,66,23,327,210,187,
+sj-data/v3_cache/evr34v2/r4_C_f03549.jpg,normal,C,high,r4,C,3549,142.02,99,45,495,414,369,
+sj-data/v3_cache/evr34v2/r4_E_f03599.jpg,normal,E,high,r4,E,3599,144.02,51,22,255,201,179,
+sj-data/v3_cache/evr34v2/r4_D_f03599.jpg,normal,D,high,r4,D,3599,144.02,42,19,208,174,155,
+sj-data/v3_cache/evr34v2/r4_A_f03599.jpg,normal,A,high,r4,A,3599,144.02,70,23,348,214,191,
+sj-data/v3_cache/evr34v2/r4_C_f03599.jpg,normal,C,high,r4,C,3599,144.02,105,41,522,378,337,
+sj-data/v3_cache/evr34v2/r4_E_f03648.jpg,normal,E,high,r4,E,3648,145.98,52,22,257,202,180,
+sj-data/v3_cache/evr34v2/r4_D_f03648.jpg,normal,D,high,r4,D,3648,145.98,42,20,208,183,163,
+sj-data/v3_cache/evr34v2/r4_A_f03648.jpg,normal,A,high,r4,A,3648,145.98,69,23,343,210,187,
+sj-data/v3_cache/evr34v2/r4_E_f03698.jpg,normal,E,high,r4,E,3698,147.98,51,22,255,201,179,
+sj-data/v3_cache/evr34v2/r4_D_f03698.jpg,normal,D,high,r4,D,3698,147.98,42,20,209,183,163,
+sj-data/v3_cache/evr34v2/r4_A_f03698.jpg,normal,A,high,r4,A,3698,147.98,69,23,342,210,187,
+sj-data/v3_cache/evr34v2/r4_C_f03698.jpg,normal,C,high,r4,C,3698,147.98,108,44,537,406,362,
+sj-data/v3_cache/evr34v2/r4_E_f03748.jpg,normal,E,high,r4,E,3748,149.98,52,22,257,201,179,
+sj-data/v3_cache/evr34v2/r4_A_f03748.jpg,normal,A,high,r4,A,3748,149.98,68,24,337,216,192,
+sj-data/v3_cache/evr34v2/r4_C_f03748.jpg,normal,C,high,r4,C,3748,149.98,104,43,518,400,357,
+sj-data/v3_cache/evr34v2/r4_E_f03798.jpg,normal,E,high,r4,E,3798,151.98,52,22,257,204,182,
+sj-data/v3_cache/evr34v2/r4_A_f03798.jpg,normal,A,high,r4,A,3798,151.98,66,23,329,208,185,
+sj-data/v3_cache/evr34v2/r4_E_f03848.jpg,normal,E,high,r4,E,3848,153.98,51,22,255,200,178,
+sj-data/v3_cache/evr34v2/r4_A_f03848.jpg,normal,A,high,r4,A,3848,153.98,67,23,333,209,186,
+sj-data/v3_cache/evr34v2/r4_E_f03898.jpg,normal,E,high,r4,E,3898,155.98,51,22,255,200,178,
+sj-data/v3_cache/evr34v2/r4_A_f03898.jpg,normal,A,high,r4,A,3898,155.98,67,23,334,211,188,
+sj-data/v3_cache/evr34v2/r4_C_f03898.jpg,normal,C,high,r4,C,3898,155.98,98,47,490,438,391,
+sj-data/v3_cache/evr34v2/r4_E_f03948.jpg,normal,E,high,r4,E,3948,157.99,51,22,255,202,180,
+sj-data/v3_cache/evr34v2/r4_A_f03948.jpg,normal,A,high,r4,A,3948,157.99,67,24,333,216,192,
+sj-data/v3_cache/evr34v2/r4_C_f03948.jpg,normal,C,high,r4,C,3948,157.99,99,47,492,434,387,
+sj-data/v3_cache/evr34v2/r4_E_f03998.jpg,normal,E,high,r4,E,3998,159.99,51,22,254,202,180,
+sj-data/v3_cache/evr34v2/r4_A_f03998.jpg,normal,A,high,r4,A,3998,159.99,68,24,339,219,195,
+sj-data/v3_cache/evr34v2/r4_C_f03998.jpg,normal,C,high,r4,C,3998,159.99,98,46,489,424,378,
+sj-data/v3_cache/evr34v2/r4_E_f04048.jpg,normal,E,high,r4,E,4048,161.99,51,22,255,201,179,
+sj-data/v3_cache/evr34v2/r4_A_f04048.jpg,normal,A,high,r4,A,4048,161.99,67,23,334,213,190,
+sj-data/v3_cache/evr34v2/r4_C_f04048.jpg,normal,C,high,r4,C,4048,161.99,98,46,488,424,378,
+sj-data/v3_cache/evr34v2/r4_E_f04098.jpg,normal,E,high,r4,E,4098,163.99,52,22,258,198,176,
+sj-data/v3_cache/evr34v2/r4_C_f04098.jpg,normal,C,high,r4,C,4098,163.99,90,54,450,504,450,
+sj-data/v3_cache/evr34v2/r4_E_f04148.jpg,normal,E,high,r4,E,4148,165.99,52,22,259,199,177,
+sj-data/v3_cache/evr34v2/r4_C_f04148.jpg,normal,C,high,r4,C,4148,165.99,90,46,448,426,380,
+sj-data/v3_cache/evr34v2/r4_E_f04198.jpg,normal,E,high,r4,E,4198,167.99,56,20,277,182,162,
+sj-data/v3_cache/evr34v2/r4_C_f04198.jpg,normal,C,high,r4,C,4198,167.99,91,47,455,438,391,
+sj-data/v3_cache/evr34v2/r4_C_f04223.jpg,under_desk,C,low,r4,C,4223,168.99,85,42,424,388,346,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f04248.jpg,normal,E,high,r4,E,4248,169.99,56,20,280,180,160,
+sj-data/v3_cache/evr34v2/r4_C_f04248.jpg,under_desk,C,low,r4,C,4248,169.99,80,42,400,385,343,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f04273.jpg,under_desk,C,low,r4,C,4273,170.99,81,41,402,382,341,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f04298.jpg,normal,E,high,r4,E,4298,171.99,57,19,282,177,158,
+sj-data/v3_cache/evr34v2/r4_D_f04298.jpg,normal,D,high,r4,D,4298,171.99,39,20,193,186,166,
+sj-data/v3_cache/evr34v2/r4_C_f04298.jpg,under_desk,C,low,r4,C,4298,171.99,80,41,400,378,337,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f04323.jpg,under_desk,B,low,r4,B,4323,172.99,49,21,245,194,173,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f04323.jpg,under_desk,C,low,r4,C,4323,172.99,81,41,402,377,336,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f04348.jpg,normal,E,high,r4,E,4348,173.99,57,20,283,180,160,
+sj-data/v3_cache/evr34v2/r4_D_f04348.jpg,normal,D,high,r4,D,4348,173.99,40,20,198,183,163,
+sj-data/v3_cache/evr34v2/r4_B_f04348.jpg,under_desk,B,low,r4,B,4348,173.99,50,21,248,194,173,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f04348.jpg,under_desk,C,low,r4,C,4348,173.99,79,41,394,378,337,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_B_f04373.jpg,under_desk,B,low,r4,B,4373,174.99,50,21,247,191,170,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f04373.jpg,under_desk,C,low,r4,C,4373,174.99,79,41,395,378,337,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_E_f04398.jpg,normal,E,high,r4,E,4398,175.99,57,20,282,179,159,
+sj-data/v3_cache/evr34v2/r4_D_f04398.jpg,normal,D,high,r4,D,4398,175.99,40,20,197,183,163,
+sj-data/v3_cache/evr34v2/r4_B_f04398.jpg,under_desk,B,low,r4,B,4398,175.99,51,22,253,202,180,책상 아래 손
+sj-data/v3_cache/evr34v2/r4_C_f04398.jpg,under_desk,C,low,r4,C,4398,175.99,79,41,394,377,336,책상 아래 손

@@ -1,0 +1,837 @@
+{
+ "selected": {
+  "smooth_s": 0.0,
+  "min_on_s": 0.5,
+  "min_off_s": 1.0
+ },
+ "selected_result": {
+  "frame": {
+   "macro_f1": 0.6153,
+   "macro_recall": 0.5827,
+   "accuracy": 0.8236,
+   "fpr": 0.0438,
+   "fnr": 0.4185,
+   "recall": {
+    "normal": 0.956,
+    "note": 0.366,
+    "passing": 0.972,
+    "looking_around": 0.125,
+    "phone_use": 0.494
+   },
+   "precision": {
+    "normal": 0.843,
+    "note": 0.357,
+    "passing": 0.921,
+    "looking_around": 1.0,
+    "phone_use": 0.953
+   },
+   "f1": {
+    "normal": 0.896,
+    "note": 0.361,
+    "passing": 0.946,
+    "looking_around": 0.222,
+    "phone_use": 0.651
+   },
+   "confusion_matrix": [
+    [
+     415,
+     15,
+     2,
+     0,
+     2
+    ],
+    [
+     26,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     35,
+     0,
+     0
+    ],
+    [
+     21,
+     0,
+     0,
+     3,
+     0
+    ],
+    [
+     30,
+     11,
+     1,
+     0,
+     41
+    ]
+   ]
+  },
+  "n_sequences": 36,
+  "segments": {
+   "n_actual": 23,
+   "detected": 15,
+   "detection_rate": 0.6522,
+   "n_predicted": 22,
+   "predicted_correct": 15,
+   "false_events": 7,
+   "precision": 0.6818,
+   "f1": 0.6667
+  },
+  "counts": {
+   "note": {
+    "actual": 4,
+    "predicted": 9,
+    "abs_error_sum": 5
+   },
+   "passing": {
+    "actual": 4,
+    "predicted": 5,
+    "abs_error_sum": 1
+   },
+   "looking_around": {
+    "actual": 7,
+    "predicted": 1,
+    "abs_error_sum": 6
+   },
+   "phone_use": {
+    "actual": 8,
+    "predicted": 7,
+    "abs_error_sum": 3
+   }
+  },
+  "flags": {
+   "note": {
+    "tp": 4,
+    "fn": 0,
+    "fp": 5,
+    "tn": 27
+   },
+   "passing": {
+    "tp": 4,
+    "fn": 0,
+    "fp": 1,
+    "tn": 31
+   },
+   "looking_around": {
+    "tp": 1,
+    "fn": 3,
+    "fp": 0,
+    "tn": 32
+   },
+   "phone_use": {
+    "tp": 6,
+    "fn": 2,
+    "fp": 1,
+    "tn": 27
+   }
+  }
+ },
+ "no_stabilization": {
+  "frame": {
+   "macro_f1": 0.6153,
+   "macro_recall": 0.5827,
+   "accuracy": 0.8236,
+   "fpr": 0.0438,
+   "fnr": 0.4185,
+   "recall": {
+    "normal": 0.956,
+    "note": 0.366,
+    "passing": 0.972,
+    "looking_around": 0.125,
+    "phone_use": 0.494
+   },
+   "precision": {
+    "normal": 0.843,
+    "note": 0.357,
+    "passing": 0.921,
+    "looking_around": 1.0,
+    "phone_use": 0.953
+   },
+   "f1": {
+    "normal": 0.896,
+    "note": 0.361,
+    "passing": 0.946,
+    "looking_around": 0.222,
+    "phone_use": 0.651
+   },
+   "confusion_matrix": [
+    [
+     415,
+     15,
+     2,
+     0,
+     2
+    ],
+    [
+     26,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     35,
+     0,
+     0
+    ],
+    [
+     21,
+     0,
+     0,
+     3,
+     0
+    ],
+    [
+     30,
+     11,
+     1,
+     0,
+     41
+    ]
+   ]
+  },
+  "n_sequences": 36,
+  "segments": {
+   "n_actual": 23,
+   "detected": 17,
+   "detection_rate": 0.7391,
+   "n_predicted": 50,
+   "predicted_correct": 25,
+   "false_events": 25,
+   "precision": 0.5,
+   "f1": 0.5965
+  },
+  "counts": {
+   "note": {
+    "actual": 4,
+    "predicted": 24,
+    "abs_error_sum": 20
+   },
+   "passing": {
+    "actual": 4,
+    "predicted": 6,
+    "abs_error_sum": 2
+   },
+   "looking_around": {
+    "actual": 7,
+    "predicted": 1,
+    "abs_error_sum": 6
+   },
+   "phone_use": {
+    "actual": 8,
+    "predicted": 19,
+    "abs_error_sum": 11
+   }
+  },
+  "flags": {
+   "note": {
+    "tp": 4,
+    "fn": 0,
+    "fp": 12,
+    "tn": 20
+   },
+   "passing": {
+    "tp": 4,
+    "fn": 0,
+    "fp": 2,
+    "tn": 30
+   },
+   "looking_around": {
+    "tp": 1,
+    "fn": 3,
+    "fp": 0,
+    "tn": 32
+   },
+   "phone_use": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 2,
+    "tn": 26
+   }
+  }
+ },
+ "grid": [
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 0.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5965,
+   "detection_rate": 0.7391,
+   "false_events": 25,
+   "count_err": 39,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 0.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5792,
+   "detection_rate": 0.7391,
+   "false_events": 22,
+   "count_err": 31,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 0.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5574,
+   "detection_rate": 0.7391,
+   "false_events": 21,
+   "count_err": 27,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 0.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.6593,
+   "detection_rate": 0.6522,
+   "false_events": 9,
+   "count_err": 20,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 0.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.6667,
+   "detection_rate": 0.6522,
+   "false_events": 7,
+   "count_err": 15,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 0.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.6667,
+   "detection_rate": 0.6522,
+   "false_events": 7,
+   "count_err": 15,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 1.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5755,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 19,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 1.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5946,
+   "detection_rate": 0.4783,
+   "false_events": 3,
+   "count_err": 15,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 1.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5946,
+   "detection_rate": 0.4783,
+   "false_events": 3,
+   "count_err": 15,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 1.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5634,
+   "detection_rate": 0.4348,
+   "false_events": 3,
+   "count_err": 18,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 1.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5556,
+   "detection_rate": 0.4348,
+   "false_events": 3,
+   "count_err": 16,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 0.0,
+   "min_on_s": 1.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5556,
+   "detection_rate": 0.4348,
+   "false_events": 3,
+   "count_err": 16,
+   "frame_f1": 0.6153,
+   "frame_fpr": 0.0438,
+   "frame_fnr": 0.4185
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 0.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.6216,
+   "detection_rate": 0.6522,
+   "false_events": 13,
+   "count_err": 25,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 0.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.625,
+   "detection_rate": 0.6522,
+   "false_events": 12,
+   "count_err": 23,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 0.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.6,
+   "detection_rate": 0.6522,
+   "false_events": 12,
+   "count_err": 20,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 0.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.624,
+   "detection_rate": 0.6087,
+   "false_events": 9,
+   "count_err": 20,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 0.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.6297,
+   "detection_rate": 0.6087,
+   "false_events": 8,
+   "count_err": 18,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 0.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.6222,
+   "detection_rate": 0.6087,
+   "false_events": 8,
+   "count_err": 17,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 1.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.563,
+   "detection_rate": 0.4783,
+   "false_events": 6,
+   "count_err": 20,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 1.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5702,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 18,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 1.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5641,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 17,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 1.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5744,
+   "detection_rate": 0.4348,
+   "false_events": 2,
+   "count_err": 16,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 1.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5714,
+   "detection_rate": 0.4348,
+   "false_events": 2,
+   "count_err": 15,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.0,
+   "min_on_s": 1.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5714,
+   "detection_rate": 0.4348,
+   "false_events": 2,
+   "count_err": 15,
+   "frame_f1": 0.5925,
+   "frame_fpr": 0.0461,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 0.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.621,
+   "detection_rate": 0.6522,
+   "false_events": 11,
+   "count_err": 20,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 0.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.6122,
+   "detection_rate": 0.6522,
+   "false_events": 11,
+   "count_err": 19,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 0.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.6122,
+   "detection_rate": 0.6522,
+   "false_events": 11,
+   "count_err": 19,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 0.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.6593,
+   "detection_rate": 0.6522,
+   "false_events": 8,
+   "count_err": 17,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 0.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.6522,
+   "detection_rate": 0.6522,
+   "false_events": 8,
+   "count_err": 16,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 0.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.6522,
+   "detection_rate": 0.6522,
+   "false_events": 8,
+   "count_err": 16,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 1.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5702,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 18,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 1.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5641,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 17,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 1.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5641,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 17,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 1.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5744,
+   "detection_rate": 0.4348,
+   "false_events": 2,
+   "count_err": 16,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 1.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5714,
+   "detection_rate": 0.4348,
+   "false_events": 2,
+   "count_err": 15,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 1.5,
+   "min_on_s": 1.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5714,
+   "detection_rate": 0.4348,
+   "false_events": 2,
+   "count_err": 15,
+   "frame_f1": 0.582,
+   "frame_fpr": 0.053,
+   "frame_fnr": 0.4565
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 0.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5957,
+   "detection_rate": 0.6087,
+   "false_events": 10,
+   "count_err": 19,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 0.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5957,
+   "detection_rate": 0.6087,
+   "false_events": 10,
+   "count_err": 19,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 0.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5957,
+   "detection_rate": 0.6087,
+   "false_events": 10,
+   "count_err": 19,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 0.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5909,
+   "detection_rate": 0.5652,
+   "false_events": 8,
+   "count_err": 18,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 0.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5909,
+   "detection_rate": 0.5652,
+   "false_events": 8,
+   "count_err": 18,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 0.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5909,
+   "detection_rate": 0.5652,
+   "false_events": 8,
+   "count_err": 18,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 1.0,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5641,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 17,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 1.0,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5641,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 17,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 1.0,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5641,
+   "detection_rate": 0.4783,
+   "false_events": 5,
+   "count_err": 17,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 1.5,
+   "min_off_s": 0.5,
+   "seg_f1": 0.5405,
+   "detection_rate": 0.4348,
+   "false_events": 4,
+   "count_err": 17,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 1.5,
+   "min_off_s": 1.0,
+   "seg_f1": 0.5405,
+   "detection_rate": 0.4348,
+   "false_events": 4,
+   "count_err": 17,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  },
+  {
+   "smooth_s": 2.0,
+   "min_on_s": 1.5,
+   "min_off_s": 1.5,
+   "seg_f1": 0.5405,
+   "detection_rate": 0.4348,
+   "false_events": 4,
+   "count_err": 17,
+   "frame_f1": 0.5381,
+   "frame_fpr": 0.0599,
+   "frame_fnr": 0.4891
+  }
+ ]
+}

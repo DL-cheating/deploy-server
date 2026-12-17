@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시험 응시자 행동 분류 — 성능 개선 실험(v3) 및 웹캠 검증 환경 보고서</title>
+<meta name="claude:search" content="시험 응시자 행동 이미지 분류 모델의 성능 개선 실험 보고서. 크롭 방식, 입력 해상도, 클래스 불균형, 앙상블, 연속 프레임 안정화 실험 결과와 독립 평가셋 평가, 최종 모델 선정 근거를 표와 막대 그래프로 정리한 한국어 문서.">
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --muted: #c9c9c9; --muted-hover: #8a8a8a;
+  --good: #006c10; --critical: #dc3c3d; --warning-bg: #fff6e5; --warning-ink: #6b4a00;
+  --chip: #f1f1f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --muted: #474747; --muted-hover: #8f8f8f;
+    --good: #53c556; --critical: #eb6263; --warning-bg: #2b2210; --warning-ink: #f2c66b;
+    --chip: #262626;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --muted: #474747; --muted-hover: #8f8f8f;
+  --good: #53c556; --critical: #eb6263; --warning-bg: #2b2210; --warning-ink: #f2c66b;
+  --chip: #262626;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15px; line-height: 1.6; }
+main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; font-weight: 650; }
+h2 { font-size: 19px; margin: 48px 0 6px; font-weight: 650; }
+h3 { font-size: 15px; margin: 0 0 4px; font-weight: 650; }
+p { margin: 6px 0; }
+.sub { color: var(--text-secondary); }
+.small { font-size: 13px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-top: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 13px; }
+.tile .value { font-size: 26px; font-weight: 600; line-height: 1.25; margin-top: 2px; }
+.tile .note { color: var(--text-secondary); font-size: 12.5px; }
+.banner { display: flex; gap: 12px; align-items: flex-start; background: var(--warning-bg); color: var(--warning-ink);
+  border-radius: 12px; padding: 14px 16px; margin-top: 16px; border: 1px solid var(--border); }
+.banner .icon { flex: none; width: 22px; height: 22px; }
+.banner strong { color: inherit; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
+th:first-child, td:first-child { text-align: left; }
+td.txt, th.txt { text-align: left; white-space: normal; }
+#overall td { white-space: nowrap; }
+#overall th { white-space: normal; vertical-align: bottom; line-height: 1.3; }
+#overall { font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.seg { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.seg[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.seg:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 2px 0 6px; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .line { width: 18px; height: 2px; border-radius: 2px; display: inline-block; }
+svg text { font-family: inherit; }
+.heatgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.heat td { text-align: center; padding: 6px 4px; border-bottom: 2px solid var(--surface-1); border-right: 2px solid var(--surface-1); font-size: 12.5px; }
+.heat td:first-child { text-align: left; border-right: none; color: var(--text-primary); background: transparent !important; padding-right: 8px; }
+.heat th { text-align: center; }
+.heat th:first-child { text-align: left; }
+.scale { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.scale .bar { flex: 1; height: 8px; border-radius: 4px; }
+.grade { display: inline-block; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--text-primary); }
+.grade .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+details { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+summary .sub { font-weight: 400; }
+.tooltip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); opacity: 0; transition: opacity .08s; max-width: 280px; }
+.tooltip .row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tooltip .row.hl { font-weight: 650; }
+.tooltip .sw { display: inline-block; width: 10px; height: 2px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } .heatgrid, .two { grid-template-columns: 1fr; } }
+</style>
+<style>
+.kv td { white-space: normal; text-align: left; vertical-align: top; }
+.kv td:first-child { width: 92px; color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+.kv2 td, .kv2 th { white-space: normal; text-align: left; }
+tr.final td { font-weight: 650; }
+tr.base td { color: var(--text-secondary); }
+.legend .box { width: 12px; height: 10px; border-radius: 2px; display: inline-block; }
+.hov { cursor: default; }
+pre { background: var(--chip); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<h1>이미지 분류 모델 성능 개선 실험(v3) 및 실시간 웹캠 검증 환경</h1>
+<p class="sub">이미지 기반 시험 응시자 행동 분류 · ConvNeXt-T(c.) · ViT-S(v.) · 5개 행동(정상·쪽지·건네기·두리번·휴대폰) · 작성일 2026-12-14</p>
+
+<div class="tiles"><div class="tile"><div class="label">미탐률 (독립 평가셋, 확실 라벨)</div><div class="value">0.849 → 0.747</div><div class="note">기존 최종 → 새 최종 · 낮을수록 좋음</div></div><div class="tile"><div class="label">정상 오탐률 (독립 평가셋)</div><div class="value">0.077 → 0.108</div><div class="note">미탐이 줄어든 대신 소폭 상승</div></div><div class="tile"><div class="label">Macro-F1 (독립 평가셋, 5개 행동)</div><div class="value">0.250 → 0.300</div><div class="note">여전히 낮은 수준</div></div><div class="tile"><div class="label">Macro-F1 (선정용 검증셋)</div><div class="value">0.609 → 0.765</div><div class="note">학습과 같은 교실 · 4명 271장</div></div></div>
+
+<div class="banner" role="note">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2zm0 6 1 0 .4 7h-2.8L11 8h1zm0 9.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg>
+<div><strong>결론 — 검증셋에서는 뚜렷이 좋아졌지만, 독립 평가셋의 높은 미탐률은 해결되지 않았습니다.</strong>
+새 최종 모델(c. 384 + v. 384 클래스별 가중 앙상블)은 독립 평가셋에서 미탐률을 0.849 → 0.747, 두리번 재현율을 0.17 → 0.45 로 개선했습니다.
+그러나 쪽지 재현율은 0.00, 휴대폰은 0.14 로 여전히 대부분 놓치며, 건네기는 0.50 → 0.00 로 내려갔습니다(확실 라벨이 2장뿐이라 의미를 두기 어렵습니다).
+학습 방식(크롭·해상도·손실·앙상블)을 바꾸는 것으로는 새 인물·새 카메라 각도에 대한 일반화 문제를 풀지 못했습니다. 모델 출력은 부정행위 판정이 아니라 '관찰된 의심 행동'입니다.</div>
+</div>
+
+<h2>1. 최종 모델과 선정 근거</h2>
+<div class="card">
+<h3>새 최종 모델 <span class="kbd">final_v3</span></h3>
+<ul>
+<li><b>구성</b>: ConvNeXt-T 384 (<span class="kbd">E02b_c_384</span>) + ViT-S 384 (<span class="kbd">E02b_v_384</span>), 클래스별 가중 Soft Voting.
+c. 가중치 = 정상 0.52 · 쪽지 0.65 · 건네기 0.50 · 두리번 0.42 · 휴대폰 1.00 (나머지는 v.).</li>
+<li><b>판정</b>: argmax (normal bias 0, 클래스별 임계값 미사용). <b>연속 프레임</b>: 이동평균 0.0초 · 시작 확정 0.5초 · 종료 확정 1.0초.</li>
+<li><b>선정 시점</b>: 2026-12-14 07:03:00 에 <span class="kbd">models/v3/SELECTION.json</span> 으로 고정. 독립 평가셋은 그 뒤에 한 번 평가했고 결과를 보고 바꾸지 않았습니다.</li>
+</ul>
+<h3 style="margin-top:14px">선정 근거 (모두 선정용 검증셋 기준)</h3>
+<ul>
+<li>c.·v. 각각에서 기준선 두 seed의 최댓값을 넘은 변형은 <b>384 입력</b>뿐이었습니다 (c. 0.678 → 0.714, v. 0.402 → 0.556).</li>
+<li>조합·12 epoch 모델은 6 epoch 단일 변형보다 낮아(c. 0.645, v. 0.502), 사전 규칙대로 6 epoch 384 모델을 각 계열의 최종으로 정했습니다.</li>
+<li>클래스별 가중 앙상블의 교차 적합 Macro-F1은 0.765 로 단독 최고(0.714)보다 0.02 이상 높아 채택했습니다. 정상 오탐률 0.214, 미탐률 0.093.</li>
+<li>클래스별 임계값은 교차 적합에서 argmax보다 낮아(0.750 대 0.765) 쓰지 않았습니다.</li>
+</ul>
+<p class="small sub">비용: 앙상블은 384 입력 두 모델을 모두 돌리므로 이미지당 분류 시간이 c. 224 단독(12 ms)의 약 4.4배(54 ms, M1 Pro MPS, 배치 추론 기준)입니다.</p>
+</div>
+
+<h2>2. 평가 조건</h2>
+<div class="two">
+<div class="card"><h3>데이터 사용 구분</h3>
+<ul class="small">
+<li><b>학습</b>: 기존 train + 신규 교실 P12·P78 (기존과 동일).</li>
+<li><b>선정용 검증셋</b>: 신규 교실 P34 + P56 (4명 · 271장). P34는 epoch 선정, 둘을 합쳐 설정·앙상블 가중치 선정. P56은 기존에 test로 한 번 쓴 세트를 검증으로 전환했습니다.</li>
+<li><b>연속 프레임</b>: P34·P56 영상의 0.5초 간격 크롭 728장.</li>
+<li><b>다른 교실(외부) 이진 데이터</b> 3,000 박스: 일반화 하한 조건으로만 사용.</li>
+<li><b>독립 평가셋</b>: 새 인물 5명 · 3,045장. 학습·가중치 선정·임계값에 쓰지 않았습니다.</li>
+<li>같은 인물·같은 영상의 프레임은 한 세트에만 들어갑니다 (짝 단위 분할).</li>
+</ul></div>
+<div class="card"><h3>비교 방식 (결과를 보기 전에 PROTOCOL.md 에 기록)</h3>
+<ul class="small">
+<li>기준 조건 = 기존 최종 모델의 학습 조건에서 epoch만 12 → 6. 기준선은 seed 2개.</li>
+<li>실험마다 한 변수만 변경. 기준선 두 seed의 최댓값을 넘고, 다른 교실 AUROC·기존 데이터 F1이 0.02 넘게 떨어지지 않아야 채택.</li>
+<li>앙상블은 단독 최고보다 0.02 이상 높을 때만 채택.</li>
+<li><b>주의</b>: 같은 조건에서 seed만 바꿔도 Macro-F1이 c. 0.077, v. 0.050 차이 납니다. 검증 인원이 4명뿐이라 이보다 작은 차이는 구분할 수 없습니다.</li>
+</ul></div>
+</div>
+
+<h2>3. 실험별 결과 (선정용 검증셋)</h2>
+<div class="two">
+<div class="card"><h3>ConvNeXt-T — 실험별 Macro-F1</h3><p class="small sub">회색 띠 = 기준선 두 seed 범위. 파란 막대 = 채택.</p><svg viewBox="0 0 720 372" role="img" aria-label="ConvNeXt-T 실험별 Macro-F1" style="width:100%;height:auto;display:block"><line x1="190.0" y1="6" x2="190.0" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="190.0" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.0</text><line x1="307.5" y1="6" x2="307.5" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="307.5" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.2</text><line x1="425.0" y1="6" x2="425.0" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="425.0" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.4</text><line x1="542.5" y1="6" x2="542.5" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="542.5" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.6</text><line x1="660.0" y1="6" x2="660.0" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="660.0" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.8</text><rect x="543.3" y="6" width="45.1" height="340" fill="var(--muted)" opacity="0.45"/><g class="hov" data-tip="기존 최종 (N16): Macro-F1 0.609"><rect x="0" y="8" width="720" height="24" fill="transparent"/><text x="182" y="23" text-anchor="end" font-size="12.5" fill="var(--text-primary)">기존 최종 (N16)</text><path d="M190.0,11 h353.9 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-353.9 z" fill="var(--muted-hover)"/><text x="553.9" y="23" font-size="12" fill="var(--text-primary)">0.609</text></g><g class="hov" data-tip="기준선 seed 42: Macro-F1 0.678"><rect x="0" y="34" width="720" height="24" fill="transparent"/><text x="182" y="49" text-anchor="end" font-size="12.5" fill="var(--text-primary)">기준선 seed 42</text><path d="M190.0,37 h394.3 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-394.3 z" fill="var(--muted-hover)"/><text x="594.3" y="49" font-size="12" fill="var(--text-primary)">0.678</text></g><g class="hov" data-tip="기준선 seed 7: Macro-F1 0.601"><rect x="0" y="60" width="720" height="24" fill="transparent"/><text x="182" y="75" text-anchor="end" font-size="12.5" fill="var(--text-primary)">기준선 seed 7</text><path d="M190.0,63 h349.3 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-349.3 z" fill="var(--muted-hover)"/><text x="549.3" y="75" font-size="12" fill="var(--text-primary)">0.601</text></g><g class="hov" data-tip="상체 크롭: Macro-F1 0.391"><rect x="0" y="86" width="720" height="24" fill="transparent"/><text x="182" y="101" text-anchor="end" font-size="12.5" fill="var(--text-primary)">상체 크롭</text><path d="M190.0,89 h225.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-225.7 z" fill="var(--muted-hover)"/><text x="425.7" y="101" font-size="12" fill="var(--text-primary)">0.391</text></g><g class="hov" data-tip="손·책상 크롭: Macro-F1 0.558"><rect x="0" y="112" width="720" height="24" fill="transparent"/><text x="182" y="127" text-anchor="end" font-size="12.5" fill="var(--text-primary)">손·책상 크롭</text><path d="M190.0,115 h323.9 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-323.9 z" fill="var(--muted-hover)"/><text x="523.9" y="127" font-size="12" fill="var(--text-primary)">0.558</text></g><g class="hov" data-tip="전체+손 2-스트림: Macro-F1 0.520"><rect x="0" y="138" width="720" height="24" fill="transparent"/><text x="182" y="153" text-anchor="end" font-size="12.5" fill="var(--text-primary)">전체+손 2-스트림</text><path d="M190.0,141 h301.3 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-301.3 z" fill="var(--muted-hover)"/><text x="501.3" y="153" font-size="12" fill="var(--text-primary)">0.520</text></g><g class="hov" data-tip="클래스 가중치: Macro-F1 0.665"><rect x="0" y="164" width="720" height="24" fill="transparent"/><text x="182" y="179" text-anchor="end" font-size="12.5" fill="var(--text-primary)">클래스 가중치</text><path d="M190.0,167 h386.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-386.7 z" fill="var(--muted-hover)"/><text x="586.7" y="179" font-size="12" fill="var(--text-primary)">0.665</text></g><g class="hov" data-tip="Weighted Sampling: Macro-F1 0.592"><rect x="0" y="190" width="720" height="24" fill="transparent"/><text x="182" y="205" text-anchor="end" font-size="12.5" fill="var(--text-primary)">Weighted Sampling</text><path d="M190.0,193 h343.6 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-343.6 z" fill="var(--muted-hover)"/><text x="543.6" y="205" font-size="12" fill="var(--text-primary)">0.592</text></g><g class="hov" data-tip="Focal Loss: Macro-F1 0.634"><rect x="0" y="216" width="720" height="24" fill="transparent"/><text x="182" y="231" text-anchor="end" font-size="12.5" fill="var(--text-primary)">Focal Loss</text><path d="M190.0,219 h368.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-368.7 z" fill="var(--muted-hover)"/><text x="568.7" y="231" font-size="12" fill="var(--text-primary)">0.634</text></g><g class="hov" data-tip="384 단순 확대: Macro-F1 0.691"><rect x="0" y="242" width="720" height="24" fill="transparent"/><text x="182" y="257" text-anchor="end" font-size="12.5" fill="var(--text-primary)">384 단순 확대</text><path d="M190.0,245 h402.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-402.1 z" fill="var(--muted-hover)"/><text x="602.1" y="257" font-size="12" fill="var(--text-primary)">0.691</text></g><g class="hov" data-tip="384 원본 해상도: Macro-F1 0.714"><rect x="0" y="268" width="720" height="24" fill="transparent"/><text x="182" y="283" text-anchor="end" font-size="12.5" fill="var(--text-primary)">384 원본 해상도</text><path d="M190.0,271 h415.6 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-415.6 z" fill="var(--series-1)"/><text x="615.6" y="283" font-size="12" fill="var(--text-primary)">0.714</text></g><g class="hov" data-tip="448: Macro-F1 0.474"><rect x="0" y="294" width="720" height="24" fill="transparent"/><text x="182" y="309" text-anchor="end" font-size="12.5" fill="var(--text-primary)">448</text><path d="M190.0,297 h274.2 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-274.2 z" fill="var(--muted-hover)"/><text x="474.2" y="309" font-size="12" fill="var(--text-primary)">0.474</text></g><g class="hov" data-tip="384 · 12 epoch: Macro-F1 0.645"><rect x="0" y="320" width="720" height="24" fill="transparent"/><text x="182" y="335" text-anchor="end" font-size="12.5" fill="var(--text-primary)">384 · 12 epoch</text><path d="M190.0,323 h375.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-375.1 z" fill="var(--muted-hover)"/><text x="575.1" y="335" font-size="12" fill="var(--text-primary)">0.645</text></g></svg></div>
+<div class="card"><h3>ViT-S — 실험별 Macro-F1</h3><p class="small sub">회색 띠 = 기준선 두 seed 범위. 파란 막대 = 채택.</p><svg viewBox="0 0 720 372" role="img" aria-label="ViT-S 실험별 Macro-F1" style="width:100%;height:auto;display:block"><line x1="190.0" y1="6" x2="190.0" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="190.0" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.0</text><line x1="307.5" y1="6" x2="307.5" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="307.5" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.2</text><line x1="425.0" y1="6" x2="425.0" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="425.0" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.4</text><line x1="542.5" y1="6" x2="542.5" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="542.5" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.6</text><line x1="660.0" y1="6" x2="660.0" y2="346" stroke="var(--grid)" stroke-width="1"/><text x="660.0" y="362" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0.8</text><rect x="396.8" y="6" width="29.6" height="340" fill="var(--muted)" opacity="0.45"/><g class="hov" data-tip="기존 v. (N18): Macro-F1 0.416"><rect x="0" y="8" width="720" height="24" fill="transparent"/><text x="182" y="23" text-anchor="end" font-size="12.5" fill="var(--text-primary)">기존 v. (N18)</text><path d="M190.0,11 h240.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-240.5 z" fill="var(--muted-hover)"/><text x="440.5" y="23" font-size="12" fill="var(--text-primary)">0.416</text></g><g class="hov" data-tip="기준선 seed 42: Macro-F1 0.402"><rect x="0" y="34" width="720" height="24" fill="transparent"/><text x="182" y="49" text-anchor="end" font-size="12.5" fill="var(--text-primary)">기준선 seed 42</text><path d="M190.0,37 h232.4 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-232.4 z" fill="var(--muted-hover)"/><text x="432.4" y="49" font-size="12" fill="var(--text-primary)">0.402</text></g><g class="hov" data-tip="기준선 seed 7: Macro-F1 0.352"><rect x="0" y="60" width="720" height="24" fill="transparent"/><text x="182" y="75" text-anchor="end" font-size="12.5" fill="var(--text-primary)">기준선 seed 7</text><path d="M190.0,63 h202.8 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-202.8 z" fill="var(--muted-hover)"/><text x="402.8" y="75" font-size="12" fill="var(--text-primary)">0.352</text></g><g class="hov" data-tip="상체 크롭: Macro-F1 0.368"><rect x="0" y="86" width="720" height="24" fill="transparent"/><text x="182" y="101" text-anchor="end" font-size="12.5" fill="var(--text-primary)">상체 크롭</text><path d="M190.0,89 h212.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-212.0 z" fill="var(--muted-hover)"/><text x="412.0" y="101" font-size="12" fill="var(--text-primary)">0.368</text></g><g class="hov" data-tip="손·책상 크롭: Macro-F1 0.375"><rect x="0" y="112" width="720" height="24" fill="transparent"/><text x="182" y="127" text-anchor="end" font-size="12.5" fill="var(--text-primary)">손·책상 크롭</text><path d="M190.0,115 h216.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-216.5 z" fill="var(--muted-hover)"/><text x="416.5" y="127" font-size="12" fill="var(--text-primary)">0.375</text></g><g class="hov" data-tip="전체+손 2-스트림: Macro-F1 0.450"><rect x="0" y="138" width="720" height="24" fill="transparent"/><text x="182" y="153" text-anchor="end" font-size="12.5" fill="var(--text-primary)">전체+손 2-스트림</text><path d="M190.0,141 h260.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-260.1 z" fill="var(--muted-hover)"/><text x="460.1" y="153" font-size="12" fill="var(--text-primary)">0.450</text></g><g class="hov" data-tip="클래스 가중치: Macro-F1 0.293"><rect x="0" y="164" width="720" height="24" fill="transparent"/><text x="182" y="179" text-anchor="end" font-size="12.5" fill="var(--text-primary)">클래스 가중치</text><path d="M190.0,167 h168.4 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-168.4 z" fill="var(--muted-hover)"/><text x="368.4" y="179" font-size="12" fill="var(--text-primary)">0.293</text></g><g class="hov" data-tip="Weighted Sampling: Macro-F1 0.383"><rect x="0" y="190" width="720" height="24" fill="transparent"/><text x="182" y="205" text-anchor="end" font-size="12.5" fill="var(--text-primary)">Weighted Sampling</text><path d="M190.0,193 h221.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-221.1 z" fill="var(--muted-hover)"/><text x="421.1" y="205" font-size="12" fill="var(--text-primary)">0.383</text></g><g class="hov" data-tip="Focal Loss: Macro-F1 0.359"><rect x="0" y="216" width="720" height="24" fill="transparent"/><text x="182" y="231" text-anchor="end" font-size="12.5" fill="var(--text-primary)">Focal Loss</text><path d="M190.0,219 h207.2 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-207.2 z" fill="var(--muted-hover)"/><text x="407.2" y="231" font-size="12" fill="var(--text-primary)">0.359</text></g><g class="hov" data-tip="384 단순 확대: Macro-F1 0.485"><rect x="0" y="242" width="720" height="24" fill="transparent"/><text x="182" y="257" text-anchor="end" font-size="12.5" fill="var(--text-primary)">384 단순 확대</text><path d="M190.0,245 h281.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-281.0 z" fill="var(--muted-hover)"/><text x="481.0" y="257" font-size="12" fill="var(--text-primary)">0.485</text></g><g class="hov" data-tip="384 원본 해상도: Macro-F1 0.556"><rect x="0" y="268" width="720" height="24" fill="transparent"/><text x="182" y="283" text-anchor="end" font-size="12.5" fill="var(--text-primary)">384 원본 해상도</text><path d="M190.0,271 h322.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-322.7 z" fill="var(--series-1)"/><text x="522.7" y="283" font-size="12" fill="var(--text-primary)">0.556</text></g><g class="hov" data-tip="448: Macro-F1 0.488"><rect x="0" y="294" width="720" height="24" fill="transparent"/><text x="182" y="309" text-anchor="end" font-size="12.5" fill="var(--text-primary)">448</text><path d="M190.0,297 h282.6 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-282.6 z" fill="var(--muted-hover)"/><text x="482.6" y="309" font-size="12" fill="var(--text-primary)">0.488</text></g><g class="hov" data-tip="2-스트림+384 · 12 epoch: Macro-F1 0.502"><rect x="0" y="320" width="720" height="24" fill="transparent"/><text x="182" y="335" text-anchor="end" font-size="12.5" fill="var(--text-primary)">2-스트림+384 · 12 epoch</text><path d="M190.0,323 h290.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-290.7 z" fill="var(--muted-hover)"/><text x="490.7" y="335" font-size="12" fill="var(--text-primary)">0.502</text></g></svg></div>
+</div>
+
+<div class="card"><h3>EXP 01 · 입력 크롭 방식</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">사람 전체 크롭이 세부 행동(손·책상 위 물체)을 놓치는지 확인.</td></tr><tr><td>변경 사항</td><td class="txt">사람 전체(기준) / 상체만 / 손·책상 영역 / 전체+손 2-스트림(백본 공유). 나머지 조건 동일.</td></tr><tr><td>결과</td><td class="txt">c.: 상체 0.391, 손·책상 0.558, 2-스트림 0.520 — 모두 기준선(0.601~0.678) 미만. v.: 2-스트림만 0.450 로 기준선을 넘었으나 미탐률 0.67.</td></tr><tr><td>개선 효과</td><td class="txt">없음. 사람 전체 크롭 유지.</td></tr><tr><td>한계</td><td class="txt">손·책상 크롭은 다른 교실 AUROC가 가장 높아(c. 0.751) 세부 영역 정보 자체는 유효해 보이나, 고정 비율로 자른 영역이 자세에 따라 손을 벗어납니다. 손 위치 검출 없이는 한계가 있습니다.</td></tr></tbody></table></div><div class="tablewrap"><table class=""><thead><tr><th>실험</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th><th>다른 교실 AUROC</th><th>기존 데이터 F1</th></tr></thead><tbody><tr class="base"><td>c. 기준선 seed 42</td><td>0.678</td><td>0.290</td><td>0.114</td><td>0.64</td><td>0.92</td><td>0.73</td><td>0.60</td><td>0.671</td><td>0.912</td></tr><tr class="base"><td>c. 기준선 seed 7</td><td>0.601</td><td>0.328</td><td>0.171</td><td>0.56</td><td>0.89</td><td>0.50</td><td>0.44</td><td>0.693</td><td>0.902</td></tr><tr><td>c. 상체</td><td>0.391</td><td>0.366</td><td>0.350</td><td>0.44</td><td>0.61</td><td>0.00</td><td>0.37</td><td>0.629</td><td>0.901</td></tr><tr><td>c. 손·책상</td><td>0.558</td><td>0.214</td><td>0.279</td><td>0.52</td><td>0.97</td><td>0.14</td><td>0.40</td><td>0.751</td><td>0.902</td></tr><tr><td>c. 전체+손 2-스트림</td><td>0.520</td><td>0.664</td><td>0.121</td><td>0.64</td><td>0.86</td><td>0.50</td><td>0.44</td><td>0.709</td><td>0.916</td></tr><tr class="base"><td>v. 기준선 seed 42</td><td>0.402</td><td>0.450</td><td>0.314</td><td>0.56</td><td>0.50</td><td>0.68</td><td>0.00</td><td>0.793</td><td>0.894</td></tr><tr class="base"><td>v. 기준선 seed 7</td><td>0.352</td><td>0.611</td><td>0.407</td><td>0.20</td><td>0.67</td><td>0.46</td><td>0.04</td><td>0.749</td><td>0.895</td></tr><tr><td>v. 상체</td><td>0.368</td><td>0.634</td><td>0.314</td><td>0.60</td><td>0.61</td><td>0.50</td><td>0.00</td><td>0.714</td><td>0.862</td></tr><tr><td>v. 손·책상</td><td>0.375</td><td>0.641</td><td>0.271</td><td>0.84</td><td>0.61</td><td>0.27</td><td>0.02</td><td>0.805</td><td>0.902</td></tr><tr><td>v. 전체+손 2-스트림</td><td>0.450</td><td>0.061</td><td>0.671</td><td>0.04</td><td>0.83</td><td>0.55</td><td>0.00</td><td>0.827</td><td>0.910</td></tr></tbody></table></div></div>
+
+<div class="card"><h3>EXP 02 · 입력 해상도</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">작은 물체(쪽지·휴대폰)가 224 입력에서 뭉개지는지, 이득이 실제 화소 정보에서 오는지 확인.</td></tr><tr><td>변경 사항</td><td class="txt">224(기준) / 384 / 448. 대조군 '384 단순 확대' = 크롭을 224 수준으로 줄였다가 384로 확대.</td></tr><tr><td>결과</td><td class="txt">384: c. 0.714, v. 0.556 로 두 모델 모두 기준선 초과. 단순 확대: c. 0.691, v. 0.485. 448: c. 0.474, v. 0.488.</td></tr><tr><td>개선 효과</td><td class="txt">384 채택. v.는 원본 해상도가 단순 확대보다 0.071 높아 화소 정보의 기여가 보이고, c.는 그 차이가 0.023 로 seed 편차보다 작습니다.</td></tr><tr><td>한계</td><td class="txt">448은 오히려 하락(배치 8로 줄인 영향 가능). 독립 평가셋의 사람 크롭은 대부분 200~540px라 384 입력이 사실상 확대이고, 추론 시간은 c. 기준 약 2.4배입니다.</td></tr></tbody></table></div><div class="tablewrap"><table class=""><thead><tr><th>실험</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th><th>다른 교실 AUROC</th><th>기존 데이터 F1</th></tr></thead><tbody><tr class="base"><td>c. 224 기준선 seed 42</td><td>0.678</td><td>0.290</td><td>0.114</td><td>0.64</td><td>0.92</td><td>0.73</td><td>0.60</td><td>0.671</td><td>0.912</td></tr><tr><td>c. 384 단순 확대</td><td>0.691</td><td>0.252</td><td>0.229</td><td>0.40</td><td>1.00</td><td>0.91</td><td>0.58</td><td>0.704</td><td>0.867</td></tr><tr class="final"><td>c. 384 원본 해상도</td><td>0.714</td><td>0.282</td><td>0.114</td><td>0.88</td><td>0.86</td><td>0.59</td><td>0.68</td><td>0.673</td><td>0.906</td></tr><tr><td>c. 448</td><td>0.474</td><td>0.328</td><td>0.243</td><td>0.76</td><td>0.56</td><td>0.09</td><td>0.37</td><td>0.690</td><td>0.880</td></tr><tr class="base"><td>v. 224 기준선 seed 42</td><td>0.402</td><td>0.450</td><td>0.314</td><td>0.56</td><td>0.50</td><td>0.68</td><td>0.00</td><td>0.793</td><td>0.894</td></tr><tr><td>v. 384 단순 확대</td><td>0.485</td><td>0.298</td><td>0.329</td><td>0.44</td><td>0.83</td><td>0.59</td><td>0.02</td><td>0.809</td><td>0.878</td></tr><tr class="final"><td>v. 384 원본 해상도</td><td>0.556</td><td>0.183</td><td>0.414</td><td>0.40</td><td>0.94</td><td>0.86</td><td>0.00</td><td>0.789</td><td>0.913</td></tr><tr><td>v. 448</td><td>0.488</td><td>0.191</td><td>0.429</td><td>0.32</td><td>0.83</td><td>0.77</td><td>0.00</td><td>0.709</td><td>0.869</td></tr></tbody></table></div></div>
+
+<div class="card"><h3>EXP 03 · 클래스 불균형과 판정 기준</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">정상 오탐률만 낮추지 않고 미탐률과 행동별 재현율을 함께 개선.</td></tr><tr><td>변경 사항</td><td class="txt">학습: 클래스 손실 가중치 / Weighted Sampling / Focal Loss. 판정: normal bias 적용·미적용, 클래스별 임계값(정상 오탐률 ≤ 0.15 조건).</td></tr><tr><td>결과</td><td class="txt">학습 변형은 c.·v. 모두 기준선 미만 (c. 클래스 가중치 0.665, Sampling 0.592, Focal 0.634). 클래스별 임계값은 한 쌍에서 정한 값을 다른 쌍에 적용하면 argmax보다 낮음 (c. 384: 0.709 대 0.714).</td></tr><tr><td>개선 효과</td><td class="txt">없음. normal bias는 오탐과 미탐을 맞바꿀 뿐 Macro-F1을 올리지 못해 b=0으로 두었습니다 (기존 최종은 b=1.3). 클래스 가중치는 오탐률을 0.29 → 0.20 로 낮추나 미탐률이 0.11 → 0.18 로 오릅니다.</td></tr><tr><td>한계</td><td class="txt">임계값이 사람마다 달라 2명씩의 검증으로는 안정적으로 정할 수 없습니다. 웹캠 앱에서는 임계값을 직접 조정해 볼 수 있습니다.</td></tr></tbody></table></div><p class='small sub' style='margin-top:10px'>c. 384의 normal bias 곡선 (선정용 검증셋)</p><div class="tablewrap"><table class=""><thead><tr><th>normal bias b</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률</th></tr></thead><tbody><tr><td>-1.0</td><td>0.705</td><td>0.412</td><td>0.064</td></tr><tr><td>-0.5</td><td>0.705</td><td>0.359</td><td>0.086</td></tr><tr><td>+0.0</td><td>0.714</td><td>0.282</td><td>0.114</td></tr><tr><td>+0.5</td><td>0.722</td><td>0.237</td><td>0.129</td></tr><tr><td>+1.0</td><td>0.693</td><td>0.214</td><td>0.171</td></tr><tr><td>+1.3</td><td>0.664</td><td>0.199</td><td>0.221</td></tr><tr><td>+2.0</td><td>0.650</td><td>0.145</td><td>0.271</td></tr></tbody></table></div></div>
+
+<div class="card"><h3>EXP 04 · 개별 모델 개선 (c.·v.)</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">채택된 조건을 묶어 c.·v. 각각의 최종 모델을 학습 (같은 분할·같은 기준).</td></tr><tr><td>변경 사항</td><td class="txt">c.: 384 · 12 epoch. v.: 2-스트림 + 384 · 12 epoch.</td></tr><tr><td>결과</td><td class="txt">c. 0.645 (오탐률 0.55, 미탐률 0.04), v. 0.502 — 둘 다 6 epoch 384 단일 모델보다 낮음.</td></tr><tr><td>개선 효과</td><td class="txt">조합의 추가 이득 없음. 학습 전에 적어 둔 규칙대로 6 epoch 384 모델을 c.·v. 최종으로 사용.</td></tr><tr><td>한계</td><td class="txt">12 epoch c.는 미탐이 거의 없지만 정상의 절반 이상을 경고로 판정합니다. epoch마다 검증 점수가 크게 출렁여(0.42~0.72) 체크포인트 선정 자체가 불안정합니다.</td></tr></tbody></table></div><div class="tablewrap"><table class=""><thead><tr><th>실험</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th><th>다른 교실 AUROC</th><th>기존 데이터 F1</th></tr></thead><tbody><tr class="base"><td>기존 c. (N16, 224 · 12 epoch)</td><td>0.609</td><td>0.290</td><td>0.264</td><td>0.44</td><td>0.94</td><td>0.50</td><td>0.42</td><td>0.632</td><td>0.890</td></tr><tr class="final"><td>c. 384 · 6 epoch</td><td>0.714</td><td>0.282</td><td>0.114</td><td>0.88</td><td>0.86</td><td>0.59</td><td>0.68</td><td>0.673</td><td>0.906</td></tr><tr><td>c. 384 · 12 epoch</td><td>0.645</td><td>0.550</td><td>0.043</td><td>0.96</td><td>0.72</td><td>0.82</td><td>0.65</td><td>0.706</td><td>0.904</td></tr><tr class="base"><td>기존 v. (N18)</td><td>0.416</td><td>0.626</td><td>0.193</td><td>0.60</td><td>0.53</td><td>0.86</td><td>0.12</td><td>0.779</td><td>0.905</td></tr><tr class="final"><td>v. 384 · 6 epoch</td><td>0.556</td><td>0.183</td><td>0.414</td><td>0.40</td><td>0.94</td><td>0.86</td><td>0.00</td><td>0.789</td><td>0.913</td></tr><tr><td>v. 2-스트림+384 · 12 epoch</td><td>0.502</td><td>0.336</td><td>0.343</td><td>0.48</td><td>0.64</td><td>0.95</td><td>0.02</td><td>0.819</td><td>0.906</td></tr></tbody></table></div></div>
+
+<div class="card"><h3>EXP 05 · 앙상블</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">c.와 v.의 강점이 다른 행동에서 서로 보완되는지 확인.</td></tr><tr><td>변경 사항</td><td class="txt">Soft Voting / 가중 Soft Voting / 검증 기반 클래스별 가중치(행동별 F1 비율). 가중치는 한 쌍에서 정해 다른 쌍에 적용(교차 적합)한 점수로 평가.</td></tr><tr><td>결과</td><td class="txt">384 모델: 단독 c. 0.714 · v. 0.556 → Soft Voting 0.692, 가중 0.743, 클래스별 0.765. 기존 모델(N16+N18)에서는 클래스별 0.605 로 단독(0.609)과 차이 없음.</td></tr><tr><td>개선 효과</td><td class="txt">클래스별 가중 앙상블 채택. 오탐률 0.282 → 0.214, 미탐률 0.114 → 0.093 로 함께 내려갑니다.</td></tr><tr><td>한계</td><td class="txt">단순 Soft Voting은 v.의 휴대폰 재현율 0에 끌려 단독보다 나쁩니다. 독립 평가셋에서는 클래스별 가중치의 이점이 Soft Voting 대비 나타나지 않았습니다(5절).</td></tr></tbody></table></div><div class="tablewrap"><table class=""><thead><tr><th>구성</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th></tr></thead><tbody><tr><td>c. 384 단독</td><td>0.714</td><td>0.282</td><td>0.114</td><td>0.88</td><td>0.86</td><td>0.59</td><td>0.68</td></tr><tr><td>v. 384 단독</td><td>0.556</td><td>0.183</td><td>0.414</td><td>0.40</td><td>0.94</td><td>0.86</td><td>0.00</td></tr><tr><td>Soft Voting (0.5:0.5)</td><td>0.692</td><td>0.176</td><td>0.250</td><td>0.68</td><td>0.92</td><td>0.86</td><td>0.28</td></tr><tr><td>가중 Soft Voting (교차 적합)</td><td>0.743</td><td>0.221</td><td>0.136</td><td>0.80</td><td>0.92</td><td>0.86</td><td>0.53</td></tr><tr class="final"><td>클래스별 가중치 (교차 적합)</td><td>0.765</td><td>0.214</td><td>0.093</td><td>0.80</td><td>0.92</td><td>0.82</td><td>0.63</td></tr></tbody></table></div></div>
+
+<div class="card"><h3>EXP 06 · 연속 프레임 안정화</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">순간 오분류를 걸러 내고, 한 번의 행동이 여러 번 세어지지 않게 하며, 행동의 시작·종료를 확정.</td></tr><tr><td>변경 사항</td><td class="txt">추론 단계만 변경: 시간 기준 이동평균 → 판정 → 행동별 상태기계(시작 확정 시간 이상 지속되면 시작, 종료 확정 시간 이상 끊기면 종료). 두리번은 확정된 구간 수만 누적.</td></tr><tr><td>결과</td><td class="txt">검증 인물 영상(실제 구간 23개): 탐지 22 → 22개, 오경보 구간 35 → 12개, 예측 구간 수 68 → 35.</td></tr><tr><td>개선 효과</td><td class="txt">오경보 구간이 약 1/3로 줄고 탐지는 유지. 두리번 횟수는 실제 7회에 예측 11 → 8회.</td></tr><tr><td>한계</td><td class="txt">독립 평가셋에서는 오경보와 함께 탐지 구간도 줄었습니다(5절). 0.5초 간격 프레임 기준으로 정한 값이라 웹캠(초당 수 프레임)에서는 슬라이더로 다시 맞춰야 할 수 있습니다.</td></tr></tbody></table></div><div class="tablewrap"><table class=""><thead><tr><th>행동</th><th>실제 구간</th><th>예측 (안정화 전)</th><th>예측 (안정화 후)</th></tr></thead><tbody><tr><td>쪽지</td><td>4</td><td>30</td><td>12</td></tr><tr><td>건네기</td><td>4</td><td>4</td><td>4</td></tr><tr><td>두리번</td><td>7</td><td>11</td><td>8</td></tr><tr><td>휴대폰</td><td>8</td><td>23</td><td>11</td></tr></tbody></table></div></div>
+
+<h2>4. 기존 실험과의 중복 분석</h2>
+<div class="card">
+<div class="tablewrap"><table class="kv2"><thead><tr><th>명세 항목</th><th>기존 기록</th><th>이번 처리</th></tr></thead><tbody><tr><td>사람 전체 크롭</td><td>N07·N12 (notes 7.6~7.7)</td><td>재실험 없이 기준 조건으로 사용</td></tr><tr><td>384 해상도</td><td>N08·N09 — 신규 데이터만 학습, 이득 없음</td><td>기존+신규 학습 조건에서 새로 실험 (조건이 달라 중복 아님)</td></tr><tr><td>Soft Voting · 스칼라 가중 앙상블</td><td>N03·N06·N19 — 일관된 이득 없음</td><td>기존 모델로 재계산만 하고, 클래스별 가중치를 새로 실험</td></tr><tr><td>normal bias</td><td>notes 7.9 — b=1.3 선정</td><td>적용·미적용 곡선만 다시 계산</td></tr><tr><td>정규화·Fine-tuning·seed 반복</td><td>N15~N21</td><td>재실험 없음</td></tr><tr><td>상체·손 크롭, 2-스트림, 448, 클래스 가중치, Sampling, Focal, 클래스별 임계값, 연속 프레임</td><td>기록 없음</td><td>이번에 새로 실험</td></tr></tbody></table></div>
+</div>
+
+<h2>5. 독립 평가셋 결과 <span class="sub small">새 인물 5명 · 교실 카메라 · 선정 고정 후 1회 평가</span></h2>
+<div class="card">
+<h3>행동별 재현율 — 기존 최종 대 새 최종 <span class="sub small">확실(high) 라벨 2,644장</span></h3>
+<div class="legend"><span class="key"><span class="box" style="background:var(--series-1)"></span>기존 최종 (N16 + b=1.3)</span><span class="key"><span class="box" style="background:var(--series-2)"></span>새 최종 (final_v3)</span></div><svg viewBox="0 0 720 250" role="img" aria-label="독립 평가셋 행동별 재현율" style="width:100%;height:auto;display:block"><line x1="44" y1="216.0" x2="710" y2="216.0" stroke="var(--grid)" stroke-width="1"/><text x="38" y="220.0" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">0.00</text><line x1="44" y1="165.5" x2="710" y2="165.5" stroke="var(--grid)" stroke-width="1"/><text x="38" y="169.5" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">0.25</text><line x1="44" y1="115.0" x2="710" y2="115.0" stroke="var(--grid)" stroke-width="1"/><text x="38" y="119.0" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">0.50</text><line x1="44" y1="64.5" x2="710" y2="64.5" stroke="var(--grid)" stroke-width="1"/><text x="38" y="68.5" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">0.75</text><line x1="44" y1="14.0" x2="710" y2="14.0" stroke="var(--grid)" stroke-width="1"/><text x="38" y="18.0" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">1.00</text><g class="hov" data-tip="정상 · 기존 최종 (N16 + b=1.3): 0.923"><rect x="67.6" y="14" width="44.0" height="202" fill="transparent"/><path d="M69.6,216.0 v-182.4 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v182.4 z" fill="var(--series-1)"/><text x="89.6" y="24.6" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.92</text></g><g class="hov" data-tip="정상 · 새 최종 (final_v3): 0.892"><rect x="109.6" y="14" width="44.0" height="202" fill="transparent"/><path d="M111.6,216.0 v-176.2 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v176.2 z" fill="var(--series-2)"/><text x="131.6" y="30.8" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.89</text></g><text x="110.6" y="238" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">정상</text><g class="hov" data-tip="쪽지 · 기존 최종 (N16 + b=1.3): 0.000"><rect x="200.8" y="14" width="44.0" height="202" fill="transparent"/><path d="M202.8,216.0 v-0.0 a0.0,0.0 0 0 1 0.0,-0.0 h40.0 a0.0,0.0 0 0 1 0.0,0.0 v0.0 z" fill="var(--series-1)"/><text x="222.8" y="211.0" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.00</text></g><g class="hov" data-tip="쪽지 · 새 최종 (final_v3): 0.000"><rect x="242.8" y="14" width="44.0" height="202" fill="transparent"/><path d="M244.8,216.0 v-0.0 a0.0,0.0 0 0 1 0.0,-0.0 h40.0 a0.0,0.0 0 0 1 0.0,0.0 v0.0 z" fill="var(--series-2)"/><text x="264.8" y="211.0" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.00</text></g><text x="243.8" y="238" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">쪽지</text><g class="hov" data-tip="건네기 · 기존 최종 (N16 + b=1.3): 0.500"><rect x="334.0" y="14" width="44.0" height="202" fill="transparent"/><path d="M336.0,216.0 v-97.0 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v97.0 z" fill="var(--series-1)"/><text x="356.0" y="110.0" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.50</text></g><g class="hov" data-tip="건네기 · 새 최종 (final_v3): 0.000"><rect x="376.0" y="14" width="44.0" height="202" fill="transparent"/><path d="M378.0,216.0 v-0.0 a0.0,0.0 0 0 1 0.0,-0.0 h40.0 a0.0,0.0 0 0 1 0.0,0.0 v0.0 z" fill="var(--series-2)"/><text x="398.0" y="211.0" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.00</text></g><text x="377.0" y="238" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">건네기</text><g class="hov" data-tip="두리번 · 기존 최종 (N16 + b=1.3): 0.174"><rect x="467.2" y="14" width="44.0" height="202" fill="transparent"/><path d="M469.2,216.0 v-31.1 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v31.1 z" fill="var(--series-1)"/><text x="489.2" y="175.9" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.17</text></g><g class="hov" data-tip="두리번 · 새 최종 (final_v3): 0.453"><rect x="509.2" y="14" width="44.0" height="202" fill="transparent"/><path d="M511.2,216.0 v-87.5 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v87.5 z" fill="var(--series-2)"/><text x="531.2" y="119.5" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.45</text></g><text x="510.2" y="238" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">두리번</text><g class="hov" data-tip="휴대폰 · 기존 최종 (N16 + b=1.3): 0.065"><rect x="600.4" y="14" width="44.0" height="202" fill="transparent"/><path d="M602.4,216.0 v-9.1 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v9.1 z" fill="var(--series-1)"/><text x="622.4" y="197.9" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.07</text></g><g class="hov" data-tip="휴대폰 · 새 최종 (final_v3): 0.140"><rect x="642.4" y="14" width="44.0" height="202" fill="transparent"/><path d="M644.4,216.0 v-24.3 a4,4 0 0 1 4,-4 h32.0 a4,4 0 0 1 4,4 v24.3 z" fill="var(--series-2)"/><text x="664.4" y="182.7" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">0.14</text></g><text x="643.4" y="238" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">휴대폰</text></svg>
+<p class="small sub">확실 라벨 표본 수: 정상 2352 · 쪽지 97 · 건네기 2 · 두리번 86 · 휴대폰 107. 건네기는 표본이 매우 적습니다.</p>
+</div>
+<div class="card">
+<h3>모델별 프레임 단위 지표</h3>
+<div class="tablewrap"><table class=""><thead><tr><th>모델</th><th>Accuracy</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률 (확실)</th><th>미탐률 (전체)</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th><th>구간 탐지 (1프레임 이상)</th><th>구간 탐지 (과반)</th></tr></thead><tbody><tr class="base"><td>기존 최종: N16 + normal bias 1.3</td><td>0.830</td><td>0.250</td><td>0.077</td><td>0.849</td><td>0.895</td><td>0.00</td><td>0.50</td><td>0.17</td><td>0.07</td><td>19 / 43</td><td>7 / 43</td></tr><tr class="final"><td>새 최종: c.384 + v.384 클래스별 가중 앙상블</td><td>0.814</td><td>0.300</td><td>0.108</td><td>0.747</td><td>0.824</td><td>0.00</td><td>0.00</td><td>0.45</td><td>0.14</td><td>24 / 43</td><td>12 / 43</td></tr><tr><td>c. ConvNeXt-T 384 (E02b_c_384)</td><td>0.771</td><td>0.267</td><td>0.148</td><td>0.730</td><td>0.814</td><td>0.00</td><td>0.00</td><td>0.24</td><td>0.13</td><td>22 / 43</td><td>15 / 43</td></tr><tr><td>v. ViT-S 384 (E02b_v_384)</td><td>0.667</td><td>0.208</td><td>0.271</td><td>0.661</td><td>0.649</td><td>0.00</td><td>0.00</td><td>0.51</td><td>0.05</td><td>31 / 43</td><td>16 / 43</td></tr><tr><td>c.384 + v.384 Soft Voting (0.5:0.5)</td><td>0.820</td><td>0.299</td><td>0.099</td><td>0.757</td><td>0.811</td><td>0.00</td><td>0.00</td><td>0.41</td><td>0.13</td><td>25 / 43</td><td>11 / 43</td></tr><tr><td>기존 c. (N16, b=0)</td><td>0.789</td><td>0.240</td><td>0.123</td><td>0.801</td><td>0.851</td><td>0.00</td><td>0.50</td><td>0.19</td><td>0.07</td><td>23 / 43</td><td>14 / 43</td></tr><tr><td>기존 v. (N18)</td><td>0.401</td><td>0.179</td><td>0.577</td><td>0.411</td><td>0.408</td><td>0.00</td><td>0.00</td><td>0.40</td><td>0.30</td><td>39 / 43</td><td>30 / 43</td></tr><tr><td>v3 기준선 c. 224 (6 epoch)</td><td>0.726</td><td>0.232</td><td>0.197</td><td>0.712</td><td>0.750</td><td>0.00</td><td>1.00</td><td>0.16</td><td>0.13</td><td>29 / 43</td><td>20 / 43</td></tr><tr><td>c. 384 12 epoch (불채택 조합)</td><td>0.776</td><td>0.288</td><td>0.155</td><td>0.709</td><td>0.802</td><td>0.00</td><td>0.00</td><td>0.49</td><td>0.21</td><td>26 / 43</td><td>15 / 43</td></tr></tbody></table></div>
+<p class="small sub">Accuracy·Macro-F1·오탐률·행동별 재현율은 확실 라벨 기준. 구간 탐지는 기존 평가와 같은 정의(행동 구간 43개 중 경고로 판정된 프레임이 있는 구간)입니다.</p>
+</div>
+<div class="two">
+<div class="card"><h3>새 최종 모델 Confusion Matrix <span class="sub small">확실 라벨</span></h3><div class="tablewrap"><table class=""><thead><tr><th>실제 \ 예측</th><th>정상</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th><th>재현율</th></tr></thead><tbody><tr><td>정상</td><td><b>2098</b></td><td>26</td><td>124</td><td>58</td><td>46</td><td>0.89</td></tr><tr><td>쪽지</td><td>97</td><td><b>0</b></td><td>0</td><td>0</td><td>0</td><td>0.00</td></tr><tr><td>건네기</td><td>0</td><td>1</td><td><b>0</b></td><td>1</td><td>0</td><td>0.00</td></tr><tr><td>두리번</td><td>34</td><td>2</td><td>11</td><td><b>39</b></td><td>0</td><td>0.45</td></tr><tr><td>휴대폰</td><td>87</td><td>0</td><td>4</td><td>1</td><td><b>15</b></td><td>0.14</td></tr></tbody></table></div></div>
+<div class="card"><h3>기존 최종 모델 Confusion Matrix <span class="sub small">확실 라벨</span></h3><div class="tablewrap"><table class=""><thead><tr><th>실제 \ 예측</th><th>정상</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th><th>재현율</th></tr></thead><tbody><tr><td>정상</td><td><b>2171</b></td><td>0</td><td>123</td><td>26</td><td>32</td><td>0.92</td></tr><tr><td>쪽지</td><td>97</td><td><b>0</b></td><td>0</td><td>0</td><td>0</td><td>0.00</td></tr><tr><td>건네기</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>1</td><td>0.50</td></tr><tr><td>두리번</td><td>61</td><td>0</td><td>9</td><td><b>15</b></td><td>1</td><td>0.17</td></tr><tr><td>휴대폰</td><td>90</td><td>0</td><td>7</td><td>3</td><td><b>7</b></td><td>0.07</td></tr></tbody></table></div></div>
+</div>
+<div class="card">
+<h3>연속 프레임 안정화 적용 결과 <span class="sub small">같은 행동으로 확정된 구간이 실제 구간과 겹쳐야 탐지로 계산 (위 표보다 엄격)</span></h3>
+<div class="tablewrap"><table class=""><thead><tr><th>모델</th><th>탐지 (안정화 전)</th><th>오경보 구간 (전)</th><th>탐지 (안정화 후)</th><th>오경보 구간 (후)</th><th>프레임 오탐률 (후)</th><th>프레임 미탐률 (후)</th></tr></thead><tbody><tr class="base"><td>기존 최종: N16 + normal bias 1.3</td><td>13 / 43</td><td>112</td><td>8 / 43</td><td>34</td><td>0.077</td><td>0.895</td></tr><tr class="final"><td>새 최종: c.384 + v.384 클래스별 가중 앙상블</td><td>15 / 43</td><td>173</td><td>10 / 43</td><td>52</td><td>0.108</td><td>0.824</td></tr><tr><td>c. ConvNeXt-T 384 (E02b_c_384)</td><td>13 / 43</td><td>166</td><td>9 / 43</td><td>69</td><td>0.148</td><td>0.814</td></tr><tr><td>v. ViT-S 384 (E02b_v_384)</td><td>20 / 43</td><td>356</td><td>14 / 43</td><td>112</td><td>0.271</td><td>0.649</td></tr><tr><td>c.384 + v.384 Soft Voting (0.5:0.5)</td><td>16 / 43</td><td>154</td><td>11 / 43</td><td>45</td><td>0.099</td><td>0.811</td></tr></tbody></table></div>
+<h3 style="margin-top:16px">새 최종 모델 — 실제 횟수와 예측 횟수 (5명 합계)</h3>
+<div class="tablewrap"><table class=""><thead><tr><th>행동</th><th>실제 구간 수</th><th>예측 (안정화 전)</th><th>예측 (안정화 후)</th><th>차이 (후 − 실제)</th><th>학생별 절대 오차 합</th><th>행동 있는 학생 중 탐지</th><th>행동 없는 학생 중 오경보</th></tr></thead><tbody><tr><td>쪽지</td><td>7</td><td>16</td><td>5</td><td>-2</td><td>12</td><td>0 / 3</td><td>1 / 2</td></tr><tr><td>건네기</td><td>6</td><td>84</td><td>26</td><td>+20</td><td>28</td><td>1 / 3</td><td>1 / 2</td></tr><tr><td>두리번</td><td>18</td><td>58</td><td>19</td><td>+1</td><td>21</td><td>4 / 5</td><td>0 / 0</td></tr><tr><td>휴대폰</td><td>12</td><td>38</td><td>13</td><td>+1</td><td>13</td><td>5 / 5</td><td>0 / 0</td></tr></tbody></table></div>
+</div>
+<div class="card"><h3>학생별 지표</h3>
+<div class="tablewrap"><table class=""><thead><tr><th>학생</th><th>프레임 수</th><th>오탐률 (기존)</th><th>오탐률 (새)</th><th>미탐률 (기존)</th><th>미탐률 (새)</th></tr></thead><tbody><tr><td>e01</td><td>651</td><td>0.008</td><td>0.174</td><td>0.885</td><td>0.385</td></tr><tr><td>e02</td><td>564</td><td>0.036</td><td>0.016</td><td>0.967</td><td>0.853</td></tr><tr><td>e03</td><td>623</td><td>0.033</td><td>0.045</td><td>0.827</td><td>0.865</td></tr><tr><td>e04</td><td>585</td><td>0.301</td><td>0.234</td><td>0.591</td><td>0.472</td></tr><tr><td>e05</td><td>622</td><td>0.012</td><td>0.019</td><td>0.986</td><td>0.962</td></tr></tbody></table></div>
+</div>
+<div class="card"><h3>해석</h3>
+<ul>
+<li>검증셋의 큰 개선(Macro-F1 0.609 → 0.765)은 독립 평가셋에서 작은 개선(0.250 → 0.300)으로만 나타났습니다. 검증셋은 학습과 같은 교실·같은 카메라이기 때문입니다.</li>
+<li>쪽지는 모든 모델에서 재현율이 0입니다. 독립 평가셋의 쪽지·휴대폰 장면은 사람 크롭이 작고 물체가 가려진 경우가 많아, 지금의 학습 데이터로는 배우지 못한 모습입니다.</li>
+<li>연속 프레임 안정화는 오경보 구간을 173 → 52개로 줄이지만 탐지도 15 → 10개로 줄어, 이 데이터에서는 이득과 손실이 함께 있습니다.</li>
+<li>독립 평가셋에서는 단순 Soft Voting이 클래스별 가중 앙상블과 거의 같았습니다. 클래스별 가중치의 우위는 검증셋에 한정된 결과일 수 있습니다.</li>
+</ul></div>
+
+<h2>6. 실시간 웹캠 테스트 환경</h2>
+<div class="card">
+<pre>cd ~/Desktop/sj-dl_v0
+.venv/bin/python webcam/webcam_app.py                    # 기존 최종 모델로 시작
+.venv/bin/python webcam/webcam_app.py --model final_v3   # 새 최종 모델로 시작</pre>
+<ul>
+<li>표시: 실시간 영상, 모델 입력 크롭, 현재 예측, 5개 행동 확률, 쪽지·건네기·휴대폰 0/1, 두리번 누적 횟수, FPS·추론 시간.</li>
+<li>모델 선택: 새 최종(final_v3), 독립셋까지 학습한 후보(final_v4), 기존 최종(final_v2), c.·v.(기존·384), 기존 앙상블.</li>
+<li>조정: 판정 방식, normal bias, 행동별 임계값, 이동평균·시작 확정·종료 확정 시간, 횟수·상태 초기화.</li>
+<li>기록: 실제 수행 행동 입력(키 0~4)과 예측 비교, 시간별 예측 로그(<span class="kbd">webcam/logs/session_시각/</span>).</li>
+</ul>
+<p><b>웹캠 테스트 결과는 아직 없습니다.</b> 앱은 영상 파일 입력으로 동작만 점검했고, 실제 카메라 앞에서 행동을 수행하는 테스트는 직접 해 보셔야 합니다. 그 결과는 독립 평가셋 결과와 따로 기록합니다.</p>
+</div>
+
+<h2>7. 한계와 다음 단계</h2>
+<div class="card">
+<ul>
+<li><b>가장 큰 한계는 데이터입니다.</b> 학습 인물 4명·한 교실·한 카메라 각도로는 어떤 학습 설정도 새 인물·새 각도의 쪽지·휴대폰을 잡지 못했습니다.</li>
+<li>검증 인원 4명으로는 Macro-F1 0.08 이내의 차이를 구분할 수 없어, 채택된 384와 앙상블의 이득도 seed를 늘려 재확인할 필요가 있습니다.</li>
+<li>독립 평가셋을 이번에 한 번 더 봤으므로, 이후 이 세트로 설정을 고르면 더 이상 독립 평가가 아닙니다.</li>
+<li>추가 촬영이 가능해지면 독립 평가셋과 같은 각도·거리의 쪽지·휴대폰 장면을 우선 확보하는 것이 가장 효과적일 것으로 봅니다.</li>
+</ul></div>
+<h2>8. 후속 실험 — 기존 독립 평가셋을 학습에 추가 (E08, 2026-12-14)</h2>
+<div class="banner" role="note">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2zm0 6 1 0 .4 7h-2.8L11 8h1zm0 9.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg>
+<div><strong>이 절의 모델은 기존 독립 평가셋(e01~e05)을 학습했습니다.</strong> 5절까지의 독립 평가 결과와 섞어 읽으면 안 됩니다. 평가는 앞으로 새로 촬영할 영상으로 합니다.</div>
+</div>
+<div class="card"><h3>EXP 08 · 독립 평가셋을 학습 데이터로 전환</h3><div class="tablewrap"><table class="kv"><tbody><tr><td>목적</td><td class="txt">새 카메라 각도·작은 인물 크기의 장면을 학습에 넣으면 그 환경의 미탐이 줄어드는지 확인.</td></tr><tr><td>변경 사항</td><td class="txt">최종 계열 조건(384 · 6 epoch)에 독립셋 크롭 추가(정상은 절반만). ① e04 를 빼고 학습해 e04 로 참고 측정, ② 5명 모두 학습해 새 후보 final_v4 구성.</td></tr><tr><td>결과</td><td class="txt">e04(같은 영상의 다른 사람) 앙상블 Macro-F1 0.331 → 0.257, 오탐률 0.234 → 0.410, 미탐률 0.472 → 0.457. 기존 교실 검증셋: final_v3 0.765 → final_v4 0.633.</td></tr><tr><td>개선 효과</td><td class="txt">확인되지 않음. 빼 둔 학생에서 두리번·휴대폰 재현율은 올랐으나 오탐률이 함께 올라 종합 점수는 내려갔고, 쪽지·건네기는 여전히 거의 0입니다. 기존 교실 성능도 떨어졌습니다. <b>최종 모델은 final_v3 유지</b>, final_v4 는 웹캠 비교용 후보로만 등록.</td></tr><tr><td>한계</td><td class="txt">쪽지·휴대폰 표본이 한 학생(e05)에게 몰려 있고 e04 는 같은 영상 속 사람이라 측정 자체가 제한적입니다. 새 환경용 검증 데이터가 없어 좋은 epoch 를 고를 기준도 없습니다. 사람 4명을 더하는 정도로는 과적합이 풀리지 않았습니다.</td></tr></tbody></table></div><div class="tablewrap"><table class=""><thead><tr><th>평가</th><th>모델</th><th>Macro-F1</th><th>정상 오탐률</th><th>미탐률</th><th>쪽지</th><th>건네기</th><th>두리번</th><th>휴대폰</th></tr></thead><tbody><tr><td>e04 (추가 전)</td><td>c. 384</td><td>0.243</td><td>0.526</td><td>0.323</td><td>0.00</td><td>0.23</td><td>0.21</td><td>0.39</td></tr><tr><td>e04 (추가 전)</td><td>v. 384</td><td>0.274</td><td>0.116</td><td>0.795</td><td>0.00</td><td>0.00</td><td>0.37</td><td>0.06</td></tr><tr><td>e04 (추가 전)</td><td>앙상블 (final_v3)</td><td>0.331</td><td>0.234</td><td>0.472</td><td>0.00</td><td>0.04</td><td>0.34</td><td>0.42</td></tr><tr><td>e04 (e04 제외 학습)</td><td>c. 384</td><td>0.233</td><td>0.443</td><td>0.409</td><td>0.00</td><td>0.00</td><td>0.45</td><td>0.56</td></tr><tr><td>e04 (e04 제외 학습)</td><td>v. 384</td><td>0.284</td><td>0.404</td><td>0.409</td><td>0.07</td><td>0.04</td><td>0.60</td><td>0.42</td></tr><tr><td>e04 (e04 제외 학습)</td><td>앙상블</td><td>0.257</td><td>0.410</td><td>0.457</td><td>0.00</td><td>0.04</td><td>0.47</td><td>0.56</td></tr><tr><td>기존 교실 검증셋</td><td>final_v3</td><td>0.765</td><td>0.214</td><td>0.093</td><td>0.80</td><td>0.92</td><td>0.82</td><td>0.63</td></tr><tr><td>기존 교실 검증셋</td><td>c. (5명 모두 학습)</td><td>0.568</td><td>0.488</td><td>0.157</td><td>0.72</td><td>0.72</td><td>0.64</td><td>0.44</td></tr><tr><td>기존 교실 검증셋</td><td>v. (5명 모두 학습)</td><td>0.482</td><td>0.008</td><td>0.621</td><td>0.04</td><td>0.89</td><td>0.50</td><td>0.00</td></tr><tr><td>기존 교실 검증셋</td><td>final_v4</td><td>0.633</td><td>0.298</td><td>0.221</td><td>0.72</td><td>0.72</td><td>0.64</td><td>0.39</td></tr></tbody></table></div></div>
+<p class="small sub">생성: <span class="kbd">reports/make_v3_report.py</span> · 원자료: <span class="kbd">models/v3/analysis/table.json</span>, <span class="kbd">SELECTION.json</span>, <span class="kbd">indep/results.json</span></p>
+</main>
+<div class="tooltip" id="tip"></div>
+<script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('.hov').forEach(g=>{
+  g.addEventListener('mousemove',e=>{tip.textContent=g.dataset.tip;tip.style.opacity=1;
+    tip.style.left=Math.min(e.clientX+12,innerWidth-290)+'px';tip.style.top=(e.clientY+12)+'px';});
+  g.addEventListener('mouseleave',()=>tip.style.opacity=0);
+});
+</script>
+</body>
+</html>

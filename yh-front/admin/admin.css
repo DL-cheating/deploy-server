@@ -1,0 +1,1888 @@
+@import url("https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;700&display=swap");
+
+/* 관리자 화면: 1200x675(16:9) 캔버스를 창 크기에 맞춰 비율 그대로 확대/축소 (admin.js)
+   캔버스 안의 패딩·간격은 Figma 값 그대로 고정 */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 모든 스크롤: 막대(네모)만 보이고 바탕 칸·테두리·화살표는 안 보이게 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c4c8ce transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+  border: 0;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #c4c8ce;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: #fefefe;
+  font-family: "42dot Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  color: #000;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  min-width: 0;
+}
+
+input::placeholder {
+  color: #636974;
+  opacity: 1;
+}
+
+img {
+  display: block;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+
+/* ───────── 캔버스 ───────── */
+
+.app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 1200px;
+  height: 675px;
+  overflow: hidden;
+  background: #fefefe;
+  transform-origin: 0 0;
+}
+
+/* 세로로 넘치는 화면은 캔버스 안에서만 스크롤 (패딩 유지, 스크롤바 숨김) */
+.scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ───────── 사이드바 (180) ───────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 675px;
+  padding: 30px 10px;
+  background: #fff;
+  /* 옆 화면과 구분: 선 없이 화면 쪽으로 아주 옅은 그림자만 */
+  position: relative;
+  z-index: 2;
+  box-shadow: 2px 0 12px rgba(17, 24, 39, 0.025);
+}
+
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.brand__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+.brand__role {
+  font-size: 12px;
+  line-height: 17px;
+  color: #636974;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #555d67;
+  white-space: nowrap;
+}
+
+.menu__item img {
+  width: 7px;
+  height: 7px;
+}
+
+.menu__item.is-active {
+  border-radius: 24px;
+  background: #f7f8fa;
+  font-weight: 700;
+  color: #000;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 8px;
+}
+
+.avatar {
+  position: relative;
+  flex: 0 0 33px;
+  width: 33px;
+  height: 33px;
+}
+
+/* Figma 마스크(avatar-mask.svg)는 지름 33 원 → 같은 원으로 자름 (file:// 에서 CSS mask 가 막히므로) */
+.avatar__photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar__photo img {
+  position: absolute;
+  left: 1.26px;
+  top: 5.17px;
+  width: 30.483px;
+  height: 27.826px;
+  object-fit: cover;
+}
+
+.avatar__ring {
+  position: absolute;
+  inset: 0;
+  width: 33px;
+  height: 33px;
+}
+
+.profile__name {
+  width: 80px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+/* ───────── 화면 (1020) ───────── */
+
+.screen {
+  flex: 0 0 1020px;
+  width: 1020px;
+  height: 675px;
+  background: #fefefe;
+}
+
+.screen__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px; /* 영역 사이 세로 간격: 모든 관리자 페이지 25px 로 통일 */
+  padding: 40px; /* 상하좌우 패딩: 모바일 제외 모든 페이지 40px 로 통일 */
+}
+
+.screen__body > * {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+
+/* 페이지 제목 줄 */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 40px;
+  white-space: nowrap;
+}
+
+/* 뒤로 (시험 목록) */
+.back {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px; /* 18px ÷ 1.5 */
+  font-weight: 700;
+  color: #c0c0c0;
+  white-space: nowrap;
+}
+
+.back img {
+  width: 16px; /* 24px ÷ 1.5 */
+  height: 16px;
+}
+
+.stack-15 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stack-20 {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stack-11 {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* ───────── 공통 요소 ───────── */
+
+.btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  background: #fefefe;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.btn--muted {
+  color: #555d67;
+}
+
+.btn--h34 {
+  height: 34px;
+  padding: 0 12px;
+}
+
+.btn--h36 {
+  height: 36px;
+  padding: 0 14px;
+}
+
+.btn--h40 {
+  height: 40px;
+  padding: 0 15px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.btn--primary {
+  border: 0;
+  background: #2862cd;
+  color: #fff;
+}
+
+.btn--blue {
+  border-color: #3a77e8;
+  background: #3a77e8;
+  color: #fff;
+}
+
+.btn--gray {
+  border: 0;
+  background: #e6e6e6;
+}
+
+.select {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  background: #fefefe;
+  font-size: 13px;
+  line-height: 18px;
+  color: #555d67;
+  white-space: nowrap;
+}
+
+.select img {
+  width: 16px;
+  height: 16px;
+}
+
+/* 제목 줄 오른쪽 상자: 시험 선택(진행·성적·결과)과 + 시험 등록(시험 관리)이 같은 크기 107×36
+   시험 선택은 고른 시험의 회차만 표시(전체 이름은 마우스를 올리면 보임), 넘치면 … */
+.head-ctrl {
+  justify-content: space-between;
+  width: 107px;
+  height: 36px;
+  text-decoration: none;
+}
+
+/* + 시험 등록: 파란 버튼 유지 */
+.head-ctrl--primary {
+  justify-content: center;
+  padding: 0 12px;
+  border: 0;
+  background: #3a77e8;
+  font-size: 14px;
+  color: #fefefe;
+}
+
+.head-ctrl__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head-ctrl img {
+  flex-shrink: 0;
+}
+
+/* ---------- 드롭다운 (Figma: 전체 상태 필터 / 고사실 목록 / 전체 매칭 상태) ---------- */
+.dd {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.dd__menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 100%;
+  padding: 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  background: #fefefe;
+  overflow: clip;
+}
+
+.dd__menu[hidden] {
+  display: none;
+}
+
+.dd .dd__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+
+/* 윗칸은 빈칸: 글자는 숨기고 자리만 차지 (화살표 위치 유지) */
+.dd__ph {
+  visibility: hidden;
+}
+
+/* 드롭다운 폭 고정: 보이는 글자와 숨은 항목 글자들을 한 칸에 겹침 → 가장 긴 글자 폭 */
+.dd__sizer {
+  display: inline-grid;
+  text-align: left;
+}
+
+.dd__sizer > * {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.dd__ghost {
+  visibility: hidden;
+}
+
+/* 상태 새로고침: 누르면 아이콘 한 바퀴 */
+@keyframes spin-once {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.is-spinning img {
+  animation: spin-once 0.6s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-spinning img {
+    animation: none;
+  }
+}
+
+.dd__opt--default {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.dd__head img {
+  width: 16px;
+  height: 16px;
+  transform: scaleY(-1);
+}
+
+.dd__opt {
+  cursor: pointer;
+}
+
+.dd__opt.badge {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+/* 고사실 목록: 글자 목록형 */
+.dd--list .dd__menu {
+  align-items: stretch;
+}
+
+/* 고사실 목록: 5개(16px × 5 + 간격 12px × 4 = 128px)까지 보이고 나머지는 스크롤 */
+.dd__scroll {
+  position: relative; /* 선택 항목 위치(offsetTop) 기준 */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 128px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.dd--list .dd__opt {
+  font-size: 13px;
+  line-height: 16px;
+  color: #000;
+  text-align: center;
+}
+
+
+.is-filtered-out,
+.is-search-out {
+  display: none !important;
+}
+
+/* ---------- 시험 미선택: 제목줄만 두고 안내 문구를 가운데에 ---------- */
+.exam-empty {
+  display: none;
+}
+
+html[data-no-exam] .screen__body > :not(.page-head):not(.exam-empty) {
+  display: none !important;
+}
+
+html[data-no-exam] .screen__body {
+  min-height: 100%;
+}
+
+html[data-no-exam] .exam-empty {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 66px; /* 제목줄 높이만큼 올려 화면 정가운데에 */
+  font-size: 15px;
+  font-weight: 500;
+  color: #a3a8b0;
+}
+
+/* fluid/모바일: 캔버스(.app)가 창 높이를 채우므로, 남은 높이만큼 내용 영역을 늘림 */
+html[data-fluid][data-no-exam] .screen {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+html[data-fluid][data-no-exam] .screen__body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---------- 시험 선택 모달 (Figma: 시험 선택 776:3962) ---------- */
+.picker {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.picker[hidden] {
+  display: none;
+}
+
+.picker__card {
+  zoom: var(--s, 1); /* 캔버스와 같은 배율 (모달은 body 에 붙음) */
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 669px;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 40px 30px 30px;
+  border: 1px solid #d7d7d7;
+  border-radius: 18px;
+  background: #fff;
+  overflow: auto;
+}
+
+.picker__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.picker__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 40px;
+  color: #000;
+}
+
+.picker__tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.picker__search {
+  width: 250px;
+  padding: 8px 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  background: #fefefe;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  color: #000;
+  outline: none;
+}
+
+.picker__search::placeholder {
+  color: #636974;
+}
+
+.picker__search:focus {
+  border-color: #2862cd;
+}
+
+.picker .select {
+  font-size: 12px;
+  color: #636974;
+}
+
+.picker__table {
+  width: calc(100% + 2px);
+  margin: 0 -1px;
+  overflow-x: auto;
+}
+
+.picker__thead,
+.picker__row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 609px;
+  padding: 7px 12px;
+}
+
+.picker__thead {
+  background: #f7f8fa;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #555d67;
+}
+
+.picker__row {
+  width: 100%;
+  height: 61px; /* 구분선 1px + 행 60px */
+  border-top: 1px solid #e9eaed;
+  background: #fefefe;
+}
+
+.picker__row[hidden] {
+  display: none;
+}
+
+.picker__thead + .picker__row {
+  height: 60px;
+  border-top: 0;
+}
+
+.picker__row:hover,
+.picker__row.is-selected {
+  background: #eaf1ff;
+}
+
+.picker__c1 { flex-shrink: 0; width: 260px; }
+.picker__c2 { flex-shrink: 0; width: 86px; }
+.picker__c3 { flex-shrink: 0; width: 120px; text-align: center; }
+.picker__c4 { flex-shrink: 0; display: flex; justify-content: center; width: 52px; } /* 배지가 칸보다 넓어도 양쪽으로 같게 넘쳐 가운데 유지 */
+.picker__thead .picker__c2 { text-align: center; }
+
+.picker__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #000;
+}
+
+.picker__when {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 머리글 "시험 일시" 와 날짜·시간 모두 가운데 */
+  gap: 1px;
+  white-space: nowrap;
+}
+
+.picker__when b {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #000;
+}
+
+.picker__when span {
+  font-size: 12px;
+  line-height: 17px;
+  color: #636974;
+}
+
+.picker__site {
+  font-size: 13px;
+  line-height: 18px;
+  color: #000;
+}
+
+.picker__empty {
+  padding: 24px 12px;
+  font-size: 13px;
+  color: #636974;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.badge--blue {
+  background: #eaf1ff;
+  color: #2862cd;
+}
+
+.badge--navy {
+  background: #eaf1ff;
+  color: #245bbd;
+}
+
+.badge--green {
+  background: #eaf8f3;
+  color: #0c7753;
+}
+
+.badge--mint {
+  background: #e9f5ef;
+  color: #0c7753;
+}
+
+.badge--gray {
+  background: #eceef6;
+  color: #555d67;
+}
+
+.badge--red {
+  background: #ffebec;
+  color: #c13332;
+}
+
+.card {
+  border: 1px solid #d7d7d7;
+  border-radius: 10px;
+  background: #fefefe;
+  overflow: hidden;
+}
+
+.card--r9 {
+  border-radius: 9px;
+}
+
+.divider {
+  flex-shrink: 0;
+  width: 100%;
+  height: 1px;
+  background: #e9eaed;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.section-title--17 {
+  font-size: 17px;
+}
+
+.section-title--16 {
+  font-size: 16px;
+}
+
+.muted-12 {
+  font-size: 12px;
+  line-height: 17px;
+  color: #636974;
+}
+
+.muted-13 {
+  font-size: 13px;
+  line-height: 18px;
+  color: #636974;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 요약 카드 4개 (207 / 208 / 209 / 207) */
+/* 요약 카드 4개: 패딩 12px 20px, 내용 줄 166px (카드 폭 166 + 40 + 테두리 2 = 208px)
+   한 줄의 카드는 높이를 맞추고(설명 문구가 있는 카드 기준), 내용은 세로 가운데 */
+.stats {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 208px;
+  padding: 17px 20px; /* 세로 67 = 위아래 17 + 값 31 + 테두리 2 */
+  border: 1px solid #d7d7d7;
+  border-radius: 10px;
+  background: #fefefe;
+  overflow: hidden;
+  text-align: left;
+}
+
+.stat__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.stat__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  color: #636974;
+}
+
+.stat__value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 31px;
+}
+
+.c-blue {
+  color: #2862cd;
+}
+
+.c-green {
+  color: #0c7753;
+}
+
+.c-red {
+  color: #c13332;
+}
+
+/* 표 */
+.table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d7d7d7;
+  border-radius: 9px;
+  background: #fefefe;
+  overflow: hidden;
+}
+
+.thead {
+  flex-shrink: 0;
+  background: #f7f8fa;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #555d67;
+  white-space: nowrap;
+}
+
+.cell-c {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.cell {
+  flex-shrink: 0;
+}
+
+/* 입력 항목 (시험 등록) */
+.field {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 1px;
+}
+
+.field__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.field__label em {
+  font-style: normal;
+  color: #bd2427;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  background: #fefefe;
+}
+
+/* 날짜 입력: 오른쪽 끝 캘린더 아이콘 → 브라우저 달력 */
+.date-field {
+  position: relative;
+}
+
+.date-field__btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.date-field__btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.date-field__picker {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  width: 16px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.input input {
+  flex: 1 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #000;
+}
+
+.input__unit {
+  font-size: 13px;
+  line-height: 18px;
+  color: #555d67;
+  white-space: nowrap;
+}
+
+.fields-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* 좌석 배치도: 감독관 앱(styles.css .seat-chart)과 같은 마크업·스타일
+   209x226 기준으로 그린 뒤 자리 크기에 맞춰 zoom (--seat-zoom) */
+.seatmap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.seat-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 209px;
+  height: 226px;
+  zoom: var(--seat-zoom, 1);
+  font-size: 8px;
+  line-height: 1;
+  color: #000;
+  white-space: nowrap;
+}
+
+.seat-chart__front {
+  align-self: center;
+  padding: 3px 12px;
+  border: 1px solid #a3a3a3;
+  border-radius: 3px;
+  background: #f0f0f0;
+  font-size: 8px;
+}
+
+.seat-chart__cols,
+.seat-chart__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--seat-cols, 4), 1fr);
+  column-gap: 6px;
+}
+
+.seat-chart__cols {
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.seat-chart__grid {
+  flex: 1;
+  align-content: space-between;
+}
+
+/* 좌석 칸: [이름 | 좌석] / [수험번호] */
+.seat-chart .seat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 1px solid #8a8a8a;
+  background: #fff;
+}
+
+.seat-chart .seat > span {
+  padding: 2px 3px;
+}
+
+.seat-chart .seat__no {
+  border-left: 1px solid #8a8a8a;
+}
+
+.seat-chart .seat__exam {
+  grid-column: 1 / -1;
+  border-top: 1px solid #8a8a8a;
+  background: #f0f0f0;
+  text-align: center;
+}
+
+.seat-chart .seat--none {
+  visibility: hidden;
+}
+
+/* 대상 시험 · 명단 파일 업로드 */
+.target {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+}
+
+.target__info {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 1px;
+}
+
+.target__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 18px;
+}
+
+.upload__file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+  background: #f7f8fa;
+}
+
+.upload__name {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 1px;
+}
+
+/* 수험자 명단 표 (588) */
+.roster-table .thead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 표가 넓어지면 칸 사이를 고르게 벌려 오른쪽 끝까지 (최소 40) */
+  gap: 40px;
+  padding: 0 14px;
+}
+
+.roster-table .tr {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.roster-table .w35 {
+  width: 35px;
+}
+
+.roster-table .w150 {
+  width: 150px;
+}
+
+.roster-table .w70 {
+  width: 70px;
+}
+
+.roster-table .w110 {
+  width: 110px;
+}
+
+.roster-table .w25 {
+  width: 25px;
+}
+
+/* 비고 칸(25): 머리글 '비고' 아래 가운데에 + 버튼 */
+.roster-table .roster-add {
+  display: flex;
+  justify-content: center;
+}
+
+.roster-table .add {
+  position: relative;
+  flex-shrink: 0;
+  width: 21px;
+  height: 16px;
+}
+
+.roster-table .add img {
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.roster-table .add img {
+  transition: transform 0.15s ease;
+}
+
+.roster-table .add.is-open img {
+  transform: rotate(45deg);
+}
+
+/* + 눌렀을 때 (Figma 777:6370) */
+.roster-more {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  min-width: var(--tw, 586px);
+  padding: 20px;
+  background: #fff;
+}
+
+[data-roster-action][hidden] {
+  display: none;
+}
+
+/* 명단이 없는 시험: 표·좌석 배치도 자리에 안내 */
+.roster-empty {
+  padding: 40px 12px;
+  font-size: 13px;
+  color: #a3a8b0;
+  text-align: center;
+}
+
+/* 재발급한 행: 잠깐 파란 배경 */
+@keyframes reissued {
+  from {
+    background: #eaf1ff;
+  }
+}
+
+.sv-table .tr.is-reissued {
+  animation: reissued 1.2s ease-out;
+}
+
+.seatmap[hidden] {
+  display: none;
+}
+
+/* 좁은 화면: 표는 가로 스크롤되지만 "명단 없음" 문구는 보이는 폭 가운데에 */
+html[data-fluid] .table > .roster-empty {
+  position: sticky;
+  left: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+
+.roster-more[hidden] {
+  display: none;
+}
+
+.roster-more__photo {
+  flex-shrink: 0;
+  width: 68px;
+  height: 90px;
+  object-fit: cover;
+}
+
+.roster-more__info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 164px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #000;
+}
+
+.roster-more__row {
+  display: flex;
+  gap: 30px;
+  white-space: nowrap;
+}
+
+.roster-more__info p {
+  white-space: nowrap;
+}
+
+.roster-table .w23 {
+  flex-shrink: 0;
+  width: 23px;
+  height: 18px;
+}
+
+/* 하단 작업 줄 */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ───────── 로그인 · 회원가입 (헤더 + 본문) ───────── */
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.auth__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 40px;
+  border-bottom: 1px solid #e9eaed;
+}
+
+.auth__body {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  min-height: 1px;
+  padding: 22px 42px;
+}
+
+.auth-card {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 18px;
+  margin: auto 0; /* 헤더 아래 ~ 화면 아래 사이 세로 가운데 (넘치면 위에서부터) */
+  padding: 24px 28px;
+  border: 1px solid #d7d7d7;
+  border-radius: 10px;
+  background: #fefefe;
+}
+
+.auth-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.auth-card__head img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+}
+
+.auth-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-field {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 1px;
+}
+
+.auth-field__label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 9px;
+  background: #f7f8fa;
+}
+
+.auth-input input {
+  flex: 1 0 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.auth-input button {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  color: #2862cd;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #555d67;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.check input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #858b92;
+  border-radius: 4px;
+  background: #fefefe;
+  cursor: pointer;
+}
+
+.check input:checked {
+  border-color: #2862cd;
+  background: #2862cd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+.check input:focus-visible {
+  outline: 2px solid #2862cd;
+  outline-offset: 2px;
+}
+
+.link {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #2862cd;
+  white-space: nowrap;
+}
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #2862cd;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #fefefe;
+}
+
+.auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.auth-switch span {
+  color: #636974;
+}
+
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* 공백 두 칸 유지 ("+  시험 등록" 등) — .btn 의 nowrap 보다 뒤에 둠 */
+.pre {
+  white-space: pre;
+}
+
+/* 로그인 실패 안내 (Figma 에 없는 상태라 최소 스타일) */
+.auth-error {
+  margin-top: -8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #c13332;
+}
+
+.auth-error[hidden] {
+  display: none;
+}
+
+/* 비밀번호 규칙 안내 (영어+숫자 8자 이상) */
+.pw-hint {
+  font-size: 12px;
+  line-height: 17px;
+  color: #c13332;
+}
+
+.pw-hint.is-valid {
+  color: #0c7753;
+}
+
+.pw-hint[hidden] {
+  display: none;
+}
+
+.auth-input.is-invalid {
+  border-color: #c13332;
+}
+
+.auth-input.is-valid {
+  border-color: #0c7753;
+}
+
+/* ═════════════ 반응형 (admin.js 가 <html data-fluid> 와 data-mode 지정) ═════════════
+   - desktop: 1200x675 캔버스를 통째로 확대/축소 (위 규칙 그대로)
+   - fluid  : 창이 좁아지면 캔버스를 줄이지 않고 레이아웃을 다시 배치.
+              배율(--s)은 데스크톱 배율에서 끊김 없이 이어지고, 1.0(Figma 크기)에서 고정
+   - mobile : fluid 중 논리 폭 720 미만 — 사이드바가 상단 바로 바뀜 */
+
+html[data-fluid],
+html[data-fluid] body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+html[data-fluid]::-webkit-scrollbar,
+html[data-fluid] body::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-fluid] .app {
+  position: relative;
+  width: var(--L);
+  height: auto;
+  min-height: var(--vhL);
+  transform: none;
+  zoom: var(--s);
+}
+
+html[data-fluid] .screen {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: auto;
+}
+
+html[data-fluid] .screen.scroll {
+  overflow: visible;
+}
+
+html[data-fluid] .sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: var(--vhL);
+}
+
+html[data-fluid] .screen__body > * {
+  min-width: 0;
+}
+
+/* 요약 카드: 4칸 그리드 */
+html[data-fluid] .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html[data-fluid] .stat {
+  width: auto;
+}
+
+/* 표: 원래 폭 유지, 상자 안에서 가로 스크롤 */
+.exam-table,
+.sv-table,
+.pg-table,
+.sc-table {
+  --tw: 938px;
+}
+
+.roster-table {
+  --tw: 586px;
+}
+
+html[data-fluid] .table {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+html[data-fluid] .table > * {
+  min-width: var(--tw);
+}
+
+/* 줄바꿈 허용 */
+/* 제목과 오른쪽 상자(시험 선택·시험 등록)가 붙지 않게 */
+html[data-fluid] .page-head {
+  column-gap: 12px;
+}
+
+html[data-fluid] .page-head,
+html[data-fluid] .row-between,
+html[data-fluid] .actions,
+html[data-fluid] .fields-row,
+html[data-fluid] .detail-top,
+html[data-fluid] .halves,
+html[data-fluid] .account {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+html[data-fluid] .field {
+  flex: 1 1 200px;
+}
+
+html[data-fluid] .info-card {
+  flex: 1 1 360px;
+  width: auto;
+}
+
+html[data-fluid] .room-card {
+  flex: 1 1 300px;
+  width: auto;
+}
+
+/* 명단 + 좌석 배치도: 데스크톱처럼 나란히, 표 높이도 그대로(표 안에서 스크롤)
+   좁아지면 명단 칸만 줄고(표는 가로 스크롤), 명단 칸이 300px 아래로 줄 만큼 좁아질 때(모바일 직전)만 배치도가 아래로 */
+html[data-fluid] .detail-roster,
+html[data-fluid] .preview-row {
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-right: 0;
+}
+
+html[data-fluid] .detail-roster__list,
+html[data-fluid] .preview-list {
+  flex: 1 1 300px;
+  width: auto;
+  min-width: 0;
+}
+
+/* 시험 상세: 높이는 내용에 맞추되(배치도가 아래로 내려가도 안 넘치게), 표는 데스크톱 높이(277px)에서 스크롤 */
+html[data-fluid] .detail-roster {
+  height: auto;
+}
+
+html[data-fluid] .detail-roster__list .roster-table {
+  max-height: 277px;
+}
+
+html[data-mode="mobile"] .detail-roster__list .roster-table {
+  max-height: none;
+}
+
+html[data-fluid] .halves {
+  gap: 20px;
+}
+
+html[data-fluid] .half {
+  flex: 1 1 320px;
+  width: auto;
+}
+
+html[data-fluid] .account {
+  gap: 20px;
+  height: auto;
+}
+
+html[data-fluid] .panel {
+  flex: 1 1 320px;
+  height: auto;
+  min-height: 272px;
+}
+
+/* 전송 실패 상자: 위 현황 표와 같은 폭으로 (내용 길이에 맞춰 줄어들지 않게) */
+html[data-fluid] .fail-box {
+  width: 100%;
+  min-width: 0;
+}
+
+html[data-fluid] .sv-body {
+  min-height: 0;
+}
+
+/* 로그인 · 회원가입 */
+html[data-fluid] .auth {
+  width: 100%;
+  height: auto;
+  min-height: var(--vhL);
+}
+
+html[data-fluid] .auth__body {
+  flex: 1 0 auto;
+}
+
+html[data-fluid] .auth-card {
+  max-width: 100%;
+}
+
+/* ───────── 모바일 (논리 폭 720 미만) ───────── */
+
+/* 모바일 화면 상하좌우 패딩: 모든 페이지 같은 값으로 고정 */
+html[data-mode="mobile"] {
+  --mp: 40px;
+}
+
+html[data-mode="mobile"] .app {
+  flex-direction: column;
+}
+
+html[data-mode="mobile"] .sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex: none;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  padding: var(--mp) var(--mp) 12px;
+  border-bottom: 1px solid #e9eaed;
+  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.025); /* 모바일은 위쪽 메뉴 → 그림자도 아래로 */
+}
+
+html[data-mode="mobile"] .sidebar__top {
+  gap: 12px;
+}
+
+html[data-mode="mobile"] .menu {
+  flex-direction: row;
+  gap: 6px;
+  margin: 0 calc(var(--mp) * -1);
+  padding: 0 var(--mp);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+html[data-mode="mobile"] .menu::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-mode="mobile"] .menu__item {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 14px;
+}
+
+html[data-mode="mobile"] .profile {
+  position: absolute;
+  top: calc(var(--mp) - 2px);
+  right: var(--mp);
+  gap: 8px;
+  padding: 0;
+}
+
+html[data-mode="mobile"] .profile__name {
+  width: auto;
+}
+
+html[data-mode="mobile"] .picker {
+  padding: var(--mp);
+}
+
+html[data-mode="mobile"] .picker__card {
+  padding: 30px 20px 20px;
+}
+
+html[data-mode="mobile"] .picker__tools {
+  flex: 1 1 100%;
+  gap: 10px;
+}
+
+html[data-mode="mobile"] .picker__search {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+html[data-mode="mobile"] .screen__body,
+html[data-mode="mobile"] .screen__body--report,
+html[data-mode="mobile"] .screen__body--mypage {
+  padding: var(--mp);
+}
+
+html[data-mode="mobile"] .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+html[data-mode="mobile"] .list-head .exam-search {
+  flex: 1 1 160px;
+  width: auto;
+}
+
+html[data-mode="mobile"] .list-head h2 {
+  flex-basis: 100% !important;
+}
+
+html[data-mode="mobile"] .fail {
+  flex-wrap: wrap;
+}
+
+html[data-mode="mobile"] .fail__detail,
+html[data-mode="mobile"] .panel__intro,
+html[data-mode="mobile"] .half .nowrap {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+html[data-mode="mobile"] .auth__header {
+  padding: 0 var(--mp);
+}
+
+html[data-mode="mobile"] .auth__body {
+  padding: var(--mp);
+}
+
+/* 모바일에서도 카드 폭을 갑자기 100% 로 늘리지 않음:
+   원래 폭(460/510)을 유지하다가, 화면이 그보다 좁아질 때만 max-width:100% 로 함께 줄어듦 */
+
+html[data-mode="mobile"] .check {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  white-space: normal;
+}
+
+/* 상단 바 서비스 이름도 본문과 같은 왼쪽 선(--mp)에 맞춤 */
+html[data-mode="mobile"] .sidebar .brand {
+  padding: 0;
+}
+
+/* 패딩 40 일 때 좁아진 요약 카드: 안쪽 좌우 여백을 줄이고 라벨·숫자 사이 간격 확보 */
+html[data-mode="mobile"] .stat {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+html[data-mode="mobile"] .stat__row {
+  gap: 6px;
+}
+
+/* 모바일: 좌석 배치도를 "수험자 명단 / 명단 미리보기" 제목과 표 사이에 */
+html[data-mode="mobile"] .detail-roster,
+html[data-mode="mobile"] .preview-row {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 15px;
+}
+
+html[data-mode="mobile"] .detail-roster__list,
+html[data-mode="mobile"] .preview-list {
+  display: contents;
+}
+
+html[data-mode="mobile"] .detail-roster__list > .row-between,
+html[data-mode="mobile"] .preview-list > .row-between {
+  order: 1;
+}
+
+html[data-mode="mobile"] .detail-roster > .seatmap,
+html[data-mode="mobile"] .preview-row > .seatmap {
+  order: 2;
+  align-self: center;
+}
+
+html[data-mode="mobile"] .detail-roster .roster-table,
+html[data-mode="mobile"] .preview-row .roster-table {
+  order: 3;
+}
+
+/* 표 안 줄(586px)은 가로 스크롤로 보고, 바깥 칸들은 화면 폭에 맞춤 */
+html[data-mode="mobile"] .detail-roster > *,
+html[data-mode="mobile"] .preview-row > *,
+html[data-mode="mobile"] .detail-roster__list > *,
+html[data-mode="mobile"] .preview-list > * {
+  min-width: 0;
+}

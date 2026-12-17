@@ -1,0 +1,1694 @@
+{
+ "total_files": 3047,
+ "kept": 2682,
+ "per_class_split": {
+  "normal": {
+   "val": 76,
+   "train": 525,
+   "test": 75
+  },
+  "note": {
+   "train": 329,
+   "test": 61,
+   "val": 61
+  },
+  "passing": {},
+  "looking_around": {
+   "train": 423,
+   "val": 52,
+   "test": 52
+  },
+  "phone_use": {
+   "test": 147,
+   "train": 734,
+   "val": 147
+  }
+ },
+ "excluded": {
+  "normal | normal 폴더 내 이어폰 사용 의심": 9,
+  "normal | 완전 중복": 55,
+  "normal | 클래스 간 라벨 충돌": 17,
+  "note | 완전 중복": 43,
+  "note | 클래스 간 라벨 충돌": 4,
+  "looking_around | 완전 중복": 199,
+  "looking_around | 클래스 간 라벨 충돌": 21,
+  "phone_use | 저해상도": 4,
+  "phone_use | 완전 중복": 13
+ },
+ "n_groups": 1372,
+ "largest_groups": [
+  170,
+  99,
+  65,
+  45,
+  42,
+  36,
+  26,
+  25,
+  21,
+  19
+ ],
+ "cross_class_conflict_pairs": 33,
+ "conflict_examples": [
+  [
+   "sj-data/images/normal/02_20251111_201509_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201510_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201617_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201616_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201650_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201610_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201656_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201646_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201659_jpg_2.jpg",
+   "sj-data/images/looking_around/02_20251111_201701_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201745_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201701_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00001p00__f00005_jpg.jpg",
+   "sj-data/images/looking_around/03_Empty_Desk__ED_005__t00004p25__f00018_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00002p00__f00009_jpg.jpg",
+   "sj-data/images/looking_around/03_Empty_Desk__ED_005__t00004p25__f00018_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00003p25__f00014_jpg.jpg",
+   "sj-data/images/looking_around/03_Empty_Desk__ED_005__t00004p25__f00018_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00005p00__f00021_jpg.jpg",
+   "sj-data/images/looking_around/03_Empty_Desk__ED_005__t00004p25__f00018_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_004__t00015p00__f00061_jpg.jpg",
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_005__t00009p75__f00040_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_004__t00015p00__f00061_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_004__t00013p00__f00053_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_004__t00015p00__f00061_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_004__t00014p00__f00057_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00007p00__f00029_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00006p00__f00025_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00007p00__f00029_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00014p00__f00057_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00007p00__f00029_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00015p00__f00061_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00008p00__f00033_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00006p00__f00025_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00008p00__f00033_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00014p00__f00057_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00008p00__f00033_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00015p00__f00061_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00011p00__f00045_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00006p00__f00025_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00011p00__f00045_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00010p50__f00043_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00012p00__f00049_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00006p00__f00025_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00013p00__f00053_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00006p00__f00025_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00013p00__f00053_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00014p00__f00057_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00013p00__f00053_jpg.jpg",
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00015p00__f00061_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/normal/04_IMG_6427-Copy_jpg.jpg",
+   "sj-data/images/looking_around/08_IMG_6467_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/note/02_20251111_201608_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201601_jpg_2.jpg",
+   4
+  ],
+  [
+   "sj-data/images/note/02_20251111_201608_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201604_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/note/02_20251111_201632_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201658_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/note/02_20251111_201646_jpg.jpg",
+   "sj-data/images/looking_around/02_20251111_201644_jpg.jpg",
+   2
+  ],
+  [
+   "sj-data/images/note/04_IMG_6390_jpg.jpg",
+   "sj-data/images/looking_around/04_IMG_6391_jpg.jpg",
+   4
+  ],
+  [
+   "sj-data/images/note/04_IMG_6390_jpg.jpg",
+   "sj-data/images/looking_around/08_IMG_6390_jpg.jpg",
+   0
+  ],
+  [
+   "sj-data/images/note/04_IMG_6390_jpg.jpg",
+   "sj-data/images/looking_around/08_IMG_6391_jpg.jpg",
+   4
+  ]
+ ],
+ "size_median_wh": [
+  248.5,
+  357.0
+ ],
+ "size_min_wh": [
+  41,
+  47
+ ],
+ "size_max_wh": [
+  3130,
+  3550
+ ],
+ "small_images_lt64": 112,
+ "excluded_files": [
+  [
+   "sj-data/images/normal/01_Earphone_154_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Earphone_155_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Earphone_202_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Earphone_44_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Earphone_45_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Earphone_46_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Earphone_56_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_411_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_410_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_467_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_465_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_001__t00007p33__f00012_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_001__t00006p67__f00011_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_001__t00008p00__f00013_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_001__t00006p67__f00011_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_001__t00011p33__f00018_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_001__t00009p33__f00015_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_002__t00002p00__f00004_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_002__t00000p67__f00002_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_002__t00006p00__f00010_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_002__t00005p33__f00009_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_002__t00007p33__f00012_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_002__t00005p33__f00009_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_002__t00010p00__f00016_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_002__t00009p33__f00015_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_002__t00011p33__f00018_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_002__t00010p67__f00017_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_003__t00003p33__f00006_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_003__t00002p67__f00005_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_003__t00008p67__f00014_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_003__t00008p00__f00013_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_003__t00010p00__f00016_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_003__t00009p33__f00015_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_003__t00010p67__f00017_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_003__t00008p00__f00013_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/01_Normal_Writing__NW_003__t00011p33__f00018_jpg.jpg",
+   "완전 중복 (01_Normal_Writing__NW_003__t00008p00__f00013_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_185730_jpg.jpg",
+   "완전 중복 (02_20251111_185729_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_191604_jpg_2.jpg",
+   "완전 중복 (02_20251111_191602_jpg_2.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201509_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201604_jpg_2.jpg",
+   "완전 중복 (02_20251111_201603_jpg_2.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201605_jpg.jpg",
+   "완전 중복 (02_20251111_201603_jpg_2.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201617_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201650_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201656_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201659_jpg_2.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201701_jpg.jpg",
+   "완전 중복 (02_20251111_201659_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201710_jpg_2.jpg",
+   "완전 중복 (02_20251111_201707_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/02_20251111_201745_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00001p00__f00005_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00002p00__f00009_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00003p25__f00014_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Empty_Desk__ED_005__t00005p00__f00021_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_004__t00015p00__f00061_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00007p00__f00029_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00008p00__f00033_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00011p00__f00045_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00012p00__f00049_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Looking_Around__LA_005__t00013p00__f00053_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_001__t00003p33__f00006_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_001__t00002p67__f00005_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_001__t00006p00__f00010_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_001__t00005p33__f00009_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_002__t00002p00__f00004_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_002__t00001p33__f00003_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_002__t00003p33__f00006_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_002__t00001p33__f00003_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_002__t00006p00__f00010_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_002__t00005p33__f00009_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_002__t00012p00__f00019_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_002__t00011p33__f00018_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00002p00__f00004_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00000p00__f00001_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00003p33__f00006_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00001p33__f00003_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00004p00__f00007_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00000p00__f00001_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00006p67__f00011_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00000p00__f00001_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00007p33__f00012_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00000p00__f00001_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00008p67__f00014_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00000p00__f00001_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00009p33__f00015_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00000p00__f00001_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00011p33__f00018_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00001p33__f00003_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_003__t00012p00__f00019_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_003__t00001p33__f00003_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_004__t00001p33__f00003_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_004__t00000p67__f00002_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_004__t00002p00__f00004_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_004__t00000p67__f00002_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_004__t00006p00__f00010_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_004__t00000p67__f00002_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_004__t00007p33__f00012_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_004__t00000p67__f00002_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_004__t00008p00__f00013_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_002__t00007p33__f00012_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_005__t00008p67__f00014_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_005__t00007p33__f00012_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_005__t00009p33__f00015_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_005__t00007p33__f00012_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_005__t00010p00__f00016_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_005__t00007p33__f00012_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/03_Normal_Focus__NF_005__t00012p00__f00019_jpg.jpg",
+   "완전 중복 (03_Normal_Focus__NF_005__t00011p33__f00018_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/04_50_jpg.jpg",
+   "완전 중복 (04_50-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/04_53_jpg.jpg",
+   "완전 중복 (04_53-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/04_IMG20220406110303_BURST018_jpg.jpg",
+   "완전 중복 (04_IMG20220406110303_BURST006_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/04_IMG20220406110338_BURST001_jpg.jpg",
+   "완전 중복 (04_IMG20220406110245_BURST001_jpg_2.jpg)"
+  ],
+  [
+   "sj-data/images/normal/04_IMG_6427-Copy_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/normal/04_IMG_6448_jpg.jpg",
+   "완전 중복 (04_IMG_6446_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/05_Earphone_166_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/05_Earphone_201_jpg.jpg",
+   "normal 폴더 내 이어폰 사용 의심 (5개 클래스 체계 밖의 부정행위 -> 모호)"
+  ],
+  [
+   "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_383_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_370_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_398_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_397_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_441_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_452_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_531_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_532_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_542_jpg.jpg",
+   "완전 중복 (01_Hoa-t_do-ng_bi-nh_thu-o-ng_540_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_1133_jpg.jpg",
+   "완전 중복 (01_1127_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_1587_jpg.jpg",
+   "완전 중복 (01_1586_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_1588_jpg.jpg",
+   "완전 중복 (01_1586_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_1631_jpg.jpg",
+   "완전 중복 (01_1629_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_1634_jpg.jpg",
+   "완전 중복 (01_1629_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00013p00__f00053_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00012p75__f00052_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00013p50__f00055_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00013p75__f00056_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00014p00__f00057_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00014p25__f00058_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00014p50__f00059_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00014p75__f00060_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00015p00__f00061_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00015p25__f00062_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00015p50__f00063_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_001__t00015p75__f00064_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00009p75__f00040_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00010p25__f00042_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00009p75__f00040_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00010p50__f00043_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00011p25__f00046_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00010p50__f00043_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00011p50__f00047_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00010p50__f00043_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00012p50__f00051_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00012p75__f00052_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00013p00__f00053_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00012p25__f00050_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00013p75__f00056_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00014p00__f00057_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00014p50__f00059_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00014p75__f00060_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00015p00__f00061_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00015p25__f00062_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00015p50__f00063_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_002__t00015p75__f00064_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_002__t00011p75__f00048_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_003__t00012p75__f00052_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_003__t00012p00__f00049_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_003__t00014p00__f00057_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_003__t00013p75__f00056_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_003__t00014p25__f00058_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_003__t00013p75__f00056_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_003__t00014p75__f00060_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_003__t00013p00__f00053_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/01_Cheat_Sheet__CS_003__t00015p00__f00061_jpg.jpg",
+   "완전 중복 (01_Cheat_Sheet__CS_003__t00014p50__f00059_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/02_20251111_201608_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/note/02_20251111_201632_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/note/02_20251111_201646_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/note/04_31_jpg.jpg",
+   "완전 중복 (04_31-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/04_35_jpg.jpg",
+   "완전 중복 (04_35-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/04_IMG_6390_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/note/04_IMG_6434_jpg.jpg",
+   "완전 중복 (04_IMG_6434-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/04_IMG_6477_jpg.jpg",
+   "완전 중복 (04_IMG_6477-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_207_jpg.jpg",
+   "완전 중복 (05_Su-_du-ng_ta-i_lie-u_206_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00006p25__f00026_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00006p50__f00027_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00007p00__f00029_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00007p25__f00030_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00007p50__f00031_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00007p75__f00032_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00008p25__f00034_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00008p50__f00035_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00008p75__f00036_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00009p00__f00037_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00009p25__f00038_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00008p00__f00033_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00009p50__f00039_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p50__f00023_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00009p75__f00040_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00010p50__f00043_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00010p25__f00042_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00011p50__f00047_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00010p75__f00044_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00011p75__f00048_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00010p75__f00044_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00012p25__f00050_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00011p25__f00046_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00012p75__f00052_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00013p00__f00053_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00010p75__f00044_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00013p50__f00055_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p50__f00023_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_001__t00014p25__f00058_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00014p00__f00057_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00005p75__f00024_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00006p25__f00026_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00006p50__f00027_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00006p75__f00028_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00007p00__f00029_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00007p25__f00030_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00007p50__f00031_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00007p75__f00032_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00008p00__f00033_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00008p25__f00034_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00008p75__f00036_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00009p25__f00038_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00009p50__f00039_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00009p00__f00037_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00009p75__f00040_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00009p00__f00037_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00010p25__f00042_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00010p50__f00043_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00008p50__f00035_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00010p75__f00044_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00008p50__f00035_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00009p00__f00037_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00011p50__f00047_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00009p00__f00037_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00011p75__f00048_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00012p25__f00050_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00008p50__f00035_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_002__t00012p50__f00051_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00005p50__f00023_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00005p75__f00024_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00006p00__f00025_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00006p25__f00026_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00006p50__f00027_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00006p75__f00028_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00007p00__f00029_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00007p25__f00030_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00007p50__f00031_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00007p75__f00032_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00008p00__f00033_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00008p25__f00034_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00008p50__f00035_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00008p75__f00036_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00009p00__f00037_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00009p25__f00038_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00009p50__f00039_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00009p75__f00040_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00010p25__f00042_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00010p50__f00043_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00010p75__f00044_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Gaze_Aversion__GA_003__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/01_Looking_Around__LA_001__t00008p75__f00036_jpg.jpg",
+   "완전 중복 (01_Looking_Around__LA_001__t00008p50__f00035_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201500_jpg_2.jpg",
+   "완전 중복 (02_20251111_201458_jpg_2.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201510_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201601_jpg_2.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201604_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201610_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201616_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201644_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201646_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201658_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/02_20251111_201701_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Empty_Desk__ED_005__t00004p25__f00018_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00007p25__f00030_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00008p50__f00035_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00009p00__f00037_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00011p75__f00048_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00012p25__f00050_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00005p75__f00024_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_001__t00013p00__f00053_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00012p50__f00051_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_002__t00008p50__f00035_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_002__t00009p00__f00037_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_002__t00009p75__f00040_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_002__t00010p25__f00042_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_002__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_002__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_002__t00006p00__f00025_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00006p00__f00025_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00007p00__f00029_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00008p00__f00033_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00009p25__f00038_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00010p75__f00044_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_003__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_003__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_004__t00006p75__f00028_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_004__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_004__t00007p00__f00029_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_004__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_004__t00009p50__f00039_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_004__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_004__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_004__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_004__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_004__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_004__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_004__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_005__t00006p00__f00025_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_005__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_005__t00007p50__f00031_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_005__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_005__t00008p00__f00033_jpg.jpg",
+   "완전 중복 (03_Gaze_Aversion__GA_005__t00005p25__f00022_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Gaze_Aversion__GA_005__t00009p75__f00040_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_001__t00004p25__f00018_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_001__t00003p75__f00016_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_001__t00006p00__f00025_jpg.jpg",
+   "완전 중복 (01_Looking_Around__LA_001__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_001__t00007p00__f00029_jpg.jpg",
+   "완전 중복 (01_Looking_Around__LA_001__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_002__t00003p75__f00016_jpg.jpg",
+   "완전 중복 (01_Looking_Around__LA_002__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_002__t00004p00__f00017_jpg.jpg",
+   "완전 중복 (01_Looking_Around__LA_002__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_002__t00005p50__f00023_jpg.jpg",
+   "완전 중복 (01_Looking_Around__LA_002__t00004p75__f00020_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_002__t00008p00__f00033_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_002__t00007p75__f00032_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00003p75__f00016_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_002__t00007p75__f00032_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00004p00__f00017_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_002__t00007p75__f00032_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00005p00__f00021_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00008p50__f00035_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_002__t00007p75__f00032_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00009p00__f00037_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_002__t00007p75__f00032_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (01_Gaze_Aversion__GA_001__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_003__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_002__t00007p75__f00032_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_004__t00009p00__f00037_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_004__t00008p00__f00033_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_004__t00011p25__f00046_jpg.jpg",
+   "완전 중복 (03_Looking_Around__LA_004__t00010p75__f00044_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_004__t00013p00__f00053_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_004__t00014p00__f00057_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00006p00__f00025_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00010p50__f00043_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00014p00__f00057_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Looking_Around__LA_005__t00015p00__f00061_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_001__t00009p50__f00039_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_001__t00008p75__f00036_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_001__t00010p25__f00042_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_001__t00008p75__f00036_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_001__t00011p75__f00048_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_001__t00008p75__f00036_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_001__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_001__t00008p75__f00036_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_002__t00010p00__f00041_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_002__t00009p75__f00040_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_002__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_002__t00009p75__f00040_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_002__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_002__t00006p75__f00028_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_004__t00009p25__f00038_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_004__t00008p00__f00033_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_004__t00010p25__f00042_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_004__t00008p00__f00033_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_004__t00011p00__f00045_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_004__t00008p00__f00033_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/03_Turning_Back__TB_004__t00012p00__f00049_jpg.jpg",
+   "완전 중복 (03_Turning_Back__TB_004__t00008p00__f00033_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_18_JPG_jpg.jpg",
+   "완전 중복 (04_18_JPG-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_21_JPG_jpg.jpg",
+   "완전 중복 (04_21_JPG-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3341_png_jpg.jpg",
+   "완전 중복 (04_3340_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3343_png_jpg.jpg",
+   "완전 중복 (04_3340_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3347_png_jpg.jpg",
+   "완전 중복 (04_3340_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3349_png_jpg.jpg",
+   "완전 중복 (04_3340_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3469_png_jpg.jpg",
+   "완전 중복 (04_3466_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3539_png_jpg.jpg",
+   "완전 중복 (04_3536_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3646_png_jpg.jpg",
+   "완전 중복 (04_3635_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3659_png_jpg.jpg",
+   "완전 중복 (04_3635_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3874_png_jpg.jpg",
+   "완전 중복 (04_3863_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3880_png_jpg.jpg",
+   "완전 중복 (04_3863_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_3893_png_jpg.jpg",
+   "완전 중복 (04_3863_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_41-Copy_jpg.jpg",
+   "완전 중복 (01_41_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_42_jpeg-Copy_jpg.jpg",
+   "완전 중복 (01_42_jpeg_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_43-Copy_jpg.jpg",
+   "완전 중복 (01_43_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_43-Copy_jpg_2.jpg",
+   "완전 중복 (01_43_jpg_2.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_4464_png_jpg.jpg",
+   "완전 중복 (04_4463_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_4622_png_jpg.jpg",
+   "완전 중복 (04_4621_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_4623_png_jpg.jpg",
+   "완전 중복 (04_4621_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_4625_png_jpg.jpg",
+   "완전 중복 (04_4621_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_4934_png_jpg.jpg",
+   "완전 중복 (04_4924_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_50-Copy_jpg.jpg",
+   "완전 중복 (01_50_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_5051_png_jpg.jpg",
+   "완전 중복 (04_5050_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_5052_png_jpg.jpg",
+   "완전 중복 (04_5050_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_50_jpg.jpg",
+   "완전 중복 (01_50_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_53-Copy_jpg.jpg",
+   "완전 중복 (01_53_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_53_jpg.jpg",
+   "완전 중복 (01_53_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_5634_png_jpg.jpg",
+   "완전 중복 (04_5633_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_5637_png_jpg.jpg",
+   "완전 중복 (04_5633_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_5644_png_jpg.jpg",
+   "완전 중복 (04_5633_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_5665_png_jpg.jpg",
+   "완전 중복 (04_5633_png_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_IMG20220406110350_BURST006_jpg.jpg",
+   "완전 중복 (04_IMG20220406110303_BURST006_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_IMG_6373_jpg.jpg",
+   "완전 중복 (04_IMG_6373-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/04_IMG_6391_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/04_IMG_6430_jpg.jpg",
+   "완전 중복 (04_IMG_6430-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_13_JPG.jpg",
+   "완전 중복 (04_13_JPG_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_14_JPG.jpg",
+   "완전 중복 (04_14_JPG_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_18_JPG.jpg",
+   "완전 중복 (04_18_JPG-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_39_jpg.jpg",
+   "완전 중복 (01_39_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_40_jpg.jpg",
+   "완전 중복 (04_40-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_41_jpg.jpg",
+   "완전 중복 (01_41_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_42_jpeg.jpg",
+   "완전 중복 (01_42_jpeg_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_43_jpg.jpg",
+   "완전 중복 (01_43_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_47_jpg.jpg",
+   "완전 중복 (04_47-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_50_jpg.jpg",
+   "완전 중복 (01_50_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_58_jpg_2.jpg",
+   "완전 중복 (04_58_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_7c6a709b-3ff1-414c-bb20-3021e19d1ffe_169_jpg.jpg",
+   "완전 중복 (04_7c6a709b-3ff1-414c-bb20-3021e19d1ffe_169_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6294_jpg_4.jpg",
+   "완전 중복 (04_IMG_6294_jpg_5.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6345_jpg.jpg",
+   "완전 중복 (04_IMG_6345_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6378_jpg.jpg",
+   "완전 중복 (04_IMG_6378-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6380_jpg.jpg",
+   "완전 중복 (04_IMG_6380-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6382_jpg.jpg",
+   "완전 중복 (04_IMG_6382_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6389_jpg.jpg",
+   "완전 중복 (04_IMG_6389_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6390_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6391_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6393_jpg.jpg",
+   "완전 중복 (04_IMG_6393_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6394_jpg.jpg",
+   "완전 중복 (04_IMG_6393_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6405_jpg.jpg",
+   "완전 중복 (04_IMG_6405_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6408_jpg.jpg",
+   "완전 중복 (04_IMG_6408_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6428_jpg.jpg",
+   "완전 중복 (04_IMG_6428_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6442_jpg.jpg",
+   "완전 중복 (04_IMG_6442-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6443_jpg.jpg",
+   "완전 중복 (04_IMG_6443_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6444_jpg.jpg",
+   "완전 중복 (04_IMG_6444_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6446_jpg.jpg",
+   "완전 중복 (04_IMG_6446_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6449_jpg.jpg",
+   "완전 중복 (04_IMG_6449_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6450_jpg.jpg",
+   "완전 중복 (04_IMG_6450_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6459_jpg.jpg",
+   "완전 중복 (04_IMG_6459-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6463_jpg.jpg",
+   "완전 중복 (04_IMG_6463-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6467_jpg.jpg",
+   "클래스 간 라벨 충돌 (거의 동일 이미지가 다른 클래스에 존재)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6482_jpg.jpg",
+   "완전 중복 (04_IMG_6482-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6485_jpg.jpg",
+   "완전 중복 (04_IMG_6485-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6493_jpg.jpg",
+   "완전 중복 (04_IMG_6493-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/looking_around/08_IMG_6497_jpg.jpg",
+   "완전 중복 (04_IMG_6497-Copy_jpg.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_00004_jpg.rf.c8a5ad267d0f563596f847310c9453cd.jpg",
+   "저해상도 (짧은 변 < 32px)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_00006_jpg.rf.510099ffc5efdcf0815db7ef7bb9cb83.jpg",
+   "저해상도 (짧은 변 < 32px)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_00062_jpg.rf.fa95bf3aff2e21032783f67627cff2f5.jpg",
+   "저해상도 (짧은 변 < 32px)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_00087_jpg.rf.25850a2082e3531f75b07f6328731f65.jpg",
+   "저해상도 (짧은 변 < 32px)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_movement_SLEEPING_mp4-215_jpg.rf.6b61528875dba083097de4b486210aca.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-214_jpg.rf.bffaddea92ae4211ee5ede1a84223bc7.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_movement_SLEEPING_mp4-218_jpg.rf.aa4b679a3a7c0d21852c89287bb7e0e0.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-214_jpg.rf.bffaddea92ae4211ee5ede1a84223bc7.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_movement_SLEEPING_mp4-225_jpg.rf.44d67915721d91a183b7d6c61a6b4b9d.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-214_jpg.rf.bffaddea92ae4211ee5ede1a84223bc7.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_movement_SLEEPING_mp4-229_jpg.rf.242363d51d291c07e99cb04d5ad3b373.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-214_jpg.rf.bffaddea92ae4211ee5ede1a84223bc7.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_student_6_20_000317_jpg.rf.8f14cb44bcb2fac65ca0814ae254ff66.jpg",
+   "완전 중복 (rftrain_student_6_20_000312_jpg.rf.c0b822e0bb83bb053232f2ec4f09e044.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_student_6_20_000328_jpg.rf.ae9fcae5edcb53e4a73ba063b51a6883.jpg",
+   "완전 중복 (rftrain_student_6_20_000321_jpg.rf.28df7828485993828f475e3465252a30.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_student_6_20_000339_jpg.rf.57cf547ee2cb28c6056f39ad3cdd7309.jpg",
+   "완전 중복 (rftrain_student_6_20_000331_jpg.rf.30aee2b74d1820169182daa0947eb891.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_student_6_20_000342_jpg.rf.43936920fd7a4f4f2d401949189daf61.jpg",
+   "완전 중복 (rftrain_student_6_20_000341_jpg.rf.c5b6b8e2c9bcd92a365bf109a546acdb.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rftrain_v20i_000335_jpg.rf.434da0239bf686b33cd8e88ca84c82b0.jpg",
+   "완전 중복 (rftrain_v20i_000327_jpg.rf.21f417d360e07d2f6605760cddc83031.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rfvalid_movement_SLEEPING_mp4-212_jpg.rf.90b9dd64c3bbd39c8af6b92bef56e8ad.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-214_jpg.rf.bffaddea92ae4211ee5ede1a84223bc7.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rfvalid_movement_SLEEPING_mp4-219_jpg.rf.dbf20321ca3db6582f2d2366c2701f7c.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-214_jpg.rf.bffaddea92ae4211ee5ede1a84223bc7.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rfvalid_movement_SLEEPING_mp4-497_jpg.rf.0e394113231ffaadc4de544642f9dabc.jpg",
+   "완전 중복 (rftrain_movement_SLEEPING_mp4-510_jpg.rf.168646ee7ff1bf1c57282b251f57fa6c.jpg)"
+  ],
+  [
+   "sj-data/images/phone_use/rfvalid_student_6_20_000323_jpg.rf.8260678e168c4e0fe8a8dcaa4a363fb9.jpg",
+   "완전 중복 (rftrain_student_6_20_000325_jpg.rf.66d06dd2224a51db404e4ea14bcbe638.jpg)"
+  ]
+ ]
+}

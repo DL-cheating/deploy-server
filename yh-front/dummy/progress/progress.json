@@ -1,0 +1,355 @@
+[
+  {
+    "examId": "toeic-582",
+    "rooms": [
+      {
+        "room": "20고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:17:40",
+        "steps": {
+          "captureStart": "09:51:58",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:13:18"
+        },
+        "videoMB": {
+          "sent": 2372,
+          "total": 2372
+        },
+        "logKB": {
+          "sent": 255,
+          "total": 255
+        },
+        "students": {
+          "present": 19,
+          "total": 20
+        }
+      },
+      {
+        "room": "21고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:18:12",
+        "steps": {
+          "captureStart": "09:53:41",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:15:54"
+        },
+        "videoMB": {
+          "sent": 2540,
+          "total": 2540
+        },
+        "logKB": {
+          "sent": 308,
+          "total": 308
+        },
+        "students": {
+          "present": 19,
+          "total": 20
+        }
+      },
+      {
+        "room": "22고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:19:03",
+        "steps": {
+          "captureStart": "09:51:14",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:13:08"
+        },
+        "videoMB": {
+          "sent": 2367,
+          "total": 2367
+        },
+        "logKB": {
+          "sent": 206,
+          "total": 206
+        },
+        "students": {
+          "present": 19,
+          "total": 20
+        }
+      }
+    ]
+  },
+  {
+    "examId": "toeic-583",
+    "rooms": [
+      {
+        "room": "20고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:18:05",
+        "steps": {
+          "captureStart": "09:48:45",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:16:26"
+        },
+        "videoMB": {
+          "sent": 2376,
+          "total": 2376
+        },
+        "logKB": {
+          "sent": 263,
+          "total": 263
+        },
+        "students": {
+          "present": 18,
+          "total": 20
+        }
+      },
+      {
+        "room": "21고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 실패",
+        "updatedAt": "12:16:41",
+        "error": {
+          "time": "12:16:41",
+          "message": "네트워크 연결이 끊겨 운영 기록 전송을 완료하지 못했습니다."
+        },
+        "steps": {
+          "captureStart": "09:53:31",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:16:39"
+        },
+        "videoMB": {
+          "sent": 2311,
+          "total": 2311
+        },
+        "logKB": {
+          "sent": 83,
+          "total": 224
+        },
+        "students": {
+          "present": 20,
+          "total": 20
+        }
+      },
+      {
+        "room": "22고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:19:27",
+        "steps": {
+          "captureStart": "09:49:03",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:16:24"
+        },
+        "videoMB": {
+          "sent": 2332,
+          "total": 2332
+        },
+        "logKB": {
+          "sent": 266,
+          "total": 266
+        },
+        "students": {
+          "present": 20,
+          "total": 20
+        }
+      }
+    ]
+  },
+  {
+    "examId": "toeic-584",
+    "rooms": [
+      {
+        "room": "12고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:17:22",
+        "steps": {
+          "captureStart": "09:52:57",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:14:27"
+        },
+        "videoMB": {
+          "sent": 2590,
+          "total": 2590
+        },
+        "logKB": {
+          "sent": 288,
+          "total": 288
+        },
+        "students": {
+          "present": 20,
+          "total": 20
+        }
+      },
+      {
+        "room": "13고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:18:50",
+        "steps": {
+          "captureStart": "09:50:27",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:15:53"
+        },
+        "videoMB": {
+          "sent": 2571,
+          "total": 2571
+        },
+        "logKB": {
+          "sent": 255,
+          "total": 255
+        },
+        "students": {
+          "present": 19,
+          "total": 20
+        }
+      },
+      {
+        "room": "14고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:20:14",
+        "steps": {
+          "captureStart": "09:50:03",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:13:26"
+        },
+        "videoMB": {
+          "sent": 2372,
+          "total": 2372
+        },
+        "logKB": {
+          "sent": 285,
+          "total": 285
+        },
+        "students": {
+          "present": 19,
+          "total": 20
+        }
+      }
+    ]
+  },
+  {
+    "examId": "toeic-585",
+    "rooms": [
+      {
+        "room": "7고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:17:09",
+        "steps": {
+          "captureStart": "09:48:03",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:16:53"
+        },
+        "videoMB": {
+          "sent": 2391,
+          "total": 2391
+        },
+        "logKB": {
+          "sent": 217,
+          "total": 217
+        },
+        "students": {
+          "present": 20,
+          "total": 20
+        }
+      },
+      {
+        "room": "8고사실",
+        "capture": "촬영 종료",
+        "video": "전송 중",
+        "log": "전송 완료",
+        "updatedAt": "12:21:36",
+        "steps": {
+          "captureStart": "09:52:46",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:13:33"
+        },
+        "videoMB": {
+          "sent": 1498,
+          "total": 2599
+        },
+        "logKB": {
+          "sent": 306,
+          "total": 306
+        },
+        "students": {
+          "present": 20,
+          "total": 20
+        }
+      },
+      {
+        "room": "9고사실",
+        "capture": "촬영 종료",
+        "video": "전송 실패",
+        "log": "전송 완료",
+        "updatedAt": "12:15:58",
+        "error": {
+          "time": "12:15:58",
+          "message": "네트워크 연결이 끊겨 영상 전송을 완료하지 못했습니다."
+        },
+        "steps": {
+          "captureStart": "09:49:08",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:16:14"
+        },
+        "videoMB": {
+          "sent": 1110,
+          "total": 2399
+        },
+        "logKB": {
+          "sent": 269,
+          "total": 269
+        },
+        "students": {
+          "present": 20,
+          "total": 20
+        }
+      },
+      {
+        "room": "10고사실",
+        "capture": "촬영 종료",
+        "video": "전송 완료",
+        "log": "전송 완료",
+        "updatedAt": "12:18:44",
+        "steps": {
+          "captureStart": "09:49:21",
+          "examStart": "10:10:00",
+          "examEnd": "12:10:00",
+          "captureEnd": "12:13:35"
+        },
+        "videoMB": {
+          "sent": 2475,
+          "total": 2475
+        },
+        "logKB": {
+          "sent": 211,
+          "total": 211
+        },
+        "students": {
+          "present": 18,
+          "total": 20
+        }
+      }
+    ]
+  }
+]

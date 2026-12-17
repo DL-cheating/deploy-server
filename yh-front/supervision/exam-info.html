@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시험 정보 확인</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="exam-info">
+  <main class="stage exam-info">
+    <div class="phase" data-phase="1" role="img" aria-label="3단계 중 1단계">
+      <span class="phase__dot"></span>
+      <span class="phase__dot"></span>
+      <span class="phase__dot"></span>
+      <span class="phase__active"></span>
+    </div>
+
+    <section class="exam-info__panel">
+      <div class="exam-info__content">
+        <h1 class="title"><span id="supervisor-name"></span>님, 시험 정보가 맞는지 확인해주세요</h1>
+
+        <dl class="info-box">
+          <div class="info-box__row">
+            <dt>시험명</dt>
+            <dd data-field="title"></dd>
+          </div>
+          <div class="info-box__row">
+            <dt>시험일시</dt>
+            <dd data-field="datetime"></dd>
+          </div>
+          <div class="info-box__row">
+            <dt>시험장</dt>
+            <dd data-field="site"></dd>
+          </div>
+          <div class="info-box__row">
+            <dt>시험실</dt>
+            <dd data-field="room"></dd>
+          </div>
+          <div class="info-box__row">
+            <dt>응시인원</dt>
+            <dd data-field="total"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="exam-info__actions">
+        <a class="btn exam-info__btn" href="student-info.html">일치 확인</a>
+        <a class="btn btn--danger exam-info__btn" href="mismatch-report.html">불일치 신고</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

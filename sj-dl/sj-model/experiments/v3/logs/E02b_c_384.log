@@ -1,0 +1,9 @@
+[E02b_c_384] train=[1209, 445, 581, 511, 982] (new x4, extra=-) view=person img=384 up=None loss=ce balance=none seed=42
+  init: {'full': 182, 'partial_head': 0, 'skipped': 0, 'from_names': ['normal', 'note', 'passing', 'looking_around', 'phone_use']}
+  ep01 loss=0.4758 | new f1=0.3765 fpr=0.254 fnr=0.241 | old f1=0.9083 (603s)
+  ep02 loss=0.1036 | new f1=0.6481 fpr=0.286 fnr=0.130 | old f1=0.8882 (1188s)
+  ep03 loss=0.0649 | new f1=0.4961 fpr=0.048 fnr=0.574 | old f1=0.9014 (1772s)
+  ep04 loss=0.0328 | new f1=0.7079 fpr=0.302 fnr=0.167 | old f1=0.9047 (2355s)
+  ep05 loss=0.0202 | new f1=0.7240 fpr=0.333 fnr=0.111 | old f1=0.9042 (2941s)
+  ep06 loss=0.0153 | new f1=0.7791 fpr=0.286 fnr=0.130 | old f1=0.9064 (3525s)
+{"exp": "E02b_c_384", "model": "convnext_tiny", "view": "person", "img": 384, "upscale_from": "", "loss": "ce", "balance": "none", "extra_train": "", "epochs": 6, "seed": 42, "best_epoch": 6, "vn_f1": 0.7791, "vn_fpr": 0.2857, "vn_fnr": 0.1296, "tn_f1": 0.6778, "tn_fpr": 0.2794, "tn_fnr": 0.1047, "dev_f1": 0.7142, "dev_recall": 0.7468, "dev_fpr": 0.2824, "dev_fnr": 0.1143, "dev_auroc": 0.8929, "vo_f1": 0.9064, "to_f1": 0.8463, "ext_auroc": 0.6735, "ext_fpr": 0.3256, "ext_fnr": 0.4489, "ms_mps": 30.0, "train_s": 3525}

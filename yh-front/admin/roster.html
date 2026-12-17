@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수험자 명단 등록</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 70px;
+      padding-right: 70px;
+    }
+
+    .preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 588px;
+    }
+
+    .roster-table .thead {
+      height: 40px;
+    }
+
+    .roster-table .tr {
+      height: 38px;
+    }
+
+    /* + 를 눌러 펼치면 표 높이(198px)는 그대로, 표 안에서 세로 스크롤 */
+    .preview-list .roster-table {
+      max-height: 198px;
+      overflow-y: auto;
+    }
+
+    .preview-list .roster-table .thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    /* 모바일(위아래로 쌓을 때)에서만 표를 끝까지 펼침 */
+    html[data-mode="mobile"] .preview-list .roster-table {
+      max-height: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="exams"></aside>
+
+    <main class="screen">
+      <div class="screen__body">
+        <a class="back" href="exams.html"><img src="../icon/chevron-left.svg" alt="" />시험 목록</a>
+
+        <div class="stack-15">
+          <h1 class="page-title">수험자 명단</h1>
+
+          <div class="stack-15">
+            <div class="card card--r9 target">
+              <div class="target__info">
+                <p class="target__title" data-exam-field="title"></p>
+                <p class="muted-12" data-exam-field="summary"></p>
+              </div>
+              <span class="badge badge--navy" data-exam-field="roomSeats"></span>
+            </div>
+
+            <section class="card card--r9 upload">
+              <div class="row-between">
+                <h2 class="section-title">명단 파일 업로드</h2>
+              </div>
+              <div class="upload__file">
+                <div class="upload__name">
+                  <p class="target__title" data-exam-field="rosterFile"></p>
+                  <p class="muted-12">지원 형식: XLSX, CSV</p>
+                </div>
+                <label class="btn btn--h34 btn--muted" style="cursor: pointer">
+                  <img src="../icon/upload-slate.svg" alt="" />파일 업로드
+                  <input type="file" accept=".csv,.tsv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-table-file data-roster-file hidden />
+                </label>
+              </div>
+            </section>
+
+            <div class="stack-15">
+              <div class="preview-row">
+                <div class="preview-list">
+                  <div class="row-between">
+                    <h2 class="section-title">명단 미리보기</h2>
+                    <span class="badge badge--mint" data-exam-field="checked"></span>
+                  </div>
+
+                  <div class="table roster-table">
+                    <div class="thead">
+                      <span class="cell w35">좌석</span>
+                      <span class="cell-c w150">수험번호</span>
+                      <span class="cell-c w70">이름</span>
+                      <span class="cell-c w110">휴대전화</span>
+                      <span class="cell-c w25">비고</span>
+                    </div>
+                    <!-- 행: dummy/examinee/student1~5.json 으로 채움 (admin.js renderRoster) -->
+                  </div>
+                </div>
+
+                <div class="seatmap" style="width: 214px; height: 232px"><div class="seat-chart" data-seat-chart role="img" aria-label="20고사실 좌석 배치도" style="--seat-zoom: calc(214 / 209)"></div></div>
+              </div>
+
+              <div class="actions" style="height: 40px">
+                <p class="muted-13" data-exam-field="target"></p>
+                <div class="actions__group">
+                  <a class="btn btn--h40 btn--muted" href="exam-detail.html" style="width: 72px">취소</a>
+                  <a class="btn btn--h40 btn--primary" href="exam-detail.html" style="width: 70px">등록</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

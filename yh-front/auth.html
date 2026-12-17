@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>감독관 인증</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js"></script>
+</head>
+<body data-page="auth">
+  <main class="stage auth">
+    <section class="auth__panel">
+      <div class="auth__content">
+        <div class="auth__title">
+          <img class="auth__icon" src="icon/shield-check.png" alt="" />
+          <h1 class="title">인증</h1>
+        </div>
+
+        <form class="auth__code" id="auth-form" autocomplete="off">
+          <label class="auth__field">
+            <span class="sr-only">인증코드</span>
+            <input
+              id="auth-input"
+              class="auth__input"
+              type="password"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="감독관 / 관리자 인증코드를 입력하세요"
+              autofocus
+            />
+          </label>
+          <p class="auth__message" aria-live="polite">
+            <span class="auth__message-gap"></span>
+            <span id="auth-message"></span>
+          </p>
+        </form>
+      </div>
+
+      <div class="auth__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="auth__progress-fill" id="auth-progress"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

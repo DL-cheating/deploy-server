@@ -1,0 +1,108 @@
+{
+ "version": "2026-12-16",
+ "classes": [
+  "normal",
+  "note",
+  "passing",
+  "looking_around",
+  "phone_use"
+ ],
+ "images": {
+  "total": 3853,
+  "path": "sj-data/images/<클래스>/",
+  "split_files": [
+   "sj-data/splits/stage1/splits.csv",
+   "sj-data/splits/stage2/new_splits.csv"
+  ],
+  "stage1": {
+   "train": {
+    "normal": 525,
+    "note": 329,
+    "passing": 429,
+    "looking_around": 423,
+    "phone_use": 734
+   },
+   "val": {
+    "normal": 76,
+    "note": 61,
+    "passing": 80,
+    "looking_around": 52,
+    "phone_use": 147
+   },
+   "test": {
+    "normal": 75,
+    "note": 61,
+    "passing": 69,
+    "looking_around": 52,
+    "phone_use": 147
+   }
+  },
+  "stage2": {
+   "train": {
+    "normal": 171,
+    "note": 29,
+    "passing": 38,
+    "looking_around": 22,
+    "phone_use": 62
+   },
+   "val": {
+    "normal": 63,
+    "note": 12,
+    "passing": 14,
+    "looking_around": 8,
+    "phone_use": 20
+   },
+   "test": {
+    "normal": 68,
+    "note": 13,
+    "passing": 22,
+    "looking_around": 14,
+    "phone_use": 37
+   }
+  }
+ },
+ "sources": [
+  {
+   "path": "raw/internet",
+   "what": "인터넷 수집 이미지 원본"
+  },
+  {
+   "path": "raw/external",
+   "what": "Roboflow 공개 데이터셋 3개",
+   "use": {
+    "Exam Normal Behavior": "다른 교실 일반화 확인 · 선정 참고",
+    "CheatingDetection": "E10 추가 학습 (불채택)",
+    "student cheating": "E10 추가 학습 (불채택)"
+   }
+  },
+  {
+   "path": "raw/classroom",
+   "what": "확보한 교실 영상 37개, 8명",
+   "use": "stage2 이미지의 원본"
+  },
+  {
+   "path": "raw/self_recorded",
+   "what": "직접 촬영: 추가 촬영본(T1, 4명) · 5인 교실 영상(e01~e05)",
+   "use": "T1: E09·E11·E12 학습, e01~e05: final_v3 까지 독립 평가, E08 부터 학습",
+   "git": "업로드 금지"
+  }
+ ],
+ "independent_eval": {
+  "people": 5,
+  "rounds": {
+   "0": "평가에 쓰지 않음",
+   "2": "평가 전용. 라벨은 1차 예측을 본 뒤 정답표로 고침",
+   "3": "평가 + 모델 선정에 사용",
+   "4": "평가 + 모델 선정에 사용"
+  },
+  "latest_labels": [
+   "annotations/eval_r2/segments_v6.csv",
+   "annotations/eval_r34/segments_v7.csv"
+  ],
+  "git": "영상 · 크롭 업로드 금지"
+ },
+ "notes": [
+  "stage2 의 test 154장은 v3 부터 검증용(dev_new)으로 전환됨",
+  "images/ 에서 제외된 432장은 labels/reviews/excluded_images/ 에 보관"
+ ]
+}

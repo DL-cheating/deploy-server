@@ -1,0 +1,2765 @@
+{
+ "summary": {
+  "ckpt": "models/v2/N13_convnext_oldnew_crop224_r4/best.pt",
+  "split": "test_old",
+  "n": 393,
+  "cam_in_person_mean": 0.8617118777444973,
+  "person_area_mean": 0.8307230025423018,
+  "concentration_ratio": 1.037303499611012,
+  "cam_in_person_correct": 0.8630899401650773,
+  "cam_in_person_wrong": 0.8360110136006818
+ },
+ "per_image": [
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_254_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9058682139772,
+   "person_area": 0.8977657413676371
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_258_jpg.jpg",
+   "label": "normal",
+   "pred": "phone_use",
+   "cam_in_person": 0.9487005363585,
+   "person_area": 0.9203767123287672
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_400_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9940891993536918,
+   "person_area": 0.9732142857142857
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_402_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9844853759725036,
+   "person_area": 0.9465112433862434
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_406_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9989684289325801,
+   "person_area": 0.9821428571428571
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_415_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9359306117422049,
+   "person_area": 0.9486486486486486
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_437_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.911138984723533,
+   "person_area": 0.930952380952381
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_439_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9711877425057468,
+   "person_area": 0.9802979227405247
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_452_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9680995144369926,
+   "person_area": 0.9805276381909548
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_463_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9609118769210441,
+   "person_area": 0.9817229490806223
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_465_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9839530112683247,
+   "person_area": 0.9688706563706564
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_485_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9924707812166645,
+   "person_area": 0.9815796061415221
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_540_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9673472268385062,
+   "person_area": 0.9758221357850071
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_545_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9049610084895474,
+   "person_area": 0.9598214285714286
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_547_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9579265897168504,
+   "person_area": 0.9714889579020014
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_549_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9948325890746774,
+   "person_area": 0.9821428571428571
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_550_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9965114577531748,
+   "person_area": 0.9910714285714286
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_552_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9889178966890015,
+   "person_area": 0.9860911701363962
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_553_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9806135215195255,
+   "person_area": 0.9863294600136705
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_554_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7579708567638855,
+   "person_area": 0.7660714285714286
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_555_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9719430813192682,
+   "person_area": 0.9812457279562543
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_580_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9513541836773737,
+   "person_area": 0.9371693121693122
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_616_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9854262709515569,
+   "person_area": 0.9903846153846154
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_72_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9999999999993355,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/normal/01_Hoa-t_do-ng_bi-nh_thu-o-ng_98_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8202987724220843,
+   "person_area": 0.8729665295437546
+  },
+  {
+   "path": "sj-data/images/normal/01_Su-_du-ng_die-n_thoa-i_76_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9777599391707786,
+   "person_area": 0.9576810176125244
+  },
+  {
+   "path": "sj-data/images/normal/01_Su-_du-ng_die-n_thoa-i_81_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7484680656239316,
+   "person_area": 0.7400121065375302
+  },
+  {
+   "path": "sj-data/images/normal/01_Su-_du-ng_ta-i_lie-u_370_jpg.jpg",
+   "label": "normal",
+   "pred": "note",
+   "cam_in_person": 0.8285466892365493,
+   "person_area": 0.7684208152958153
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_185838_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9129407721949112,
+   "person_area": 0.794047619047619
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_185838_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7833050238897182,
+   "person_area": 0.7558644480519481
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_185911_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8164756192765269,
+   "person_area": 0.806328781512605
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_185911_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7541163501404731,
+   "person_area": 0.7478338968723585
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_190114_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.89724791731872,
+   "person_area": 0.7947860962566845
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_190117_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7238338427646483,
+   "person_area": 0.7440154440154441
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_190146_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8485826093329657,
+   "person_area": 0.7839631018153118
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_191609_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.840250280327045,
+   "person_area": 0.8314545091779728
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_191609_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8743334605373639,
+   "person_area": 0.7898065476190477
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_191617_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8079436027204208,
+   "person_area": 0.7929373996789727
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_191617_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.66672308380264,
+   "person_area": 0.768003512880562
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_194722_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7005844499226571,
+   "person_area": 0.7174603174603175
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_194722_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7145164601146338,
+   "person_area": 0.7900943396226415
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_194722_jpg_3.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.6663316721269517,
+   "person_area": 0.7119360902255639
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_201621_jpg.jpg",
+   "label": "normal",
+   "pred": "looking_around",
+   "cam_in_person": 0.8303414697776609,
+   "person_area": 0.77734375
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_201729_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8311000635088813,
+   "person_area": 0.7860169491525424
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_202630_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7513539360847622,
+   "person_area": 0.7719035890218157
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_202630_jpg_2.jpg",
+   "label": "normal",
+   "pred": "looking_around",
+   "cam_in_person": 0.8410832103121216,
+   "person_area": 0.8149828113063408
+  },
+  {
+   "path": "sj-data/images/normal/02_20251111_202630_jpg_3.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.749295963522871,
+   "person_area": 0.752073732718894
+  },
+  {
+   "path": "sj-data/images/normal/04_IMG_6405_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.6499515983532045,
+   "person_area": 0.73046875
+  },
+  {
+   "path": "sj-data/images/normal/04_IMG_6463-Copy_jpg.jpg",
+   "label": "normal",
+   "pred": "looking_around",
+   "cam_in_person": 0.8580274135863003,
+   "person_area": 0.7735191637630662
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_38_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7941660591413261,
+   "person_area": 0.8050063775510204
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_434_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8585930808544495,
+   "person_area": 0.8860267857142857
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_479_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9782495740797748,
+   "person_area": 0.9682778159340659
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_551_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9849456259479741,
+   "person_area": 0.9688304375804376
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_556_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9595068791139978,
+   "person_area": 0.9686688311688312
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_576_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8961909848446975,
+   "person_area": 0.9022945965951147
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_5_png.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.6935566181076798,
+   "person_area": 0.7743055555555556
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_615_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.6940204383322788,
+   "person_area": 0.8398574947220268
+  },
+  {
+   "path": "sj-data/images/normal/05_Hoa-t_do-ng_bi-nh_thu-o-ng_632_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9999999999990286,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/normal/07_WhatsApp-Video-2025-02-18-at-14_19_11_mp4-0016_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.6969941496859926,
+   "person_area": 0.7461734693877551
+  },
+  {
+   "path": "sj-data/images/normal/07_WhatsApp-Video-2025-02-18-at-14_19_11_mp4-0016_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7863671231832761,
+   "person_area": 0.8259966777408638
+  },
+  {
+   "path": "sj-data/images/normal/07_pexels-norma-mortenson-8457298-Copy_jpg_2.jpg",
+   "label": "normal",
+   "pred": "passing",
+   "cam_in_person": 0.8081088430259188,
+   "person_area": 0.7551020408163265
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0012_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7880932127498165,
+   "person_area": 0.8167099909584087
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0012_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8243481539989745,
+   "person_area": 0.8049501050420168
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0012_jpg_3.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8907930836529626,
+   "person_area": 0.8928571428571429
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0012_jpg_4.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8929592147688717,
+   "person_area": 0.6600913621262459
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0020_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9372690251847898,
+   "person_area": 0.746482683982684
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0021_jpg.jpg",
+   "label": "normal",
+   "pred": "phone_use",
+   "cam_in_person": 0.7824385358015645,
+   "person_area": 0.7638369483919222
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0021_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9620908066224968,
+   "person_area": 0.7990433673469388
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0024_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9239376859715154,
+   "person_area": 0.7128180039138943
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0025_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.7981408683256863,
+   "person_area": 0.7541775884665793
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0025_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.9610092065306792,
+   "person_area": 0.8083835807050093
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0054_jpg.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.749053605453618,
+   "person_area": 0.7290521978021978
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0054_jpg_2.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8652900445115818,
+   "person_area": 0.7025724893917963
+  },
+  {
+   "path": "sj-data/images/normal/07_video9_mp4-0054_jpg_3.jpg",
+   "label": "normal",
+   "pred": "normal",
+   "cam_in_person": 0.8159107446011913,
+   "person_area": 0.7214506172839507
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_001__t00012p25__f00050_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8197415683320288,
+   "person_area": 0.7763172398589065
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_001__t00012p50__f00051_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8106306871041103,
+   "person_area": 0.807558400718778
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_001__t00012p75__f00052_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8137060119883903,
+   "person_area": 0.7878899186256781
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_001__t00013p25__f00054_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8065797281250867,
+   "person_area": 0.7726004464285714
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00005p00__f00021_jpg.jpg",
+   "label": "note",
+   "pred": "normal",
+   "cam_in_person": 0.8476454722554241,
+   "person_area": 0.7857142857142857
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00005p25__f00022_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9004632066519586,
+   "person_area": 0.8063011828935396
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00005p50__f00023_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8989019842966586,
+   "person_area": 0.8007741862567812
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00005p75__f00024_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9118193971789467,
+   "person_area": 0.791580815018315
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00006p00__f00025_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9012964043181706,
+   "person_area": 0.8000288018433179
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00006p25__f00026_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.805644368712304,
+   "person_area": 0.7619235985533453
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00006p50__f00027_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7996599369017398,
+   "person_area": 0.808146628216504
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00006p75__f00028_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8149206323527434,
+   "person_area": 0.7657338850174216
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00007p00__f00029_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8040717564912093,
+   "person_area": 0.7708960843373494
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00007p25__f00030_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8335384106803497,
+   "person_area": 0.7858199492814878
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00007p50__f00031_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.793945471330458,
+   "person_area": 0.77734375
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00007p75__f00032_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7825535324745161,
+   "person_area": 0.7800522648083623
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00008p00__f00033_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7898514493027382,
+   "person_area": 0.7445987654320988
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00008p25__f00034_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8044069739763938,
+   "person_area": 0.7551720383275261
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00008p50__f00035_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8224711901440009,
+   "person_area": 0.7617254733218589
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00008p75__f00036_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8127344763842107,
+   "person_area": 0.7761324041811847
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00009p00__f00037_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8033234457619742,
+   "person_area": 0.7753246753246753
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00009p25__f00038_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7825802438100431,
+   "person_area": 0.7629573170731707
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00009p50__f00039_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7976641782937715,
+   "person_area": 0.744809595524957
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00009p75__f00040_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8082758607151803,
+   "person_area": 0.7441558441558441
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00010p00__f00041_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8352484313233841,
+   "person_area": 0.7706540447504303
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00010p25__f00042_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7768884651923472,
+   "person_area": 0.7604166666666666
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00010p50__f00043_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8227986083106555,
+   "person_area": 0.7930672268907563
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00010p75__f00044_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7799042042833654,
+   "person_area": 0.7294591246903386
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00011p00__f00045_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.827826875947824,
+   "person_area": 0.7714497041420119
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00011p25__f00046_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8536655798978868,
+   "person_area": 0.8035714285714286
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00011p50__f00047_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.762951079908001,
+   "person_area": 0.7551020408163265
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00011p75__f00048_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8086226933480524,
+   "person_area": 0.7924767540152156
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00012p00__f00049_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7977705165896594,
+   "person_area": 0.782967032967033
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00012p25__f00050_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7740372758990279,
+   "person_area": 0.7368421052631579
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00012p50__f00051_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7890394982365684,
+   "person_area": 0.7845588235294118
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00013p00__f00053_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7801513169486317,
+   "person_area": 0.7361344537815127
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00013p50__f00055_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8238204979560625,
+   "person_area": 0.7669117647058824
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00013p75__f00056_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8341680012868891,
+   "person_area": 0.7675438596491229
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00014p50__f00059_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7582687048130787,
+   "person_area": 0.7288258180367119
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00015p25__f00062_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7401541831287799,
+   "person_area": 0.7370974401321222
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00015p50__f00063_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8253820199191225,
+   "person_area": 0.7747661564625851
+  },
+  {
+   "path": "sj-data/images/note/01_Cheat_Sheet__CS_003__t00015p75__f00064_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7540099894885591,
+   "person_area": 0.7669172932330827
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_115_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8358632132248763,
+   "person_area": 0.7735529556650246
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_156_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8496034986661285,
+   "person_area": 0.8433113129644921
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_170_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8862425435775133,
+   "person_area": 0.8406593406593407
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_19_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9033589287012396,
+   "person_area": 0.8177570093457944
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_213_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8174733505270795,
+   "person_area": 0.8286594567404426
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_286_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9333718315290186,
+   "person_area": 0.8248343151693667
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_316_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9654572759564605,
+   "person_area": 0.8289835164835165
+  },
+  {
+   "path": "sj-data/images/note/01_Su-_du-ng_ta-i_lie-u_386_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.6686144578302089,
+   "person_area": 0.7878151260504201
+  },
+  {
+   "path": "sj-data/images/note/04_31-Copy_jpg.jpg",
+   "label": "note",
+   "pred": "passing",
+   "cam_in_person": 0.7974321984304472,
+   "person_area": 0.7428061224489796
+  },
+  {
+   "path": "sj-data/images/note/04_IMG_6369_jpg.jpg",
+   "label": "note",
+   "pred": "passing",
+   "cam_in_person": 0.8433502240058728,
+   "person_area": 0.7350677339901478
+  },
+  {
+   "path": "sj-data/images/note/04_IMG_6434-Copy_jpg.jpg",
+   "label": "note",
+   "pred": "looking_around",
+   "cam_in_person": 0.880366564841151,
+   "person_area": 0.7482377819548872
+  },
+  {
+   "path": "sj-data/images/note/04_IMG_6481_jpg.jpg",
+   "label": "note",
+   "pred": "passing",
+   "cam_in_person": 0.7988986685925679,
+   "person_area": 0.706158424908425
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_212_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8273218287978141,
+   "person_area": 0.7594034954407295
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_226_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9168153574125435,
+   "person_area": 0.868663594470046
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_245_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7301909643345841,
+   "person_area": 0.7688085480093677
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_250_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.7843645479675423,
+   "person_area": 0.7611607142857143
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_358_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9120865743747566,
+   "person_area": 0.8580508474576272
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_39_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.9002489948349544,
+   "person_area": 0.8161272321428571
+  },
+  {
+   "path": "sj-data/images/note/05_Su-_du-ng_ta-i_lie-u_88_jpg.jpg",
+   "label": "note",
+   "pred": "note",
+   "cam_in_person": 0.8685846804863773,
+   "person_area": 0.8934585492227979
+  },
+  {
+   "path": "sj-data/images/looking_around/01_Cuplikan-layar-2024-10-23-111959_png.jpg",
+   "label": "looking_around",
+   "pred": "normal",
+   "cam_in_person": 0.9063270787781853,
+   "person_area": 0.9361898291925466
+  },
+  {
+   "path": "sj-data/images/looking_around/01_Cuplikan-layar-2024-10-23-112130_png.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8650286625938244,
+   "person_area": 0.8611535523300229
+  },
+  {
+   "path": "sj-data/images/looking_around/02_20251111_201621_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8887310816442715,
+   "person_area": 0.8207908163265306
+  },
+  {
+   "path": "sj-data/images/looking_around/02_20251111_201621_jpg_2.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8917628297898509,
+   "person_area": 0.6643297283702213
+  },
+  {
+   "path": "sj-data/images/looking_around/02_20251111_201729_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9390034682347831,
+   "person_area": 0.7675324675324675
+  },
+  {
+   "path": "sj-data/images/looking_around/02_20251111_201729_jpg_2.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9401743821291828,
+   "person_area": 0.7241000566893424
+  },
+  {
+   "path": "sj-data/images/looking_around/02_20251111_201730_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9117371841867263,
+   "person_area": 0.7783625491480997
+  },
+  {
+   "path": "sj-data/images/looking_around/02_20251111_201730_jpg_2.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9599770292892736,
+   "person_area": 0.7900261324041812
+  },
+  {
+   "path": "sj-data/images/looking_around/04_12_JPG_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8833573920331822,
+   "person_area": 0.7433473389355743
+  },
+  {
+   "path": "sj-data/images/looking_around/04_18_JPG-Copy_jpg.jpg",
+   "label": "looking_around",
+   "pred": "normal",
+   "cam_in_person": 0.8080110575225187,
+   "person_area": 0.8130393096836049
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4367_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9557619724504641,
+   "person_area": 0.7666666666666667
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4368_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9698060336496965,
+   "person_area": 0.8303571428571429
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4433_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9818324787419282,
+   "person_area": 0.8498086734693877
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4449_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9491121056788961,
+   "person_area": 0.7894629225736096
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4453_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9364207874628325,
+   "person_area": 0.8166977611940298
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4463_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.928067325359558,
+   "person_area": 0.7729122899159664
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4477_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9669123311571813,
+   "person_area": 0.7775013631406761
+  },
+  {
+   "path": "sj-data/images/looking_around/04_4844_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9470994764366296,
+   "person_area": 0.7755275974025974
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5085_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9641593029837464,
+   "person_area": 0.7571428571428571
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5096_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9180892729960987,
+   "person_area": 0.7674941927990708
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5100_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.857151414706809,
+   "person_area": 0.767590618336887
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5102_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9649587638609579,
+   "person_area": 0.7919183298319328
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5129_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8785166339878006,
+   "person_area": 0.7768588992974239
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5138_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8441152578176486,
+   "person_area": 0.7658730158730159
+  },
+  {
+   "path": "sj-data/images/looking_around/04_5144_png_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8246484374984788,
+   "person_area": 0.7814178302900108
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6294_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8580629157673175,
+   "person_area": 0.6723449248120301
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6294_jpg_2.jpg",
+   "label": "looking_around",
+   "pred": "phone_use",
+   "cam_in_person": 0.9031736016357986,
+   "person_area": 0.8817630597014925
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6294_jpg_3.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9933065644470601,
+   "person_area": 0.9718324829931972
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6294_jpg_4.jpg",
+   "label": "looking_around",
+   "pred": "normal",
+   "cam_in_person": 0.6240601118986585,
+   "person_area": 0.7126074113856069
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6294_jpg_5.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8353926203307185,
+   "person_area": 0.7560170807453416
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6294_jpg_6.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9442606607128218,
+   "person_area": 0.8650692419825073
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6345_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9368900856867197,
+   "person_area": 0.7413690476190476
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6345_jpg_2.jpg",
+   "label": "looking_around",
+   "pred": "note",
+   "cam_in_person": 0.7458816388345962,
+   "person_area": 0.6729691876750701
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6357_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8727912627976665,
+   "person_area": 0.7673665620094191
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6382_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9439673108905041,
+   "person_area": 0.7643849206349206
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6405_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9647605672894151,
+   "person_area": 0.7406050106609808
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6444_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9509550094326916,
+   "person_area": 0.7253366510538641
+  },
+  {
+   "path": "sj-data/images/looking_around/04_IMG_6463-Copy_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9843674325975773,
+   "person_area": 0.7922619047619047
+  },
+  {
+   "path": "sj-data/images/looking_around/08_12_JPG.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8534609558486966,
+   "person_area": 0.7058823529411765
+  },
+  {
+   "path": "sj-data/images/looking_around/08_53_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9011334371205224,
+   "person_area": 0.7995093307593307
+  },
+  {
+   "path": "sj-data/images/looking_around/08_80_JPG.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9690183066035382,
+   "person_area": 0.7749125874125874
+  },
+  {
+   "path": "sj-data/images/looking_around/08_80_JPG_2.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9728222571510449,
+   "person_area": 0.6765819099378882
+  },
+  {
+   "path": "sj-data/images/looking_around/08_80_JPG_3.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.924144687908399,
+   "person_area": 0.8063759157509157
+  },
+  {
+   "path": "sj-data/images/looking_around/08_83_JPG.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8798779471386988,
+   "person_area": 0.7167338709677419
+  },
+  {
+   "path": "sj-data/images/looking_around/08_83_JPG_2.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9040774121034524,
+   "person_area": 0.6903467908902692
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6294_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.8989508743705121,
+   "person_area": 0.689438439849624
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6294_jpg_2.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9382624681301538,
+   "person_area": 0.9107142857142857
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6294_jpg_3.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.6778423891245653,
+   "person_area": 0.6578073089700996
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6294_jpg_5.jpg",
+   "label": "looking_around",
+   "pred": "normal",
+   "cam_in_person": 0.7636010261669677,
+   "person_area": 0.8290816326530612
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6294_jpg_6.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.939385433435307,
+   "person_area": 0.8118556701030928
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6441_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9740311878418725,
+   "person_area": 0.7475786924939467
+  },
+  {
+   "path": "sj-data/images/looking_around/08_IMG_6464_jpg.jpg",
+   "label": "looking_around",
+   "pred": "looking_around",
+   "cam_in_person": 0.9680723739771859,
+   "person_area": 0.7497955288985824
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_0000000185_jpg.rf.3457cb5644c28ac790c31cfcff4254be.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8462032815564685,
+   "person_area": 0.8692879325643301
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_135_jpg.rf.ef18846b4788328e83292a0e701b6f24.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6419011714616327,
+   "person_area": 0.55379243281471
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_60_jpg.rf.905c16e71f89dd8821e8d2b07efb401e.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9349579970582184,
+   "person_area": 0.9776785714285714
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_ambient_Frame02401_jpg.rf.b2f907f645aa9a1379c025303cb6ff84.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9803702651114831,
+   "person_area": 0.9813084112149533
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_ambient_Imageset449401_jpg.rf.7873fc42203bd433727eafad7528a70e.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8842504672321618,
+   "person_area": 0.8496519370460048
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_classroom_student_IMG_2703_JPG.rf.10cd65e12c8f45498820a2936e55bcc3.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8298958390869157,
+   "person_area": 0.7841528852920479
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_classroom_student_IMG_6437_JPG.rf.b272ff3e634993afcb3369bc78e8936d.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8272511756484747,
+   "person_area": 0.8976418318523581
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_classroom_student_IMG_7921_JPG.rf.cfa2a8449d8de56a406d811c0ae90c17.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9824294966068576,
+   "person_area": 0.9596605534105535
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_classroom_student_IMG_E7978_JPG.rf.996fa292d0b4e64b81b93da89bed5483.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9643199654432975,
+   "person_area": 0.9186390532544378
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_classroom_student_IMG_E7979_JPG.rf.06433979bd26f1e152539cc9690fb2d7.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8926566270014821,
+   "person_area": 0.7909529883381924
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_frame_659_9s_jpg.rf.c4afab88011e7900e958587b85998027.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9946190976796724,
+   "person_area": 0.9771319241982507
+  },
+  {
+   "path": "sj-data/images/phone_use/rftest_student_6_20_000141_jpg.rf.88f268b08de31fe90f2c8ac5a10b6ece.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8881697898067766,
+   "person_area": 0.9241071428571429
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_10_jpg.rf.7b7824cf00556c90c5a16665baae902c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9353446120911793,
+   "person_area": 0.9190401785714286
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_10_jpg.rf.ad6d2b855983fb25c80f5a055809518f.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9999999999983912,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_10_jpg.rf.cfc5525ecfafacfa36195334ec5097d6.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7705778992570368,
+   "person_area": 0.8234001087744742
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_115_jpg.rf.49b93c878d670a8b5122d0bddca53223.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6572438903462653,
+   "person_area": 0.7485902255639098
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_120_jpg.rf.5ff9cfbfa0c43fd6d8ed6b8006a74bbf.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9941622099092793,
+   "person_area": 0.9285714285714286
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_125_jpg.rf.200e0837d13379043eddd25874b35e71.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8285264589678547,
+   "person_area": 0.7196428571428571
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_140_jpg.rf.09aa5f4489b0aee3dabe432f1521ed90.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9999999999983913,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_140_jpg.rf.92273f44a0a84c8f802658f85d5dd771.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8080642316407455,
+   "person_area": 0.7892503536067893
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_145_jpg.rf.d8d60c645aeabdb05649cb34571e3e3c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.648726481573457,
+   "person_area": 0.6990251457725948
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_20_jpg.rf.a02b3519b019fbb8dbc101e0189d15f4.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8450455197843987,
+   "person_area": 0.8882589285714285
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_210_jpg.rf.108121e619b637ed9cda4ea889ed1aca.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.5861800315755776,
+   "person_area": 0.7712264150943396
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_25_jpg.rf.048f32e22dd4b47dd2b8ed21611d5ffa.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9523079507733232,
+   "person_area": 0.9191098081023454
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_25_jpg.rf.69e973b7bdabab14999edba40da6f7f8.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7872465225396844,
+   "person_area": 0.8829973707274321
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_25_jpg.rf.88b3f2ca8b00cd92e4f1e90cf2d13bbd.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6550599756714134,
+   "person_area": 0.7005608028335301
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_25_jpg.rf.c33a7f35c6df52f8ece196eaa5ae320c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8113138250486241,
+   "person_area": 0.8467032967032967
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_35_jpg.rf.36c42470d23358479eb7f58186fc5dc2.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.923768273450249,
+   "person_area": 0.9151785714285714
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_35_jpg.rf.f5378004bd1316372e7888fd1b104939.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9231411229105287,
+   "person_area": 0.9527815934065934
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_40_jpg.rf.3331568f9c88a1135601b78359aaaaa2.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7882615137707362,
+   "person_area": 0.9241071428571429
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_40_jpg.rf.60200c8a2dbfa20a7255e909ad06d95a.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9204257733178337,
+   "person_area": 0.9371227364185111
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_45_jpg.rf.4350768ba4b8305d62775281b588a2f8.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.909178367621777,
+   "person_area": 0.9512160633484162
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_45_jpg.rf.5a3fde2f84293a4d1214b2746cd33f13.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9990485663602011,
+   "person_area": 0.995475113122172
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_45_jpg.rf.994aea5008d8a29e4f5d50bf4f9290b7.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8457425212279196,
+   "person_area": 0.8607322325915291
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_45_jpg.rf.fa2b1fdc8711926b01885208a03f7721.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9710028697329637,
+   "person_area": 0.9632457386363636
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_50_jpg.rf.4506c086716d1eaf427a5a440c7d7241.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8796241755782289,
+   "person_area": 0.9330357142857143
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_50_jpg.rf.9ae07864ccc67c39b0674b40c188343d.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9370204661011147,
+   "person_area": 0.9128440366972477
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_55_jpg.rf.39b457d6b9cce5bf7317a0ccf1ff9492.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9174093779918361,
+   "person_area": 0.8705357142857143
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_55_jpg.rf.6a4a4f0f41de98c73798b8fb03b94516.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9817266059258603,
+   "person_area": 0.9776376146788991
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_5_jpg.rf.2b0cd1b5551b849cbac62f7ed5b7a25c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8668697615144417,
+   "person_area": 0.9241071428571429
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_5_jpg.rf.d3133deece7e386498439a9f5f3b4088.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8476310180687899,
+   "person_area": 0.846579476861167
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_60_jpg.rf.b7cb182a1faf59f62839a03e63ad6a07.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9755681872265658,
+   "person_area": 0.9285714285714286
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_60_jpg.rf.d6a10f6e152d4bc0928c34859f311034.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9663246086196586,
+   "person_area": 0.9679250776397516
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_65_jpg.rf.00052ecc8a1887fca49deb5840d78f83.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9622963328683709,
+   "person_area": 0.9330357142857143
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_65_jpg.rf.0cfe707724294f0cf65ebbf22596810d.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8333747142994556,
+   "person_area": 0.9413361450107681
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_65_jpg.rf.41fb43b4084f58d7631c84c1d3ac450c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9372168258837238,
+   "person_area": 0.9643665158371041
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_65_jpg.rf.b21dfc0b657c1024a66eb00c6fae852c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7398221678798402,
+   "person_area": 0.8166208791208791
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_65_jpg.rf.c9eb73dabfb8627745faddd2bc2964f6.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9810866959455748,
+   "person_area": 0.9910714285714286
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_65_jpg.rf.e778f016323f08cc65238087464a25ea.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8756924390694117,
+   "person_area": 0.9124690338563171
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_70_jpg.rf.6b660c2e04956040fe19ae323a0e72dc.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9953249428803286,
+   "person_area": 0.9651041666666667
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_70_jpg.rf.6bcd9fce0c9ceca31befd855b7e6dc33.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8874884559554822,
+   "person_area": 0.9085628227194492
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_75_jpg.rf.30c9ecdc3bf9cb720c756f19b3f746f8.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.922282168622136,
+   "person_area": 0.8524332810047096
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_75_jpg.rf.61a4db8226002eccf2a251be68b9fb47.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8118355934981281,
+   "person_area": 0.7429245283018868
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_95_jpg.rf.61bd97aba3ca9ef241b8c64b446f542f.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8609134357777818,
+   "person_area": 0.7608516483516483
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Frame02201_jpg.rf.eda61929b08433a9bf68a10ca373a642.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9137716979738285,
+   "person_area": 0.9325081168831169
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Frame07601_jpg.rf.2c822ab9259bff7ca520a663b3fa12b7.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8940833081136823,
+   "person_area": 0.9238095238095239
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Imageset406001_jpg.rf.6274e30e3f202285ed65ef727f8c4cc6.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.894316868556151,
+   "person_area": 0.7
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Imageset432601_jpg.rf.2996151a1cc40480cccf5034072db856.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9645722944368379,
+   "person_area": 0.9510146103896104
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Imageset432801_jpg.rf.947a8bb9759c38a1ae2ba8ef0281b099.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8382557589333347,
+   "person_area": 0.8126899696048632
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Imageset434001_jpg.rf.ede0fab22fb0ada8af408975c717679f.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9698001022336549,
+   "person_area": 0.9742268041237113
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Undergradsess108001_jpg.rf.36a22b7fe7501ccede62aa35a83cf3b2.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8813541293763507,
+   "person_area": 0.9335161755285074
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Undergradsess131201_jpg.rf.97e8f53d474e1102c5120ebf65126660.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9355952368360821,
+   "person_area": 0.9630847953216374
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_ambient_Undergradsess145201_jpg.rf.3b8bd9133e9abf78828a5de5618401a7.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9021459821298282,
+   "person_area": 0.9404761904761905
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG20250624161738_jpg.rf.deffcd13ea4ffa0bc5531ad7ff1b3f76.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9168771156829639,
+   "person_area": 0.9043526785714285
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG20250624162354_jpg.rf.09a931aadc68822e5b73e091e8c170d3.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9927822641807159,
+   "person_area": 0.9072986577181208
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_2413_JPG.rf.291e404f1d900925c8c24b6053517469.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.957684239944975,
+   "person_area": 0.7232658959537572
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_2428_JPG.rf.bfc1d3f693b3b78b63a8a46de14b6ecd.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8691669848944463,
+   "person_area": 0.8829703832752613
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_2429_JPG.rf.2861ce160b38bef11bf835fca7ccbdfc.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.952065489446925,
+   "person_area": 0.8892351752021563
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_2430_JPG.rf.f5bad03340e7b69a103f0cdde25a8d05.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9623284109800614,
+   "person_area": 0.9642857142857143
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_2760_JPG.rf.356262b67accfcf99e08f13f503796dc.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9345035023082525,
+   "person_area": 0.9202981651376146
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_6438_JPG.rf.3f09b933523201ae20d0dfe822b35596.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9722559791337335,
+   "person_area": 0.9553571428571429
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_6500_JPG.rf.cc3700c06eb9f8e41cd7175b682a3095.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8943897942411951,
+   "person_area": 0.9455630466472303
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7371_JPG.rf.5c3fe956e62bb5a729cb711ecf011f15.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9784219309589568,
+   "person_area": 0.9560335497835498
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7416_JPG.rf.5739e71f89503a7b273aeada6e91c26e.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9760759473563244,
+   "person_area": 0.9481885302197802
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7499_JPG.rf.a38c2f257f6b21e8cc726fc1a303bdf7.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8529162196847165,
+   "person_area": 0.831221198156682
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7507_JPG.rf.5ac929541e572e81af5ef4063aa106f1.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8421035581914348,
+   "person_area": 0.8616859243697479
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7576_JPG.rf.334a10dcfef0bd33f683db5854ea7ebc.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9132258770531194,
+   "person_area": 0.9022507440476191
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7690_JPG.rf.5706196f7e3a4cc8fcf6aee8f99cfdf0.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7837473242939124,
+   "person_area": 0.834051724137931
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7830_JPG.rf.8e5124311f4ba75bcc937d74a6609006.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9478446939975741,
+   "person_area": 0.9546908315565032
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7852_JPG.rf.f6f2c6234abc24725076e71aab83123b.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7260024468440861,
+   "person_area": 0.7465359094457455
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7918_JPG.rf.a41b7d939044b18b38bc1b413a4a878e.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9795467430684582,
+   "person_area": 0.9508928571428571
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7966_JPG.rf.e95e30ac30a27a51a3e7c41af059ee83.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9184852975322708,
+   "person_area": 0.9381950384944396
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_7979_JPG.rf.01424549cb07297b9e38f5ff98aa0d73.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9294591920701256,
+   "person_area": 0.9116358125819135
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_8029_JPG.rf.cd8359e63b19b797960e9a9a6ab3d602.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8878827600661247,
+   "person_area": 0.9099186704384724
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2488_JPG.rf.ac1d01e3c9a2bea084ef9b4b19855091.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9048240556709282,
+   "person_area": 0.834094684385382
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2491_JPG.rf.9e48b24591ca2b34b77b514583d4e108.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8639476779673003,
+   "person_area": 0.9241071428571429
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2509_JPG.rf.1c6d715cab55db77e4dffe7c5cdf06a8.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9836758691193719,
+   "person_area": 0.9728860294117647
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2658_JPG.rf.342924608adf8e42f97f56b59aaa0746.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9851626406672588,
+   "person_area": 0.9855958958168903
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2662_JPG.rf.3153691091dc0f9d8420995ca5d7be3e.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8325801204248685,
+   "person_area": 0.6138392857142857
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2672_JPG.rf.9eed3b61461216d06d765066ba0e25a7.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9958920724302063,
+   "person_area": 0.9910714285714286
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E2760_JPG.rf.2fb20699f95b057112977b75a4833fe3.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8749118021606924,
+   "person_area": 0.8641874180865007
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E6360_JPG.rf.3d11b1aea4f7fd69656fcd8221489d8d.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8473583146702701,
+   "person_area": 0.9196428571428571
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E6389_JPG.rf.81c10b61bfd026ef3064c973f3699475.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.99786231629057,
+   "person_area": 0.9935483870967742
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E6508_JPG.rf.4a7b640c76d08f1aec4bd97015d409a3.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9533952860855559,
+   "person_area": 0.8884892086330936
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E7977_JPG.rf.5eea7db47c81b5ff35fb14b60d834f9b.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9212623312223254,
+   "person_area": 0.8338293650793651
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E7998_JPG.rf.5f1ac9a40d4aa458e117c9bdb166d173.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.893928765738417,
+   "person_area": 0.7767078488372093
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_classroom_student_IMG_E8017_JPG.rf.72a9ada8f12f1cc23b75fe53d481ae5b.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8839309298643213,
+   "person_area": 0.9146298882681564
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_frame_1439_7s_jpg.rf.5ac912aa57bbc3b9b03fe37a28c70689.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6437132013379981,
+   "person_area": 0.6635760073260073
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_frame_1829_6s_jpg.rf.c6cd9e8c512f67ad1df25dd3ca885209.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6290782048314214,
+   "person_area": 0.7393590998043053
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_frame_5068_9s_jpg.rf.cb04ad399f0be7e45cab59ddd57831ea.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9499264364019164,
+   "person_area": 0.8816568047337278
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_frame_959_8s_jpg.rf.b423d96c09c9d54016536e9c48e358f1.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9600447887162219,
+   "person_area": 0.9327541827541828
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_output_frame5_0182_jpg.rf.9adae934694513b3132e3bcd82bdc9ce.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.4503058982946431,
+   "person_area": 0.6279392191659272
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_output_frames4_0004_jpg.rf.e4b2fc3bb71e499a82adcfc599392690.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7410696926969623,
+   "person_area": 0.7093641114982578
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_output_frames4_0168_jpg.rf.0140b440b58d0352b824c2e7a0523d4b.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6972853817908969,
+   "person_area": 0.7576530612244898
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_output_frames6_0112_jpg.rf.76d6ecb4a933b026134f1386bb25d6b4.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9870828700451802,
+   "person_area": 0.9459913475699558
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_student_6_20_000299_jpg.rf.57314f3dbb59667c179f889bdc1b0e87.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9032548028692675,
+   "person_area": 0.8775587979094077
+  },
+  {
+   "path": "sj-data/images/phone_use/rftrain_tstudent_D11_20250303075957_frame_2788_png.rf.fe2fa7807c75d71c8733516bf5a9a2f5.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9870131494969497,
+   "person_area": 0.8538449163449163
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_10_jpg.rf.09a8b4605e7ff72da859c30e26fc6233.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9652951532181576,
+   "person_area": 0.96875
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_10_jpg.rf.827052b3ef452c9e4a6facdd49120723.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9030819045152545,
+   "person_area": 0.9464285714285714
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_10_jpg.rf.f464b01d05e84f3c1d96af379eba3ea5.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9117945618617738,
+   "person_area": 0.9375
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_15_jpg.rf.3554020948a8801ddd81de77d3d44653.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9759621250759215,
+   "person_area": 0.9814951887490747
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_15_jpg.rf.5dd4340ac24a18f1581310f33fe801ca.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6302642217313565,
+   "person_area": 0.8247369260204082
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_15_jpg.rf.d9dd017b848aac85131d39561defee4b.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9999999999989264,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_20_jpg.rf.a3c23bc1852c76d48a1ea85156a82637.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9846891937756143,
+   "person_area": 0.9545454545454546
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_25_jpg.rf.33af615165725b45aa87708a7c877b14.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9671991322311252,
+   "person_area": 0.927704081632653
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_30_jpg.rf.4f54e4a73222d8bbee5fc2e09dbd78d5.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9114792431406922,
+   "person_area": 0.9237244897959184
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_30_jpg.rf.bee86abd9b5bf6b6ecd1de8cf171b6c3.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.6263827541717174,
+   "person_area": 0.7371134020618557
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_40_jpg.rf.bd08cd433232eba101597f531803353e.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9676509233944022,
+   "person_area": 0.9581151832460733
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_55_jpg.rf.7ddbf5407b9e7827f8f9d6e9797b3b66.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9622747317153098,
+   "person_area": 0.9553571428571429
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_5_jpg.rf.81a834b0f04ea33c0af038d21c216c05.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9946645040089097,
+   "person_area": 0.9776785714285714
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_60_jpg.rf.1febd02e6a3ea0f7955184c604911cd3.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8884478533773488,
+   "person_area": 0.9217877094972067
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_70_jpg.rf.d8b3a3865fc1b5cdc75097d0f18afcde.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8502793061520489,
+   "person_area": 0.8482587064676617
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_90_jpg.rf.245e1597f2066e78217e9597b562f3f8.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9038108500833708,
+   "person_area": 0.934013102282333
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_90_jpg.rf.2b4d533c959153f8439a4ed22ab0a7ff.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7284834368523609,
+   "person_area": 0.8023255813953488
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_ambient_Frame02801_jpg.rf.c20c890a34c3942de398e85f51d9949f.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9900248471973649,
+   "person_area": 0.9728866317169069
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_ambient_Imageset434201_jpg.rf.eee8b81294e94d211eccf51c48a3045a.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9999999999989854,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_ambient_Imageset454601_jpg.rf.af03aa1697e0780868342811697ef060.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9826124041666525,
+   "person_area": 0.9564092356687898
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_ambient_Imageset455001_jpg.rf.36bcb0650fb6bbf9b372c73c49c5b405.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9290376073420424,
+   "person_area": 0.8463100880162492
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_ambient_Imageset457401_jpg.rf.c60bf032b967fb7878f990d1f38c3312.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8480716852277388,
+   "person_area": 0.8625
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG20250624161730_jpg.rf.f1c79cb36834ce48e3a477b32b8c140f.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9999999999980109,
+   "person_area": 1.0
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG20250624161927_jpg.rf.fc5d8f2084aa7f8711bf3d44efde2ca6.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8949521498124928,
+   "person_area": 0.7785714285714286
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG_2701_JPG.rf.ecf9c4a6762f6bc81b4c4f263f9ac4fe.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8484083850896685,
+   "person_area": 0.8234078114004222
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG_7373_JPG.rf.5db1c2229238ce064110d91978c27010.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9507016400891295,
+   "person_area": 0.9330357142857143
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG_7713_JPG.rf.74054d28e290f626fb15b76e0ccded4d.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.7694731117960383,
+   "person_area": 0.7008495145631068
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG_E2507_JPG.rf.eefd324e5cd775fcaa815f777f45c05c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.5967752472442086,
+   "person_area": 0.7738797169811321
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG_E2666_JPG.rf.620c33fbc83336c70c470d3afd05889c.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.9680293412348141,
+   "person_area": 0.9680934873949579
+  },
+  {
+   "path": "sj-data/images/phone_use/rfvalid_classroom_student_IMG_E8079_JPG.rf.8ee9a305ad5b01a164e7201622206fe6.jpg",
+   "label": "phone_use",
+   "pred": "phone_use",
+   "cam_in_person": 0.8436844363897761,
+   "person_area": 0.9333391123439667
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_106_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8150328781369852,
+   "person_area": 0.8117517956903432
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_106_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.6418315510996506,
+   "person_area": 0.7488970588235294
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_108_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8111219978592933,
+   "person_area": 0.8196980337078652
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_108_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7488237814711987,
+   "person_area": 0.778993328100471
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_116_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8589498482440671,
+   "person_area": 0.7484008528784648
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_116_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8562505973729747,
+   "person_area": 0.8105661619486504
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_119_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7559721776978082,
+   "person_area": 0.7091584158415841
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_119_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8367929089938848,
+   "person_area": 0.788396860986547
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_121_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.6974494283184256,
+   "person_area": 0.7784256559766763
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_121_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8566562177413992,
+   "person_area": 0.7939512072434608
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_123_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7062616453743716,
+   "person_area": 0.7763932496075353
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_123_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8865081081393151,
+   "person_area": 0.8025210084033614
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_124_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.6746267569125669,
+   "person_area": 0.7534249811035525
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_124_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8642283298953953,
+   "person_area": 0.7589285714285714
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_124_jpg_3.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8706744646710639,
+   "person_area": 0.6961770623742455
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_12_png_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.5969594035160594,
+   "person_area": 0.7638157894736842
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_12_png_jpg_2.jpg",
+   "label": "passing",
+   "pred": "normal",
+   "cam_in_person": 0.9807890866969696,
+   "person_area": 0.9827586206896551
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_12_png_jpg_3.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8759373700566422,
+   "person_area": 0.9169986263736264
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_12_png_jpg_4.jpg",
+   "label": "passing",
+   "pred": "phone_use",
+   "cam_in_person": 0.9234368442558603,
+   "person_area": 0.9047619047619048
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_12_png_jpg_5.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.5524880447306008,
+   "person_area": 0.7523553900087643
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_149_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8390109042697246,
+   "person_area": 0.8139606649111257
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_149_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9024682877963863,
+   "person_area": 0.842987115732369
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_154_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8835819442768571,
+   "person_area": 0.7544117647058823
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_154_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8288370721391173,
+   "person_area": 0.7934956105347167
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_170_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.923083912128684,
+   "person_area": 0.8070211038961039
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_170_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7848554021852534,
+   "person_area": 0.7946919152276295
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_199_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.6652913522015642,
+   "person_area": 0.7995093307593307
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_199_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7503086150275275,
+   "person_area": 0.8020581113801453
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_200_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7073571005318234,
+   "person_area": 0.8012534340659341
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_200_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8536219898385375,
+   "person_area": 0.8378798342541437
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_201_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7520600885393042,
+   "person_area": 0.782967032967033
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_201_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8861041519790261,
+   "person_area": 0.7974903474903475
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_204_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8521889597376895,
+   "person_area": 0.8246658312447787
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_204_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.739916437677339,
+   "person_area": 0.7753246753246753
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_206_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9337981876418698,
+   "person_area": 0.8261641673243884
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_206_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7339399377660787,
+   "person_area": 0.7647009966777408
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_37_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7826799834013882,
+   "person_area": 0.8198832417582418
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_37_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9275140414837943,
+   "person_area": 0.7466863033873343
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_39_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8988420843938876,
+   "person_area": 0.7463235294117647
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_39_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7405820488555529,
+   "person_area": 0.8024316109422492
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_43_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9341243138979112,
+   "person_area": 0.7196969696969697
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_43_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8400457521816954,
+   "person_area": 0.7564344399731724
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_44_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9225512542431641,
+   "person_area": 0.7482689504373178
+  },
+  {
+   "path": "sj-data/images/passing/01_Trao_do-i_ba-i_44_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7505845634915264,
+   "person_area": 0.7800378429517503
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_107_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7527737079999031,
+   "person_area": 0.7923728813559322
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_107_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8187439342071768,
+   "person_area": 0.8242218675179569
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_109_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8616396275306007,
+   "person_area": 0.8678417487684729
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_109_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.6955245939432456,
+   "person_area": 0.7781324820430966
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_117_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7425459482193376,
+   "person_area": 0.7027592816787732
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_117_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7363875394980204,
+   "person_area": 0.7920854271356784
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_120_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.6712626304976451,
+   "person_area": 0.7308673469387755
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_120_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8621991103027529,
+   "person_area": 0.7750282805429864
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_150_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7707891907577389,
+   "person_area": 0.7444897959183674
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_151_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8440862216360111,
+   "person_area": 0.7746559633027523
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_151_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.682911130675228,
+   "person_area": 0.7657153179190751
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_152_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8490871721106312,
+   "person_area": 0.8077781593406593
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_152_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8727229557550235,
+   "person_area": 0.7963133640552995
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_155_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8133751967558904,
+   "person_area": 0.8307215743440233
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_155_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7553442853849852,
+   "person_area": 0.6745916389811739
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_203_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9096379327281912,
+   "person_area": 0.8043411330049262
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_203_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8159131447460838,
+   "person_area": 0.7641438584779706
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_205_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7306761309554376,
+   "person_area": 0.7358490566037735
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_205_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.937193943691516,
+   "person_area": 0.8376623376623377
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_38_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7831026308457117,
+   "person_area": 0.783188439849624
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_38_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9052161202744267,
+   "person_area": 0.7808314732142857
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_40_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.9293938818153286,
+   "person_area": 0.7748917748917749
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_40_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7329039202852935,
+   "person_area": 0.7692953020134228
+  },
+  {
+   "path": "sj-data/images/passing/05_Trao_do-i_ba-i_41_jpg_2.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.7566485100921462,
+   "person_area": 0.7989904295051354
+  },
+  {
+   "path": "sj-data/images/passing/08_IMG_6428_jpg.jpg",
+   "label": "passing",
+   "pred": "passing",
+   "cam_in_person": 0.8258012656908931,
+   "person_area": 0.6723840852130326
+  }
+ ]
+}

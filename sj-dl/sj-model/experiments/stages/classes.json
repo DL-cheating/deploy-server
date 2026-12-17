@@ -1,0 +1,30 @@
+{
+ "classes": [
+  "normal",
+  "note",
+  "passing",
+  "looking_around",
+  "phone_use"
+ ],
+ "warning_classes": [
+  "note",
+  "passing",
+  "looking_around",
+  "phone_use"
+ ],
+ "model": "convnext_tiny.fb_in22k_ft_in1k",
+ "source_checkpoint": "models/s5_convnext_t/best.pt",
+ "img_size": 224,
+ "resize": "letterbox",
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "status": "provisional (Stage 5 val best; external generalization not solved)"
+}

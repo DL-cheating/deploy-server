@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시험 등록</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .form-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="exams"></aside>
+
+    <main class="screen">
+      <form data-exam-form class="screen__body" action="exam-detail.html">
+        <a class="back" href="exams.html"><img src="../icon/chevron-left.svg" alt="" />시험 목록</a>
+
+        <div class="stack-15">
+          <h1 class="page-title">시험 등록</h1>
+
+          <div class="stack-20">
+            <div class="stack-15">
+              <section class="card card--r9 form-card">
+                <h2 class="section-title">시험 기본 정보</h2>
+
+                <label class="field">
+                  <span class="field__label">시험명<em>*</em></span>
+                  <span class="input"><input name="title" value="제586회 TOEIC 정기시험 (Listening &amp; Reading)" required /></span>
+                </label>
+
+                <div class="fields-row">
+                  <label class="field">
+                    <span class="field__label">시험지역<em>*</em></span>
+                    <span class="input"><input name="region" value="대구광역시" required /></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">시험장<em>*</em></span>
+                    <span class="input"><input name="site" value="대구남산고등학교 고사장" required /></span>
+                  </label>
+                </div>
+
+                <div class="fields-row">
+                  <label class="field">
+                    <span class="field__label">시험 날짜<em>*</em></span>
+                    <span class="input date-field">
+                      <input name="date" value="2026.12.27(일)" required />
+                      <button class="date-field__btn" type="button" aria-label="달력에서 날짜 선택"><img src="../icon/calendar-gray.svg" alt="" /></button>
+                      <input class="date-field__picker" type="date" value="2026-12-27" tabindex="-1" aria-hidden="true" />
+                    </span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">시작 시간<em>*</em></span>
+                    <span class="input"><input name="start" value="10:10" required /></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">총 소요시간<em>*</em></span>
+                    <span class="input"><input name="duration" value="2:00" required /></span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="card card--r9 form-card">
+                <div class="row-between">
+                  <h2 class="section-title">수험실 설정</h2>
+                  <span class="badge badge--navy">수험실 1개 · 총 25석</span>
+                </div>
+
+                <div class="fields-row">
+                  <label class="field">
+                    <span class="field__label">수험실명<em>*</em></span>
+                    <span class="input"><input name="room" value="20고사실" required /></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">좌석 행 수<em>*</em></span>
+                    <span class="input"><input name="rows" value="5" inputmode="numeric" required /><span class="input__unit">행</span></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">좌석 열 수<em>*</em></span>
+                    <span class="input"><input name="cols" value="4" inputmode="numeric" required /><span class="input__unit">열</span></span>
+                  </label>
+                </div>
+
+                <p class="muted-13">시험 등록 후 수험자 명단을 등록하고 감독관 인증코드를 발급할 수 있습니다.</p>
+              </section>
+            </div>
+
+            <div class="actions">
+              <p class="muted-13">* 필수 입력 항목</p>
+              <div class="actions__group">
+                <a class="btn btn--h40 btn--muted" href="exams.html">취소</a>
+                <button class="btn btn--h40 btn--primary" type="submit">시험 등록</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

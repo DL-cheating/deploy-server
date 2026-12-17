@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실시간 감지</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="live">
+  <main class="stage live" id="stage">
+    <!-- 웹캠 헤더 -->
+    <header class="live-header">
+      <div class="live-header__left">
+        <div class="live-header__time" id="clock-wrap">
+          <img src="../icon/rec-dot.svg" alt="" />
+          <span id="clock">00:00:00</span>
+        </div>
+        <span class="live-header__status" id="exam-status" hidden>시험 중</span>
+      </div>
+
+      <div class="live-header__right">
+        <div class="live-header__meta">
+          <span class="live-header__item">
+            <img src="../icon/edit.svg" alt="" />
+            <span id="room-label"></span>
+          </span>
+          <span class="live-header__item">
+            <span class="icon-15"><img src="../icon/person.svg" alt="" /></span>
+            <span id="count-label"></span>
+          </span>
+        </div>
+
+        <button type="button" class="live-header__bell" id="bell" aria-label="행동 감지 알림" aria-expanded="false" aria-controls="alert-panel">
+          <img src="../icon/bell.png" alt="" />
+          <span class="live-header__badge" id="bell-badge" hidden>
+            <img src="../icon/rec-dot.svg" alt="" />
+            <span id="bell-count">0</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 웹캠 화면 -->
+    <section class="live-view" id="view">
+      <!-- 카메라가 없을 때: 검정 기본 화면 -->
+      <div class="sample-layer" id="cam-fallback" data-cover="723x367">
+        <div class="faces" id="faces-sample"></div>
+      </div>
+
+      <video class="live-view__video" id="cam-video" muted playsinline hidden></video>
+      <div class="faces" id="faces"></div>
+
+      <!-- 행동 경고 카드: 종료 후 작성·쪽지 사용·물건 건네기·휴대폰 사용·두리번거리기 (script.js showWarning) -->
+      <div class="warning" id="warning" role="alert" hidden>
+        <b class="warning__head">해당 학생에게 주의를 주십시오</b>
+        <div class="warning__body">
+          <b id="warning-action"></b>
+          <div class="warning__who">
+            <b class="warning__seat" id="warning-seat"></b>
+            <b class="warning__name" id="warning-name"></b>
+            <b class="warning__no" id="warning-no"></b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 촬영 시작 → 시험 시작 → 시험 종료 → 촬영 종료 -->
+      <button type="button" class="rec-btn" id="control-btn">
+        <span class="rec-btn__icon"><img id="control-icon" src="../icon/video.svg" alt="" /></span>
+        <span id="control-label">촬영 시작</span>
+      </button>
+
+      <!-- 행동 감지 알림 사이드바 -->
+      <aside class="alert-panel" id="alert-panel" aria-label="행동 감지 알림">
+        <p class="alert-panel__title">행동 감지 알림</p>
+        <ol class="alert-panel__list" id="alert-list"></ol>
+        <p class="alert-panel__empty" id="alert-empty">감지된 행동이 없습니다</p>
+      </aside>
+    </section>
+
+    <!-- 데이터 전송 페이지로 넘어가는 애니메이션 (3초) -->
+    <div class="leave" id="leave" role="status" aria-label="데이터 전송 준비 중" hidden>
+      <span class="leave__dot"></span>
+      <span class="leave__dot"></span>
+      <span class="leave__dot"></span>
+    </div>
+  </main>
+</body>
+</html>

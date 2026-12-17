@@ -1,0 +1,686 @@
+{
+ "all": {
+  "n": 2334,
+  "support": {
+   "normal": 1963,
+   "note": 178,
+   "passing": 38,
+   "looking_around": 124,
+   "phone_use": 31
+  },
+  "recall": {
+   "normal": 0.938,
+   "note": 0.944,
+   "passing": 0.263,
+   "looking_around": 0.202,
+   "phone_use": 0.0
+  },
+  "macro_recall_present": 0.469,
+  "fpr": 0.062,
+  "fnr": 0.345,
+  "confusion": [
+   [
+    1841,
+    71,
+    2,
+    49,
+    0
+   ],
+   [
+    10,
+    168,
+    0,
+    0,
+    0
+   ],
+   [
+    18,
+    0,
+    10,
+    10,
+    0
+   ],
+   [
+    69,
+    30,
+    0,
+    25,
+    0
+   ],
+   [
+    31,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "r2": {
+  "n": 440,
+  "support": {
+   "normal": 322,
+   "note": 0,
+   "passing": 22,
+   "looking_around": 65,
+   "phone_use": 31
+  },
+  "recall": {
+   "normal": 0.857,
+   "note": null,
+   "passing": 0.0,
+   "looking_around": 0.385,
+   "phone_use": 0.0
+  },
+  "macro_recall_present": 0.31,
+  "fpr": 0.143,
+  "fnr": 0.703,
+  "confusion": [
+   [
+    276,
+    0,
+    0,
+    46,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    10,
+    0
+   ],
+   [
+    40,
+    0,
+    0,
+    25,
+    0
+   ],
+   [
+    31,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "not_r2": {
+  "n": 1894,
+  "support": {
+   "normal": 1641,
+   "note": 178,
+   "passing": 16,
+   "looking_around": 59,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.954,
+   "note": 0.944,
+   "passing": 0.625,
+   "looking_around": 0.0,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.631,
+  "fpr": 0.046,
+  "fnr": 0.178,
+  "confusion": [
+   [
+    1565,
+    71,
+    2,
+    3,
+    0
+   ],
+   [
+    10,
+    168,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    10,
+    0,
+    0
+   ],
+   [
+    29,
+    30,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "r3": {
+  "n": 470,
+  "support": {
+   "normal": 395,
+   "note": 10,
+   "passing": 6,
+   "looking_around": 59,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.911,
+   "note": 0.0,
+   "passing": 0.0,
+   "looking_around": 0.0,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.228,
+  "fpr": 0.089,
+  "fnr": 0.6,
+  "confusion": [
+   [
+    360,
+    32,
+    1,
+    2,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    29,
+    30,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "r3_A": {
+  "n": 152,
+  "support": {
+   "normal": 93,
+   "note": 0,
+   "passing": 0,
+   "looking_around": 59,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.699,
+   "note": null,
+   "passing": null,
+   "looking_around": 0.0,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.349,
+  "fpr": 0.301,
+  "fnr": 0.492,
+  "confusion": [
+   [
+    65,
+    28,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    29,
+    30,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "r3_B": {
+  "n": 114,
+  "support": {
+   "normal": 108,
+   "note": 0,
+   "passing": 6,
+   "looking_around": 0,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 1.0,
+   "note": null,
+   "passing": 0.0,
+   "looking_around": null,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.5,
+  "fpr": 0.0,
+  "fnr": 1.0,
+  "confusion": [
+   [
+    108,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "r3_C": {
+  "n": 112,
+  "support": {
+   "normal": 112,
+   "note": 0,
+   "passing": 0,
+   "looking_around": 0,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.964,
+   "note": null,
+   "passing": null,
+   "looking_around": null,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.964,
+  "fpr": 0.036,
+  "fnr": null,
+  "confusion": [
+   [
+    108,
+    3,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "r3_D": {
+  "n": 92,
+  "support": {
+   "normal": 82,
+   "note": 10,
+   "passing": 0,
+   "looking_around": 0,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.963,
+   "note": 0.0,
+   "passing": null,
+   "looking_around": null,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.481,
+  "fpr": 0.037,
+  "fnr": 1.0,
+  "confusion": [
+   [
+    79,
+    1,
+    0,
+    2,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "person_A": {
+  "n": 670,
+  "support": {
+   "normal": 457,
+   "note": 120,
+   "passing": 10,
+   "looking_around": 83,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.862,
+   "note": 1.0,
+   "passing": 1.0,
+   "looking_around": 0.277,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.785,
+  "fpr": 0.138,
+  "fnr": 0.141,
+  "confusion": [
+   [
+    394,
+    62,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    10,
+    0,
+    0
+   ],
+   [
+    30,
+    30,
+    0,
+    23,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "person_B": {
+  "n": 598,
+  "support": {
+   "normal": 539,
+   "note": 0,
+   "passing": 6,
+   "looking_around": 22,
+   "phone_use": 31
+  },
+  "recall": {
+   "normal": 1.0,
+   "note": null,
+   "passing": 0.0,
+   "looking_around": 0.0,
+   "phone_use": 0.0
+  },
+  "macro_recall_present": 0.25,
+  "fpr": 0.0,
+  "fnr": 1.0,
+  "confusion": [
+   [
+    539,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    31,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "person_C": {
+  "n": 574,
+  "support": {
+   "normal": 508,
+   "note": 48,
+   "passing": 8,
+   "looking_around": 10,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.976,
+   "note": 1.0,
+   "passing": 0.0,
+   "looking_around": 0.0,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.494,
+  "fpr": 0.024,
+  "fnr": 0.242,
+  "confusion": [
+   [
+    496,
+    8,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    48,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "person_D": {
+  "n": 492,
+  "support": {
+   "normal": 459,
+   "note": 10,
+   "passing": 14,
+   "looking_around": 9,
+   "phone_use": 0
+  },
+  "recall": {
+   "normal": 0.898,
+   "note": 0.0,
+   "passing": 0.0,
+   "looking_around": 0.222,
+   "phone_use": null
+  },
+  "macro_recall_present": 0.28,
+  "fpr": 0.102,
+  "fnr": 0.697,
+  "confusion": [
+   [
+    412,
+    1,
+    0,
+    46,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    8,
+    0
+   ],
+   [
+    7,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+[N12_convnext_oldnew_crop224] data=old+new train=[696, 358, 467, 445, 796] (new x1) val_new=117 val_old=416 crop=person/all img=224
+  ep01 loss=0.9790 | new f1=0.2088 acc=0.504 fpr=0.222 fnr=0.593 | old f1=0.8096 fpr=0.237 (170s)
+  ep02 loss=0.3781 | new f1=0.3312 acc=0.607 fpr=0.063 fnr=0.722 | old f1=0.8656 fpr=0.132 (310s)
+  ep03 loss=0.2308 | new f1=0.2171 acc=0.564 fpr=0.000 fnr=0.852 | old f1=0.8924 fpr=0.092 (449s)
+  ep04 loss=0.1612 | new f1=0.2698 acc=0.291 fpr=0.794 fnr=0.000 | old f1=0.9046 fpr=0.132 (588s)
+  ep05 loss=0.0998 | new f1=0.4280 acc=0.632 fpr=0.127 fnr=0.278 | old f1=0.8804 fpr=0.145 (725s)
+  ep06 loss=0.0660 | new f1=0.3675 acc=0.496 fpr=0.349 fnr=0.167 | old f1=0.9086 fpr=0.171 (862s)
+  ep07 loss=0.0488 | new f1=0.4629 acc=0.632 fpr=0.190 fnr=0.204 | old f1=0.8929 fpr=0.263 (1006s)
+  ep08 loss=0.0302 | new f1=0.5120 acc=0.598 fpr=0.397 fnr=0.111 | old f1=0.8773 fpr=0.171 (1149s)
+  ep09 loss=0.0253 | new f1=0.4861 acc=0.667 fpr=0.127 fnr=0.222 | old f1=0.9146 fpr=0.184 (1297s)
+  ep10 loss=0.0208 | new f1=0.5229 acc=0.701 fpr=0.095 fnr=0.352 | old f1=0.8986 fpr=0.118 (1437s)
+  ep11 loss=0.0153 | new f1=0.5208 acc=0.701 fpr=0.095 fnr=0.296 | old f1=0.9168 fpr=0.132 (1587s)
+  ep12 loss=0.0167 | new f1=0.5208 acc=0.701 fpr=0.095 fnr=0.296 | old f1=0.9168 fpr=0.132 (1739s)
+{"exp": "N12_convnext_oldnew_crop224", "model": "convnext_tiny.fb_in22k_ft_in1k", "data": "old+new", "new_repeat": 1, "init_from": "", "img": 224, "crop": "person/all", "aug": "strong", "loss": "ce", "ls": 0.0, "balance": "none", "lr": 0.0001, "epochs": 12, "bs": 32, "wd": 0.05, "seed": 42, "best_epoch": 10, "vn_acc": 0.7009, "vn_macro_f1": 0.5229, "vn_weighted_f1": 0.6769, "vn_fpr": 0.0952, "vn_fnr": 0.3519, "vn_auroc": 0.9095, "vo_acc": 0.9231, "vo_macro_f1": 0.8986, "vo_fpr": 0.1184, "vo_fnr": 0.0441, "params_m": 27.82, "ms_mps": 12.9, "ms_cpu": 463.3, "train_s": 1739}

@@ -1,0 +1,52 @@
+{
+ "key": "final_v4",
+ "label": "최종 모델 final_v4 (ConvNeXt-T 384 + ViT-S 384 앙상블)",
+ "members": [
+  {
+   "path": "weights/final/convnext_t_384.pt",
+   "w": [
+    0.44911010093227527,
+    0.8459530026109662,
+    0.46331236897274636,
+    0.45161290322580644,
+    1.0
+   ],
+   "source": "weights/v4/E08_c_384_all/best.pt",
+   "sha256": "e526b7a3913013379e2f8f17ddd588186cbd16325c49aef607ebe42642741698"
+  },
+  {
+   "path": "weights/final/vit_s_384.pt",
+   "w": [
+    0.5508898990677247,
+    0.15404699738903382,
+    0.5366876310272537,
+    0.5483870967741935,
+    0.0
+   ],
+   "source": "weights/v4/E08_v_384_all/best.pt",
+   "sha256": "c107049a17775340143e586b32f5cb08a3e4692c45cd9322bc2f18a450a5b316"
+  }
+ ],
+ "method": "soft",
+ "normal_bias": 0.0,
+ "mode": "argmax",
+ "smooth_s": 1.0,
+ "min_on_s": 0.5,
+ "min_off_s": 1.5,
+ "note": "목표(새 인물 행동별 재현율 평균 85% 이상) 미달. 선정 근거: experiments/notes.md 12.8, experiments/v4/SELECTION_v4.json",
+ "status": "final",
+ "classes": [
+  "normal",
+  "note",
+  "passing",
+  "looking_around",
+  "phone_use"
+ ],
+ "thresholds": null,
+ "measured": {
+  "set": "독립평가셋 3·4라운드 1,353장 (새 인물 5명, 모델 선정에 사용됨)",
+  "detect": 0.211,
+  "normal_fpr": 0.076
+ },
+ "confirmed_at": "2026-12-16"
+}

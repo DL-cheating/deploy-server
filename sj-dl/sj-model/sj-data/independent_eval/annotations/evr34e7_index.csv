@@ -1,0 +1,12 @@
+path,label,student_id,confidence,video,seat,frame,time_s,x0,y0,x1,y1,box_h,cue
+sj-data/v3_cache/evr34e7/r3_E_f01865.jpg,looking_around,E,high,r3,E,1865,62.2,43,24,213,217,193,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01871.jpg,looking_around,E,high,r3,E,1871,62.4,43,24,214,217,193,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01877.jpg,looking_around,E,high,r3,E,1877,62.6,43,23,212,213,190,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01883.jpg,looking_around,E,high,r3,E,1883,62.8,41,23,203,210,187,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01889.jpg,looking_around,E,high,r3,E,1889,63.0,40,23,199,213,190,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01895.jpg,looking_around,E,high,r3,E,1895,63.2,40,23,200,213,190,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01901.jpg,looking_around,E,high,r3,E,1901,63.4,40,23,200,212,189,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01907.jpg,looking_around,E,high,r3,E,1907,63.6,41,23,202,212,189,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01913.jpg,looking_around,E,high,r3,E,1913,63.8,40,23,200,210,187,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01919.jpg,looking_around,E,high,r3,E,1919,64.0,42,22,208,202,180,B 와 눈 마주침
+sj-data/v3_cache/evr34e7/r3_E_f01925.jpg,looking_around,E,high,r3,E,1925,64.2,44,22,220,204,182,B 와 눈 마주침

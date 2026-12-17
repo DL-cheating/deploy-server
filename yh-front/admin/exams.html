@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시험 관리</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .exam-search {
+      display: flex;
+      align-items: center;
+      width: 225px;
+      padding: 8px 12px;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      background: #fefefe;
+    }
+
+    .exam-search input {
+      width: 100%;
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .exam-filter {
+      font-size: 12px;
+      color: #636974;
+    }
+
+    /* 머리글과 행이 같은 칸 틀을 씀 → 글자·배지·버튼이 머리글 가운데에 맞음
+       칸 폭은 Figma 머리글 위치 기준 (시험명 왼쪽 정렬, 나머지 가운데) */
+    .exam-table {
+      --cols: 330px 144px 222px 108px 110px;
+    }
+
+    .exam-table .thead {
+      display: grid;
+      grid-template-columns: var(--cols);
+      justify-content: space-between; /* 표가 넓어지면 칸 사이 간격을 고르게 벌려 오른쪽 끝까지 */
+      align-items: center;
+      height: 41px;
+      padding: 0 10px 0 14px;
+    }
+
+    .exam-table .thead span,
+    .exam-table .tr__inner > * {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .exam-table .thead span:first-child,
+    .exam-table .tr__inner > :first-child {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .exam-table .tr {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      height: 60px;
+      padding: 7px 10px 7px 14px;
+    }
+
+    .exam-table .tr__inner {
+      display: grid;
+      grid-template-columns: var(--cols);
+      justify-content: space-between;
+      align-items: center;
+      width: 100%; /* 기본 914 (표 938 - 좌우 패딩), 넓은 화면에선 표 폭만큼 */
+    }
+
+    .exam-name {
+      width: 310px; /* 칸 330 안에서 오른쪽 20 여백 */
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    .exam-when {
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* 날짜와 시간 모두 가운데 */
+      gap: 1px;
+      white-space: nowrap;
+    }
+
+    .exam-when b {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+    }
+
+    .exam-site {
+      width: 180px; /* 칸 222 가운데 */
+      font-size: 13px;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    .exam-open {
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="exams"></aside>
+
+    <main class="screen">
+      <div class="screen__body">
+        <div class="page-head">
+          <h1 class="page-title">시험 관리</h1>
+          <a class="btn head-ctrl head-ctrl--primary pre" href="exam-new.html">+  시험 등록</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">전체 시험</span><span class="stat__value" data-stat="total">0개</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">예정</span><span class="stat__value c-blue" data-stat="예정">0개</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">진행 중</span><span class="stat__value c-green" data-stat="진행 중">0개</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">종료</span><span class="stat__value" data-stat="진행 완료">0개</span></div>
+          </div>
+        </div>
+
+        <section class="stack-11">
+          <div class="row-between list-head" style="gap: 10px">
+            <h2 class="section-title section-title--16" style="flex: 1 0 0">시험 목록</h2>
+            <label class="exam-search"><input type="search" placeholder="시험명 검색" aria-label="시험명 검색" /></label>
+            <div class="dd" data-filter=".exam-table">
+              <button class="select exam-filter" type="button">전체 상태<img src="../icon/chevron-down-gray.svg" alt="" /></button>
+              <div class="dd__menu" hidden>
+                <button class="dd__opt badge badge--gray">예정</button>
+                <button class="dd__opt badge badge--blue">진행 중</button>
+                <button class="dd__opt badge badge--green">진행 완료</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table exam-table">
+            <div class="thead">
+              <span>시험명</span>
+              <span>시험 일시</span>
+              <span>시험장</span>
+              <span>상태</span>
+              <span>관리</span>
+            </div>
+            <!-- 행: dummy/exam/exams.json 으로 채움 (admin.js renderExamList) -->
+          </div>
+
+          <p class="muted-12" data-exam-count>총 0개 시험</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

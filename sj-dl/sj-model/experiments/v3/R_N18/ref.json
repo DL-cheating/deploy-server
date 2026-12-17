@@ -1,0 +1,1 @@
+{"checkpoint": "models/v2/N18_vit_ft_s5_crop224_r4/best.pt", "note": "기존 v2 모델. val/test logits 는 v2 폴더에서 복사, ext/seq 는 같은 가중치로 새로 계산."}

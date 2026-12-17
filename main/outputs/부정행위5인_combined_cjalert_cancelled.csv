@@ -1,0 +1,2 @@
+﻿video,seat_id,behavior,start_sec,end_sec,module,detail,alert_sec
+부정행위5인,D05,ear_touch,71.9,73.7,cj,right_ear 검증 탈락 (0.14) → 73.7초에 취소,72.6

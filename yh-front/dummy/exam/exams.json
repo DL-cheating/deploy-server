@@ -1,0 +1,52 @@
+[
+  {
+    "examId": "toeic-586",
+    "title": "제586회 TOEIC 정기시험 (Listening & Reading)",
+    "datetime": "2026년 12월 27일(일) 10:10",
+    "site": "대구남산고등학교 고사장",
+    "siteShort": "대구남산고",
+    "room": "20고사실",
+    "rooms": 30,
+    "scoreReleaseAt": "2027.01.06 12:00"
+  },
+  {
+    "examId": "toeic-585",
+    "title": "제585회 TOEIC 정기시험 (Listening & Reading)",
+    "datetime": "2026년 12월 13일(일) 10:10",
+    "site": "계성고등학교 고사장",
+    "siteShort": "계성고",
+    "room": "7고사실",
+    "rooms": 24,
+    "scoreReleaseAt": "2026.12.22 12:00"
+  },
+  {
+    "examId": "toeic-584",
+    "title": "제584회 TOEIC 정기시험 (Listening & Reading)",
+    "datetime": "2026년 11월 29일(일) 10:10",
+    "site": "경북대학교사범대학부설고등학교 고사장",
+    "siteShort": "경대사대부고",
+    "room": "12고사실",
+    "rooms": 28,
+    "scoreReleaseAt": "2026.12.08 12:00"
+  },
+  {
+    "examId": "toeic-583",
+    "title": "제583회 TOEIC 정기시험 (Listening & Reading)",
+    "datetime": "2026년 11월 15일(일) 10:10",
+    "site": "대구남산고등학교 고사장",
+    "siteShort": "대구남산고",
+    "room": "20고사실",
+    "rooms": 30,
+    "scoreReleaseAt": "2026.11.24 12:00"
+  },
+  {
+    "examId": "toeic-582",
+    "title": "제582회 TOEIC 정기시험 (Listening & Reading)",
+    "datetime": "2026년 11월 8일(일) 10:10",
+    "site": "대구남산고등학교 고사장",
+    "siteShort": "대구남산고",
+    "room": "20고사실",
+    "rooms": 30,
+    "scoreReleaseAt": "2026.11.17 12:00"
+  }
+]

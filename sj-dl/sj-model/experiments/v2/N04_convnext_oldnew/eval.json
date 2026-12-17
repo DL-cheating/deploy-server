@@ -1,0 +1,179 @@
+{
+ "test_new": {
+  "n": 154,
+  "accuracy": 0.6818181818181818,
+  "macro_f1": 0.5126079464880223,
+  "per_class": {
+   "normal": {
+    "precision": 0.631578947368421,
+    "recall": 0.8823529411764706,
+    "f1": 0.7361963190184049,
+    "support": 68
+   },
+   "note": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 13
+   },
+   "passing": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 22
+   },
+   "looking_around": {
+    "precision": 0.6666666666666666,
+    "recall": 0.14285714285714285,
+    "f1": 0.23529411764705882,
+    "support": 14
+   },
+   "phone_use": {
+    "precision": 0.6176470588235294,
+    "recall": 0.5675675675675675,
+    "f1": 0.5915492957746479,
+    "support": 37
+   }
+  },
+  "confusion_matrix": [
+   [
+    60,
+    0,
+    0,
+    1,
+    7
+   ],
+   [
+    9,
+    0,
+    0,
+    0,
+    4
+   ],
+   [
+    0,
+    0,
+    22,
+    0,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    16,
+    0,
+    0,
+    0,
+    21
+   ]
+  ],
+  "fpr_normal_as_warning": 0.11764705882352941,
+  "fnr_warning_as_normal": 0.4069767441860465,
+  "auroc_normal_vs_warning": 0.8122435020519836,
+  "weighted_f1": 0.631446696649171,
+  "macro_precision": 0.5831785345717234,
+  "macro_recall": 0.5185555303202362,
+  "weighted_precision": 0.6307379411094581,
+  "weighted_recall": 0.6818181818181818,
+  "warning_detection_rate": 0.5930232558139534
+ },
+ "test_old": {
+  "n": 404,
+  "accuracy": 0.9554455445544554,
+  "macro_f1": 0.9482712339326446,
+  "per_class": {
+   "normal": {
+    "precision": 0.9710144927536232,
+    "recall": 0.8933333333333333,
+    "f1": 0.9305555555555556,
+    "support": 75
+   },
+   "note": {
+    "precision": 0.9661016949152542,
+    "recall": 0.9344262295081968,
+    "f1": 0.95,
+    "support": 61
+   },
+   "passing": {
+    "precision": 0.9705882352941176,
+    "recall": 0.9565217391304348,
+    "f1": 0.9635036496350365,
+    "support": 69
+   },
+   "looking_around": {
+    "precision": 0.8771929824561403,
+    "recall": 0.9615384615384616,
+    "f1": 0.9174311926605505,
+    "support": 52
+   },
+   "phone_use": {
+    "precision": 0.9668874172185431,
+    "recall": 0.9931972789115646,
+    "f1": 0.9798657718120806,
+    "support": 147
+   }
+  },
+  "confusion_matrix": [
+   [
+    67,
+    1,
+    0,
+    4,
+    3
+   ],
+   [
+    0,
+    57,
+    1,
+    3,
+    0
+   ],
+   [
+    0,
+    1,
+    66,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    50,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    146
+   ]
+  ],
+  "fpr_normal_as_warning": 0.10666666666666667,
+  "fnr_warning_as_normal": 0.0060790273556231,
+  "auroc_normal_vs_warning": 0.9828166160081053,
+  "weighted_f1": 0.9553715568470513,
+  "macro_precision": 0.9503569645275357,
+  "macro_recall": 0.9478034084843981,
+  "weighted_precision": 0.9566221881200284,
+  "weighted_recall": 0.9554455445544554,
+  "warning_detection_rate": 0.993920972644377
+ },
+ "cost": {
+  "params_m": 27.823973,
+  "gmacs": 4.454767104,
+  "latency_ms_mps": 23.05012549913954,
+  "latency_ms_cpu": 452.1553329832386,
+  "fps_mps": 43.38371173021726,
+  "fps_cpu": 2.2116293385332466,
+  "size_mb_fp32": 111.295892,
+  "checkpoint_mb": 106.19351100921631
+ },
+ "checkpoint": "models/v2/N04_convnext_oldnew/best.pt"
+}

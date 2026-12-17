@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 회원가입</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .auth-card {
+      gap: 14px;
+    }
+
+    .auth-fields {
+      gap: 11px;
+    }
+
+    .terms {
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" data-pin-top>
+    <div class="auth">
+      <header class="auth__header">
+        <div class="brand" style="padding: 0">
+          <p class="brand__name">시험 감독 보조 서비스</p>
+          <p class="brand__role">관리자용</p>
+        </div>
+        <a class="btn btn--h36" href="login.html" style="border-radius: 9px">로그인</a>
+      </header>
+
+      <!-- 폼 높이(657)가 캔버스 본문보다 커서 본문만 세로 스크롤 -->
+      <div class="auth__body scroll">
+        <form class="auth-card" style="width: 510px" action="login.html">
+          <div class="auth-card__head">
+            <img src="../icon/shield-check.png" alt="" />
+            <h1 class="page-title">관리자 회원가입</h1>
+          </div>
+
+          <div class="auth-fields">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <label class="auth-field">
+                <span class="auth-field__label">이름</span>
+                <span class="auth-input"><input name="name" placeholder="이름 입력" autocomplete="name" /></span>
+              </label>
+              <label class="auth-field">
+                <span class="auth-field__label">소속 기관</span>
+                <span class="auth-input"><input name="org" placeholder="기관명 입력" autocomplete="organization" /></span>
+              </label>
+            </div>
+            <label class="auth-field">
+              <span class="auth-field__label">이메일</span>
+              <span class="auth-input"><input type="email" name="email" placeholder="name@example.com" autocomplete="email" /></span>
+            </label>
+            <label class="auth-field">
+              <span class="auth-field__label">비밀번호</span>
+              <span class="auth-input">
+                <input type="password" name="password" placeholder="8자 이상 입력" autocomplete="new-password" data-pw-rule />
+                <button type="button" data-reveal>표시</button>
+              </span>
+              <span class="pw-hint" aria-live="polite" hidden></span>
+            </label>
+            <label class="auth-field">
+              <span class="auth-field__label">비밀번호 확인</span>
+              <span class="auth-input">
+                <input type="password" name="password2" placeholder="비밀번호 다시 입력" autocomplete="new-password" data-pw-confirm />
+                <button type="button" data-reveal>표시</button>
+              </span>
+              <span class="pw-hint" aria-live="polite" hidden></span>
+            </label>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="agree" required />
+            <a class="link" href="#">이용약관</a>
+            <span>및</span>
+            <a class="link" href="#">개인정보 처리방침</a>
+            <span>에 동의합니다. (필수)</span>
+          </label>
+
+          <button class="auth-submit" type="submit">회원가입</button>
+
+          <div class="divider"></div>
+
+          <p class="auth-switch"><span>이미 관리자 계정이 있나요?</span><a class="link" href="login.html">로그인</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

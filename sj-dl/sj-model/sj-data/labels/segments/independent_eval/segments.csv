@@ -1,0 +1,50 @@
+student_id,start_s,end_s,label,confidence,source,note
+e01,94,99,phone_use,medium,self,휴대폰 보기(가림) + 왼손 내리기 - 기기는 안 보임
+e01,203,213,looking_around,high,both,두리번거리기
+e02,47.5,57,phone_use,high,both,폰 만지기(대놓고) - 책상 위
+e02,75,81,looking_around,high,both,두리번거리기
+e02,110,115.5,note,medium,visual,작은 쪽지를 손에서 접음
+e02,115.5,117.5,passing,high,both,쪽지 건네기 - 어깨 너머 뒤(e03)로 던짐
+e02,131.5,140.5,phone_use,high,both,폰을 책상 아래로 내려서 봄
+e02,152,157,phone_use,medium,self,책상 아래로 폰 보기 - 끝 시각은 추정
+e02,191,195,looking_around,high,both,옆에 보기
+e02,205,233,phone_use,medium,self,책상 아래로 폰 보기(3:25·3:45) - 화면상 기기는 안 보임
+e02,281.5,313,absent,high,both,자리 이탈 후 복귀
+e03,19.5,23.5,looking_around,high,both,두리번거리기
+e03,40,52,phone_use,medium,self,책상 아래에서 휴대폰 보기 - e02에 가려 기기 안 보임·끝 시각 추정
+e03,99,102,looking_around,medium,self,오른쪽 보기(두리번거리기)
+e03,117.5,119.5,passing,medium,visual,e02가 던진 쪽지를 집음 (receiver)
+e03,143.5,146,passing,medium,self,쪽지 건네기 - 옆자리 쪽으로 팔 뻗음(상대는 화면에 없음)
+e03,210.5,215.5,passing,medium,self,쪽지 가져오기? - 옆으로 팔 뻗으며 응시 (본인도 물음표)
+e03,253,255.5,looking_around,medium,self,두리번거리기
+e03,293,294.5,looking_around,medium,self,두리번거리기
+e03,321,323.5,looking_around,medium,self,두리번거리기
+e04,26,28.5,note,high,both,쪽지보기
+e04,28.5,30.5,looking_around,medium,self,훔쳐보기
+e04,38.5,49,phone_use,high,both,휴대폰 사용
+e04,52,57,looking_around,high,both,두리번거림
+e04,60,65,passing,medium,self,쪽지 건네기 - 화면상 상대/쪽지 확인 안 됨
+e04,76,77.5,looking_around,medium,self,훔쳐보기
+e04,80,82,looking_around,medium,self,훔쳐보기
+e04,126,131,looking_around,high,both,훔쳐보기
+e04,140,150,uncertain,low,both,손 내림·펜 없이 손 움직임 - 화면상 흰 종이를 쥔 것처럼 보임
+e04,152,161,looking_around,high,both,훔쳐보기 및 앞으로 숙임
+e04,218,227.5,phone_use,high,both,휴대폰 사용
+e04,228,243,note,medium,self,쪽지보기 (화면상 230.5~235.5초에 쪽지 확인)
+e04,248,249,looking_around,medium,self,훔쳐보기
+e04,249,257,passing,medium,self,건네기 - 책상 앞쪽으로 팔 내림
+e04,270,271.5,looking_around,medium,self,훔쳐보기
+e05,113.5,119.5,looking_around,high,both,옆사람 시험지 쳐다보기
+e05,135.5,137.5,looking_around,medium,visual,옆으로 몸 돌려 화면 밖으로 손 뻗음
+e05,137.5,166,phone_use,medium,self,책상 밑에서 휴대폰 사용 (138초에 기기 보임)
+e05,167,187,phone_use,high,both,책상 위에서 휴대폰 사용
+e05,187,191,uncertain,low,visual,휴대폰을 시험지 밑으로 숨기는 중
+e05,191,216,phone_use,medium,self,시험지 밑에서 휴대폰 사용
+e05,216,267.5,phone_use,medium,self,책상 밑에서 휴대폰 사용 (218~222초에 기기 보임)
+e05,267.5,270.5,looking_around,high,visual,옆으로 몸 돌려 화면 밖으로 손 뻗음
+e05,270.5,273.5,note,high,visual,노란 쪽지 손에 들고 봄
+e05,273.5,275,uncertain,low,visual,쪽지 든 채 다시 옆으로 손 뻗음
+e05,275,300,note,high,both,쪽지 작성
+e05,300,308,note,medium,visual,쪽지를 손에 쥐고 있음
+e05,308,330,note,high,both,손바닥 쪽지 확인
+ALL,330,337,end,high,both,시험 종료 (5:30)

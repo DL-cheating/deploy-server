@@ -1,0 +1,86 @@
+{
+ "selected": {
+  "smooth_s": 0.0,
+  "min_on_s": 0.5,
+  "min_off_s": 1.5
+ },
+ "selected_result": {
+  "frame": {
+   "macro_f1": 0.5593,
+   "macro_recall": 0.5891,
+   "accuracy": 0.6909,
+   "fpr": 0.2327,
+   "fnr": 0.2935,
+   "recall": {
+    "normal": 0.767,
+    "note": 0.366,
+    "passing": 0.944,
+    "looking_around": 0.458,
+    "phone_use": 0.41
+   },
+   "precision": {
+    "normal": 0.86,
+    "note": 0.174,
+    "passing": 0.739,
+    "looking_around": 0.55,
+    "phone_use": 0.43
+   },
+   "f1": {
+    "normal": 0.811,
+    "note": 0.236,
+    "passing": 0.829,
+    "looking_around": 0.5,
+    "phone_use": 0.42
+   },
+   "confusion_matrix": [
+    [
+     333,
+     45,
+     10,
+     9,
+     37
+    ],
+    [
+     23,
+     15,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     34,
+     0,
+     1
+    ],
+    [
+     6,
+     2,
+     0,
+     11,
+     5
+    ],
+    [
+     24,
+     24,
+     1,
+     0,
+     34
+    ]
+   ]
+  },
+  "n_sequences": 36,
+  "segments": {
+   "n_actual": 23,
+   "detected": 18,
+   "detection_rate": 0.7826,
+   "n_predicted": 37,
+   "predicted_correct": 19,
+   "false_events": 18,
+   "precision": 0.5135,
+   "f1": 0.6201
+  },
+  "counts": {
+   "note": {
+    "actual": 

@@ -1,0 +1,274 @@
+﻿video,seat_id,behavior,start_sec,end_sec,module,detail
+부정행위5인,D01,writing,0.0,3.6,sy,sy#1 18회
+부정행위5인,D03,writing,0.0,21.2,sy,sy#4 99회
+부정행위5인,D04,writing,0.0,20.6,sy,sy#3 98회
+부정행위5인,D05,writing,0.0,67.0,sy,"sy#2,9,10,11 326회"
+부정행위5인,D02,writing,0.8,41.4,sy,"sy#5,7,8 194회"
+부정행위5인,,writing,1.6,4.4,sy,sy#6 15회
+부정행위5인,D01,writing,9.8,28.8,sy,sy#1 72회
+부정행위5인,D04,tilt,20.8,22.6,cj,shift_left
+부정행위5인,D04,writing,21.8,33.0,sy,sy#3 40회
+부정행위5인,D02,ear_touch,25.1,26.8,cj,left_ear (검증 0.77)
+부정행위5인,D01,writing,30.0,38.8,sy,sy#1 43회
+부정행위5인,D03,writing,35.2,35.2,sy,sy#12 1회
+부정행위5인,D04,writing,36.6,36.6,sy,sy#3 1회
+부정행위5인,D02,ear_touch,37.8,39.1,cj,right_ear (검증 0.84)
+부정행위5인,D04,writing,38.0,40.6,sy,sy#3 6회
+부정행위5인,D01,tilt,39.3,41.4,cj,lean_right
+부정행위5인,D01,ear_touch,39.4,41.1,cj,right_ear (검증 0.83)
+부정행위5인,D04,writing,42.4,54.4,sy,sy#3 48회
+부정행위5인,D02,writing,42.8,46.8,sy,sy#5 20회
+부정행위5인,D01,tilt,48.0,54.8,cj,lean_left
+부정행위5인,D01,writing,48.0,57.0,sy,sy#1 46회
+부정행위5인,D02,writing,52.8,75.8,sy,sy#5 106회
+부정행위5인,D03,writing,53.2,53.2,sy,sy#12 1회
+부정행위5인,D04,writing,56.8,57.0,sy,sy#3 2회
+부정행위5인,D04,writing,58.2,58.4,sy,sy#3 2회
+부정행위5인,D01,writing,58.4,58.4,sy,sy#1 1회
+부정행위5인,D01,writing,59.8,85.6,sy,sy#1 120회
+부정행위5인,D04,writing,60.6,62.8,sy,sy#3 8회
+부정행위5인,D04,writing,64.0,64.2,sy,sy#3 2회
+부정행위5인,D02,ear_touch,65.4,67.1,cj,left_ear (검증 0.19)
+부정행위5인,D02,glasses_off,67.0,69.0,sy,sy#5 1->0
+부정행위5인,D04,writing,68.8,75.8,sy,sy#3 28회
+부정행위5인,D05,tilt,74.0,75.6,cj,shift_left
+부정행위5인,D05,writing,76.6,88.4,sy,"sy#11,15 58회"
+부정행위5인,D04,writing,77.2,102.5,sy,"sy#3,19 123회"
+부정행위5인,D02,writing,78.2,85.8,sy,sy#5 37회
+부정행위5인,D04,tilt,78.7,82.5,cj,bow_deep
+부정행위5인,D04,glasses_off,79.0,81.0,sy,sy#3 1->0
+부정행위5인,D04,glasses_on,83.0,85.0,sy,sy#3 0->1
+부정행위5인,D02,writing,87.2,87.2,sy,sy#5 1회
+부정행위5인,D05,ear_touch,87.8,89.9,cj,left_ear (검증 0.94)
+부정행위5인,D01,writing,88.2,91.8,sy,sy#1 14회
+부정행위5인,D02,writing,88.4,88.8,sy,sy#5 3회
+부정행위5인,D04,glasses_off,89.0,91.0,sy,sy#3 1->0
+부정행위5인,D02,writing,90.2,95.0,sy,"sy#20,23 19회"
+부정행위5인,D05,ear_touch,90.6,91.1,cj,left_ear (검증 0.77)
+부정행위5인,D05,writing,90.8,91.0,sy,sy#15 2회
+부정행위5인,D03,writing,91.2,91.6,sy,"sy#21,22 4회"
+부정행위5인,D05,ear_touch,91.8,94.6,cj,left_ear (검증 0.90)
+부정행위5인,D05,writing,92.2,92.2,sy,sy#15 1회
+부정행위5인,D05,writing,94.0,94.6,sy,sy#15 3회
+부정행위5인,D01,writing,94.6,94.8,sy,sy#1 2회
+부정행위5인,D05,ear_touch,95.1,96.4,cj,right_ear (검증 0.69)
+부정행위5인,D03,writing,95.6,112.3,sy,"sy#21,29 108회"
+부정행위5인,D01,writing,96.8,97.0,sy,sy#1 2회
+부정행위5인,D01,writing,98.2,108.7,sy,sy#1 48회
+부정행위5인,D02,writing,100.6,108.9,sy,sy#27 29회
+부정행위5인,D04,glasses_on,101.0,103.0,sy,sy#3 0->1
+부정행위5인,D04,ear_touch,103.5,104.1,cj,left_ear (검증 0.25)
+부정행위5인,D04,writing,104.9,105.9,sy,sy#3 6회
+부정행위5인,D05,tilt,105.1,118.6,cj,bow_deep+shift_left+lean_left+shift_right
+부정행위5인,D04,writing,109.1,109.1,sy,sy#3 1회
+부정행위5인,D02,writing,111.3,111.3,sy,sy#27 1회
+부정행위5인,D05,writing,111.5,111.5,sy,sy#31 1회
+부정행위5인,D04,glasses_off,112.0,114.0,sy,sy#3 1->0
+부정행위5인,D04,writing,113.3,115.3,sy,"sy#3,32 7회"
+부정행위5인,D03,writing,113.5,120.9,sy,sy#29 35회
+부정행위5인,D03,tilt,113.7,120.7,cj,shift_right
+부정행위5인,D02,writing,113.9,114.3,sy,sy#27 3회
+부정행위5인,D04,glasses_on,117.0,119.0,sy,sy#3 0->1
+부정행위5인,D02,writing,117.9,120.7,sy,sy#27 10회
+부정행위5인,D04,writing,118.1,120.1,sy,"sy#3,36 10회"
+부정행위5인,D05,writing,118.5,120.5,sy,"sy#34,35 18회"
+부정행위5인,D01,writing,120.3,120.3,sy,sy#1 1회
+부정행위5인,D05,tilt,120.3,127.5,cj,bow_deep
+부정행위5인,D03,writing,122.1,139.7,sy,sy#29 84회
+부정행위5인,D04,writing,122.1,131.5,sy,"sy#36,42 39회"
+부정행위5인,D02,writing,122.9,131.3,sy,"sy#27,38 47회"
+부정행위5인,D01,writing,123.7,139.7,sy,sy#1 76회
+부정행위5인,D05,writing,127.1,139.5,sy,"sy#40,41,43,44 67회"
+부정행위5인,D02,glasses_off,132.0,134.0,sy,sy#15 1->0
+부정행위5인,D04,writing,132.7,143.9,sy,sy#42 46회
+부정행위5인,D02,writing,138.7,138.7,sy,sy#27 1회
+부정행위5인,D01,ear_touch,138.8,140.3,cj,left_ear (검증 0.78)
+부정행위5인,D03,glasses_off,141.0,143.0,sy,sy#4 1->0
+부정행위5인,D01,writing,141.1,152.3,sy,sy#1 56회
+부정행위5인,D03,writing,141.1,141.9,sy,sy#29 3회
+부정행위5인,D02,ear_touch,141.5,142.7,cj,right_ear (검증 0.77)
+부정행위5인,D02,writing,141.5,141.7,sy,sy#27 2회
+부정행위5인,D05,writing,141.7,147.1,sy,sy#41 17회
+부정행위5인,D03,writing,143.1,168.1,sy,"sy#29,45 118회"
+부정행위5인,D02,ear_touch,143.2,143.9,cj,left_ear (검증 0.83)
+부정행위5인,D01,tilt,143.6,145.9,cj,bow_deep
+부정행위5인,D04,writing,145.5,145.5,sy,sy#42 1회
+부정행위5인,D04,writing,146.7,150.5,sy,sy#42 12회
+부정행위5인,D05,writing,148.7,154.9,sy,"sy#41,46,47 31회"
+부정행위5인,D02,writing,148.9,175.1,sy,sy#27 112회
+부정행위5인,D03,tilt,150.5,155.0,cj,bow_deep
+부정행위5인,D04,writing,151.9,151.9,sy,sy#42 1회
+부정행위5인,D05,tilt,152.7,156.7,cj,shift_right+lean_right+shift_left+lean_left
+부정행위5인,D04,writing,153.3,156.1,sy,sy#42 9회
+부정행위5인,D01,writing,154.9,158.3,sy,sy#1 18회
+부정행위5인,D04,ear_touch,155.7,158.0,cj,left_ear (검증 0.33)
+부정행위5인,D05,writing,156.3,168.1,sy,"sy#41,48 61회"
+부정행위5인,D03,tilt,157.6,166.1,cj,bow_deep
+부정행위5인,D04,writing,157.7,159.7,sy,sy#42 11회
+부정행위5인,D04,ear_touch,160.0,179.3,cj,right_ear (검증 0.71)
+부정행위5인,D01,writing,160.3,172.3,sy,sy#1 57회
+부정행위5인,D04,writing,160.9,165.1,sy,sy#42 10회
+부정행위5인,D04,writing,166.3,168.3,sy,sy#42 5회
+부정행위5인,D03,glasses_on,167.0,169.0,sy,sy#16 0->1
+부정행위5인,D03,writing,169.3,184.3,sy,sy#45 68회
+부정행위5인,D05,writing,169.3,169.3,sy,sy#48 1회
+부정행위5인,D05,writing,171.3,174.7,sy,sy#48 13회
+부정행위5인,D01,ear_touch,173.0,173.6,cj,right_ear (검증 0.87)
+부정행위5인,D01,ear_touch,175.1,175.9,cj,right_ear (검증 0.94)
+부정행위5인,D05,writing,175.9,176.5,sy,sy#50 3회
+부정행위5인,D02,writing,176.3,176.3,sy,sy#27 1회
+부정행위5인,D01,ear_touch,177.4,179.5,cj,right_ear (검증 0.64)
+부정행위5인,D05,writing,177.7,179.9,sy,"sy#50,51 9회"
+부정행위5인,D02,writing,179.3,179.3,sy,sy#27 1회
+부정행위5인,D04,writing,180.1,192.5,sy,sy#42 63회
+부정행위5인,D01,writing,180.7,183.5,sy,sy#1 12회
+부정행위5인,D02,ear_touch,181.3,181.7,cj,left_ear (검증 0.71)
+부정행위5인,D02,writing,183.7,190.7,sy,sy#27 36회
+부정행위5인,D05,writing,183.9,185.3,sy,sy#50 6회
+부정행위5인,D01,ear_touch,184.7,187.1,cj,left_ear (검증 0.26)
+부정행위5인,D03,writing,185.9,186.5,sy,sy#45 4회
+부정행위5인,D03,writing,188.7,200.3,sy,"sy#45,54,56 48회"
+부정행위5인,D01,writing,189.9,201.5,sy,sy#1 59회
+부정행위5인,D05,writing,191.1,191.1,sy,sy#50 1회
+부정행위5인,D02,writing,191.9,191.9,sy,sy#27 1회
+부정행위5인,D02,tilt,192.6,195.5,cj,shift_left
+부정행위5인,D05,writing,192.9,194.5,sy,sy#50 6회
+부정행위5인,D02,writing,193.1,193.3,sy,sy#27 2회
+부정행위5인,D04,writing,193.7,193.7,sy,sy#42 1회
+부정행위5인,D02,writing,195.1,200.7,sy,sy#27 25회
+부정행위5인,D04,writing,195.1,195.1,sy,sy#42 1회
+부정행위5인,D05,writing,195.9,199.3,sy,"sy#50,55 16회"
+부정행위5인,D04,writing,196.3,198.3,sy,sy#42 9회
+부정행위5인,D04,writing,199.9,211.7,sy,sy#42 55회
+부정행위5인,D05,writing,200.9,203.7,sy,sy#50 13회
+부정행위5인,D01,ear_touch,201.8,203.2,cj,right_ear (검증 0.80)
+부정행위5인,D02,writing,202.1,206.9,sy,sy#27 20회
+부정행위5인,D03,writing,202.1,202.1,sy,sy#45 1회
+부정행위5인,D01,writing,203.3,227.1,sy,sy#1 120회
+부정행위5인,D01,tilt,203.5,205.0,cj,shift_left
+부정행위5인,D03,glasses_off,206.0,208.0,sy,sy#16 1->0
+부정행위5인,D04,glasses_off,206.0,208.0,sy,sy#3 1->0
+부정행위5인,D01,tilt,206.1,208.7,cj,shift_right
+부정행위5인,D05,writing,207.7,210.1,sy,"sy#50,58 10회"
+부정행위5인,D04,glasses_on,210.0,212.0,sy,sy#3 0->1
+부정행위5인,D01,tilt,210.2,212.6,cj,shift_right
+부정행위5인,D05,tilt,211.3,212.3,cj,bow_deep
+부정행위5인,D03,writing,211.5,219.1,sy,sy#45 29회
+부정행위5인,D04,tilt,212.1,215.2,cj,shift_right
+부정행위5인,D05,writing,212.9,214.3,sy,"sy#58,59 9회"
+부정행위5인,D04,writing,213.9,213.9,sy,sy#42 1회
+부정행위5인,D02,writing,214.9,215.5,sy,sy#27 4회
+부정행위5인,D04,writing,215.3,231.9,sy,sy#42 81회
+부정행위5인,D01,tilt,216.2,217.6,cj,shift_right
+부정행위5인,D05,writing,216.5,216.9,sy,"sy#59,60 3회"
+부정행위5인,D03,glasses_on,219.0,221.0,sy,sy#16 0->1
+부정행위5인,D02,writing,219.9,219.9,sy,sy#27 1회
+부정행위5인,D03,writing,220.9,229.1,sy,sy#45 26회
+부정행위5인,D02,writing,224.3,225.7,sy,sy#27 4회
+부정행위5인,D05,writing,228.1,230.5,sy,sy#63 12회
+부정행위5인,D03,writing,230.1,260.1,sy,"sy#64,66,67 152회"
+부정행위5인,D01,ear_touch,231.9,232.3,cj,right_ear (검증 0.78)
+부정행위5인,D02,writing,232.3,234.3,sy,sy#27 5회
+부정행위5인,D05,tilt,235.7,239.6,cj,bow_deep
+부정행위5인,D05,writing,235.7,243.7,sy,"sy#63,68 38회"
+부정행위5인,D03,glasses_off,236.0,238.0,sy,sy#16 1->0
+부정행위5인,D02,writing,236.1,236.7,sy,sy#27 3회
+부정행위5인,D01,writing,236.3,240.5,sy,sy#1 20회
+부정행위5인,D04,writing,236.9,236.9,sy,sy#42 1회
+부정행위5인,D02,writing,239.1,239.1,sy,sy#27 1회
+부정행위5인,D04,writing,239.9,249.7,sy,sy#42 35회
+부정행위5인,D01,writing,241.7,244.3,sy,sy#1 8회
+부정행위5인,D03,glasses_on,244.0,246.0,sy,sy#16 0->1
+부정행위5인,D05,ear_touch,244.2,251.0,cj,right_ear (검증 0.27)
+부정행위5인,D01,writing,245.9,245.9,sy,sy#1 1회
+부정행위5인,D01,writing,248.1,254.7,sy,sy#1 29회
+부정행위5인,D05,writing,251.3,253.7,sy,sy#63 12회
+부정행위5인,D02,writing,251.9,253.3,sy,sy#27 4회
+부정행위5인,D04,writing,252.1,269.1,sy,sy#42 62회
+부정행위5인,D02,ear_touch,253.0,255.2,cj,right_ear (검증 0.33)
+부정행위5인,D04,tilt,253.7,255.7,cj,shift_right
+부정행위5인,D02,writing,254.7,280.5,sy,sy#27 124회
+부정행위5인,D05,tilt,255.0,256.6,cj,shift_right
+부정행위5인,D01,writing,255.9,256.1,sy,sy#1 2회
+부정행위5인,D05,writing,256.9,264.9,sy,"sy#63,72 45회"
+부정행위5인,D01,writing,258.3,258.5,sy,sy#1 2회
+부정행위5인,D05,tilt,259.3,260.9,cj,bow_deep
+부정행위5인,D01,writing,259.7,262.5,sy,sy#1 15회
+부정행위5인,D01,ear_touch,263.4,264.2,cj,right_ear (검증 0.89)
+부정행위5인,D03,writing,263.5,263.7,sy,sy#70 2회
+부정행위5인,D05,tilt,263.8,265.2,cj,bow_deep
+부정행위5인,D01,writing,264.5,270.3,sy,sy#1 30회
+부정행위5인,D03,writing,264.9,268.7,sy,sy#70 17회
+부정행위5인,D05,ear_touch,266.0,269.4,cj,right_ear (검증 0.15)
+부정행위5인,D05,glasses_off,267.0,269.0,sy,sy#27 1->0
+부정행위5인,D03,tilt,267.8,270.4,cj,shift_left
+부정행위5인,D05,writing,269.7,270.1,sy,sy#63 3회
+부정행위5인,D03,writing,270.3,271.3,sy,sy#70 4회
+부정행위5인,D04,writing,270.5,275.7,sy,sy#42 17회
+부정행위5인,D05,ear_touch,271.1,272.3,cj,right_ear (검증 0.20)
+부정행위5인,D01,writing,271.7,271.7,sy,sy#1 1회
+부정행위5인,D03,writing,272.5,273.1,sy,sy#70 3회
+부정행위5인,D05,writing,272.9,274.3,sy,sy#63 6회
+부정행위5인,D01,writing,273.7,285.3,sy,sy#1 58회
+부정행위5인,D03,writing,274.5,300.3,sy,sy#70 113회
+부정행위5인,D05,writing,276.9,278.3,sy,sy#63 6회
+부정행위5인,D05,ear_touch,278.5,281.6,cj,right_ear (검증 0.88)
+부정행위5인,D05,writing,281.7,283.9,sy,sy#63 11회
+부정행위5인,D02,writing,281.9,282.7,sy,"sy#27,76 2회"
+부정행위5인,D05,ear_touch,282.6,293.1,cj,right_ear (검증 0.83)
+부정행위5인,D02,writing,284.7,284.7,sy,sy#76 1회
+부정행위5인,D04,writing,285.1,285.3,sy,sy#42 2회
+부정행위5인,D05,writing,286.7,288.9,sy,sy#63 6회
+부정행위5인,D01,writing,287.1,320.6,sy,sy#1 162회
+부정행위5인,D04,writing,287.1,287.7,sy,sy#42 4회
+부정행위5인,D05,writing,290.1,291.5,sy,sy#63 4회
+부정행위5인,D04,writing,290.3,290.3,sy,sy#42 1회
+부정행위5인,D04,writing,293.5,293.7,sy,sy#42 2회
+부정행위5인,D05,ear_touch,294.2,295.2,cj,left_ear (검증 0.87)
+부정행위5인,D05,writing,294.3,310.2,sy,sy#63 65회
+부정행위5인,D04,ear_touch,294.8,296.1,cj,left_ear (검증 0.16)
+부정행위5인,D05,tilt,295.7,302.8,cj,shift_right
+부정행위5인,D04,writing,295.9,297.3,sy,sy#42 8회
+부정행위5인,D04,writing,299.5,301.1,sy,sy#42 9회
+부정행위5인,D04,glasses_off,300.0,302.0,sy,sy#3 1->0
+부정행위5인,D05,ear_touch,300.5,301.0,cj,left_ear (검증 0.61)
+부정행위5인,D02,writing,301.9,301.9,sy,sy#77 1회
+부정행위5인,D05,ear_touch,302.1,303.5,cj,left_ear (검증 0.73)
+부정행위5인,D04,writing,302.5,303.1,sy,sy#42 4회
+부정행위5인,D03,writing,304.2,307.4,sy,sy#70 9회
+부정행위5인,D02,writing,304.6,304.6,sy,sy#77 1회
+부정행위5인,D04,glasses_on,306.0,308.0,sy,sy#3 0->1
+부정행위5인,D04,writing,306.6,306.8,sy,sy#42 2회
+부정행위5인,D02,writing,308.6,308.6,sy,sy#77 1회
+부정행위5인,D04,writing,309.6,310.6,sy,sy#42 6회
+부정행위5인,D01,tilt,309.8,313.2,cj,bow_deep
+부정행위5인,D05,tilt,310.2,315.6,cj,bow_deep+lean_right
+부정행위5인,D04,glasses_off,311.0,313.0,sy,sy#3 1->0
+부정행위5인,D03,writing,312.6,314.2,sy,sy#70 5회
+부정행위5인,D02,writing,313.0,324.8,sy,sy#78 46회
+부정행위5인,D01,tilt,315.2,319.3,cj,bow_deep
+부정행위5인,D03,writing,315.6,315.6,sy,sy#70 1회
+부정행위5인,D05,writing,316.0,316.0,sy,sy#79 1회
+부정행위5인,D05,ear_touch,316.4,318.0,cj,right_ear (검증 0.20)
+부정행위5인,D05,writing,317.6,320.4,sy,"sy#79,80,81 14회"
+부정행위5인,D04,writing,318.8,332.0,sy,sy#42 45회
+부정행위5인,D02,tilt,319.1,331.8,cj,bow_deep
+부정행위5인,D04,tilt,321.4,323.4,cj,shift_left
+부정행위5인,D01,writing,321.8,323.0,sy,sy#1 3회
+부정행위5인,D03,writing,321.8,322.0,sy,sy#70 2회
+부정행위5인,D05,writing,322.0,331.0,sy,"sy#81,82 44회"
+부정행위5인,D05,ear_touch,322.8,324.1,cj,left_ear (검증 0.40)
+부정행위5인,D05,tilt,324.1,327.6,cj,shift_right
+부정행위5인,D01,writing,324.4,325.8,sy,sy#1 5회
+부정행위5인,D03,writing,324.4,336.6,sy,sy#70 61회
+부정행위5인,D05,ear_touch,326.8,328.2,cj,left_ear (검증 0.76)
+부정행위5인,D02,writing,327.0,330.4,sy,sy#78 18회
+부정행위5인,D01,writing,327.4,327.4,sy,sy#1 1회
+부정행위5인,D05,ear_touch,328.8,329.1,cj,left_ear (검증 0.72)
+부정행위5인,D01,writing,329.6,330.4,sy,sy#1 2회
+부정행위5인,D02,writing,331.8,333.6,sy,sy#78 9회
+부정행위5인,D05,writing,332.2,336.6,sy,"sy#81,83 21회"
+부정행위5인,D03,tilt,332.3,336.7,cj,shift_right
+부정행위5인,D04,writing,333.8,334.2,sy,sy#42 2회
+부정행위5인,D02,writing,335.2,336.0,sy,sy#78 4회
+부정행위5인,D04,writing,335.4,336.6,sy,sy#42 3회

@@ -1,0 +1,11 @@
+﻿video,seat_id,behavior,start_sec,end_sec,module,detail
+T1_test3,D03,passing,10.3,12.0,sj,sj #5 final_v4
+T1_test3,D01,looking_around,21.0,23.0,sj,sj #1 final_v4
+T1_test3,D01,looking_around,27.0,28.3,sj,sj #1 final_v4
+T1_test3,D03,phone_use,59.0,61.0,sj,sj #5 final_v4
+T1_test3,D02,looking_around,61.0,63.0,sj,sj #4 final_v4
+T1_test3,D04,looking_around,82.3,83.3,sj,sj #6 final_v4
+T1_test3,D04,passing,83.7,87.3,sj,sj #6 final_v4
+T1_test3,D04,note,85.7,88.0,sj,sj #6 final_v4
+T1_test3,D01,looking_around,150.0,159.0,sj,sj #1 final_v4
+T1_test3,D05,looking_around,208.7,209.3,sj,sj #2 final_v4

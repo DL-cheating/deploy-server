@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결과 리포트</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .tabs-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    html[data-fluid] .tabs-row {
+      flex-wrap: wrap;
+      row-gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      flex: 1 0 0;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      color: #555d67;
+      white-space: nowrap;
+    }
+
+    .tab[aria-selected="true"] {
+      background: #eaf1ff;
+      font-weight: 700;
+      color: #2862cd;
+    }
+
+    /* ---------- 전체 기록: 행동 누적 표 ---------- */
+    .log {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .log[hidden] {
+      display: none;
+    }
+
+    /* 스크롤은 행 목록(.log-rows) 하나가 가로·세로 모두 맡음
+       - 세로 스크롤바: 머리글 아래, 보이는 표의 오른쪽 끝 / 가로 스크롤바: 표 아래쪽
+       - 머리글은 스크롤 밖에 고정(배경은 오른쪽 끝까지), 가로 위치만 행 목록과 함께 움직임(admin.js renderLog)
+       - 머리글 위에서 터치패드로 가로로 밀어도 같이 움직임
+       행은 8개까지 보임: 8행 × 40 + 행 사이 구분선 7 = 327 (머리글 바로 아래 구분선은 없음)
+       가로 스크롤바가 생기면 그 높이(--sbh)만큼 더해서 8행이 그대로 보이게 함 */
+    .log-table {
+      --tw: 1380px; /* 표 내용 최소 폭: 이보다 좁으면 가로 스크롤 */
+      overflow: hidden;
+    }
+
+    /* admin.css 의 좁은 화면 규칙(html[data-fluid] .table > * 최소 폭)은 이 표에선 끔 → 상자는 표 폭, 안의 내용만 넓음 */
+    html[data-fluid] .log-table > *,
+    .log-table > * {
+      min-width: 0;
+    }
+
+    .log-table .thead {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none; /* 머리글 자체 스크롤바는 숨김 (보이는 가로 스크롤바는 행 목록 하나) */
+    }
+
+    .log-table .thead::-webkit-scrollbar {
+      display: none;
+    }
+
+    .log-rows {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(327px + var(--sbh, 0px));
+      overflow: auto;
+    }
+
+    /* 내용 최소 폭: 행은 --tw, 머리글은 세로 스크롤바 폭(--sb)만큼 더 → 둘의 가로 스크롤 끝이 같음 */
+    .log-rows > * {
+      min-width: var(--tw);
+    }
+
+    .log-table .thead > div {
+      min-width: calc(var(--tw) + var(--sb, 0px));
+    }
+
+    .log-table .thead > div,
+    .log-table .tr > div {
+      display: grid;
+      grid-template-columns: 64px 40px 72px 92px repeat(12, minmax(56px, 1fr)) 64px; /* 이름 한글 5자 · 수험번호 10자리까지 */
+      column-gap: 8px;
+      align-items: center;
+      padding: 11px 22px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .log-table .thead > div > :first-child,
+    .log-table .tr > div > :first-child {
+      text-align: left;
+    }
+
+    /* 칸이 12개라 다른 표(행 14px·머리글 13px)보다 한 단계 작게 */
+    .log-table .tr > div {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .log-table .thead > div {
+      font-size: 12px;
+    }
+
+    .log-table .tr {
+      flex-shrink: 0;
+    }
+
+    .log-rows > .divider:first-child {
+      display: none;
+    }
+
+    /* 행 목록에 세로 스크롤바가 생기면 그 폭(--sb, admin.js 가 잼)만큼 머리글 안쪽 오른쪽 여백을 늘려 칸 위치를 맞춤 */
+    .log-table .thead > div {
+      padding-right: calc(22px + var(--sb, 0px));
+    }
+
+    /* 정렬 드롭다운: 펼친 항목 글자 모두 트리거(첫 항목)와 같게 */
+    [data-log-sort] .dd__opt {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #555d67;
+      white-space: nowrap;
+    }
+
+    /* 펼친 항목: 마우스를 올리거나 누르면 연한 회색 바탕 (바탕만 생기고 글자 위치·간격은 그대로) */
+    [data-log-sort] .dd__menu {
+      align-items: stretch;
+    }
+
+    [data-log-sort] .dd__opt {
+      margin: -4px -6px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      text-align: center; /* 드롭다운 항목은 모두 가운데 정렬 */
+      transition: background-color 0.12s;
+    }
+
+    [data-log-sort] .dd__opt:hover,
+    [data-log-sort] .dd__opt:focus-visible {
+      background: #f3f4f6;
+    }
+
+    [data-log-sort] .dd__opt:active {
+      background: #e9ebee;
+    }
+
+    .log-zero {
+      color: #b4bac2;
+    }
+
+    .log-total {
+      font-weight: 700;
+      color: #2862cd;
+    }
+
+    .log-table .seat {
+      font-weight: 500;
+    }
+
+    /* ---------- 수험생별 영상 검토 (Figma: 결과 리포트 · 행동별 영상 검토 777:6375) ---------- */
+    .report-work {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .review {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .review[hidden],
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .rv-list,
+    .rv-main {
+      display: flex;
+      flex-direction: column;
+      height: 400px; /* 수험자 목록 4줄에 딱 맞는 높이, 오른쪽 검토 칸도 같은 높이로 고정 */
+      padding: 16px 18px;
+    }
+
+    .rv-list {
+      flex-shrink: 0;
+      gap: 15px;
+      width: 248px;
+    }
+
+    .rv-main {
+      flex: 1 0 0;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rv-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 23px;
+    }
+
+    .rv-count,
+    .rv-sub,
+    .rv-note {
+      font-size: 12px;
+      line-height: 17px;
+      color: #636974;
+      white-space: nowrap;
+    }
+
+    .rv-body {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .rv-search {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 12px;
+      line-height: 17px;
+      color: #000;
+      outline: none;
+    }
+
+    .rv-search::placeholder {
+      color: #636974;
+    }
+
+    .rv-search:focus {
+      border-color: #3a77e8;
+    }
+
+    .rv-people {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .rv-person {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px;
+      border-radius: 7px;
+    }
+
+    .rv-person[aria-current="true"] {
+      background: #eaf1ff;
+    }
+
+    .rv-person:not([aria-current="true"]):hover {
+      background: #f7f8fa;
+    }
+
+    .rv-person__who {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .rv-person__name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+
+    .rv-person__meta {
+      font-size: 11px;
+      line-height: 16px;
+      color: #636974;
+    }
+
+    .rv-empty {
+      padding: 8px;
+      font-size: 12px;
+      line-height: 17px;
+      color: #636974;
+    }
+
+    .rv-pager {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 17px;
+      color: #555d67;
+    }
+
+    .rv-pager button {
+      display: flex;
+      width: 13px;
+      height: 13px;
+    }
+
+    .rv-pager button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .rv-pager [data-page="next"] img {
+      transform: scaleX(-1);
+    }
+
+    .rv-who {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .rv-sub {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 영상: 검토 칸의 남는 높이를 채움 */
+    .rv-video {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .rv-video__media {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .rv-video__media[hidden] {
+      display: none;
+    }
+
+    .rv-video__full {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .rv-video__full img {
+      width: 13px;
+      height: 13px;
+    }
+
+    .rv-player {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    /* 재생/일시정지: 글씨 없이 아이콘만 (아이콘이 바뀌어도 버튼 크기 그대로) */
+    .rv-play {
+      flex-shrink: 0;
+      width: 36px;
+      height: 30px;
+      padding: 0;
+    }
+
+    .rv-time {
+      display: flex;
+      flex: 1 0 0;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 17px;
+      color: #555d67;
+      white-space: nowrap;
+    }
+
+    .rv-track {
+      flex: 1 0 0;
+      height: 6px;
+      border-radius: 5px;
+      background: #eceef6;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .rv-track__bar {
+      width: 0;
+      height: 100%;
+      border-radius: 5px;
+      background: #2862cd;
+    }
+
+    /* 감지 구간: 2건까지 보이고(29 × 2 + 4), 넘치면 목록 안에서 스크롤 */
+    .rv-marks {
+      display: flex;
+      flex-shrink: 0;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rv-marks__title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+
+    .rv-marks__list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      height: 62px;
+      overflow-y: auto;
+    }
+
+    .rv-mark {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+      height: 29px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #f7f8fa;
+      font-weight: 500;
+    }
+
+    .rv-mark[aria-current="true"] {
+      background: #eaf1ff;
+    }
+
+    .rv-mark__time {
+      flex-shrink: 0;
+      width: 65px;
+      font-size: 12px;
+      line-height: 17px;
+      color: #555d67;
+    }
+
+    .rv-mark__what {
+      flex: 1 0 0;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .rv-foot {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .rv-placeholder {
+      padding: 40px 0;
+      font-size: 13px;
+      color: #636974;
+      text-align: center;
+    }
+
+    /* 좁은 화면: 목록과 검토 칸이 줄어들다가 모자라면 위아래로 */
+    html[data-fluid] .review {
+      flex-wrap: wrap;
+    }
+
+    html[data-fluid] .rv-list {
+      flex: 1 1 248px;
+    }
+
+    html[data-fluid] .rv-main {
+      flex: 999 1 360px;
+    }
+
+    html[data-mode="mobile"] .rv-foot {
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="report"></aside>
+
+    <main class="screen scroll">
+      <div class="screen__body screen__body--report">
+        <div class="page-head">
+          <h1 class="page-title">결과 리포트</h1>
+          <button class="select head-ctrl" type="button" data-exam-picker><span class="head-ctrl__text">시험 선택</span><img src="../icon/chevron-down-gray.svg" alt="" /></button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label" style="width: 52px">행동 감지</span><span class="stat__value" data-sum="alerts">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">검토 대상</span><span class="stat__value" data-sum="targets">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">검토 대기</span><span class="stat__value c-blue" data-sum="waiting">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">검토 완료</span><span class="stat__value c-green" data-sum="done">-</span></div>
+          </div>
+        </div>
+
+        <p class="muted-12" data-report-note hidden>성적이 아직 수신되지 않아 전체 수험생을 검토 대상으로 표시합니다. 성적이 수신되면 성적·검토 대상에서 정한 수험생만 남습니다.</p>
+
+        <div class="report-work">
+          <section class="tabs-bar">
+            <div class="tabs-row">
+              <div class="tabs" role="tablist">
+                <button class="tab" type="button" role="tab" aria-selected="true" data-tab="all" aria-controls="tab-all">전체 기록</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="video" aria-controls="tab-video">수험생별 영상 검토</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+          </section>
+
+          <!-- 전체 기록: 수험생별 행동 누적 횟수 + 누적 점수 (원본 = dummy/report/events.json 타임스탬프 기록) -->
+          <div class="tab-panel log" id="tab-all" role="tabpanel">
+            <div class="row-between" style="gap: 10px">
+              <h2 class="section-title section-title--17" style="flex: 1 0 0">수험생별 행동 누적 기록</h2>
+              <div class="dd" data-log-sort>
+                <button class="select" type="button">누적 점수 높은 순<img src="../icon/chevron-down-gray.svg" alt="" /></button>
+                <div class="dd__menu" hidden>
+                  <button class="dd__opt">누적 점수 낮은 순</button>
+                  <button class="dd__opt">좌석번호 순</button>
+                  <button class="dd__opt">이름 순</button>
+                  <button class="dd__opt">수험번호 순</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table log-table">
+              <div class="thead">
+                <div>
+                  <span>고사실</span>
+                  <span>좌석</span>
+                  <span>이름</span>
+                  <span>수험번호</span>
+                  <span>두리번거리기</span>
+                  <span>자리비움</span>
+                  <span>안경유무</span>
+                  <span>왼쪽 귀</span>
+                  <span>오른쪽 귀</span>
+                  <span>몸 기울기 변화</span>
+                  <span>손목 책상 위 X</span>
+                  <span>쪽지</span>
+                  <span>물건 건네기</span>
+                  <span>휴대폰</span>
+                  <span>종료 후 작성</span>
+                  <span>손 내리고 숙임</span>
+                  <span>누적 점수</span>
+                </div>
+              </div>
+              <div class="log-rows" data-log-rows></div><!-- 행은 admin.js(renderLog) 가 채움 -->
+            </div>
+            <p class="muted-12 log-rule">누적 점수: 두리번거리기·왼쪽 귀·오른쪽 귀·몸 기울기 변화 1회당 1점, 손목 책상 위 X·손 내리고 숙임 1회당 2점, 자리비움·안경유무·쪽지·물건 건네기·휴대폰·종료 후 작성은 1번이라도 있으면 10점 · 숫자가 진할수록 그 수험생 점수에 많이 기여한 행동 (기여 순서대로 진하기)</p>
+          </div>
+
+          <!-- 수험생별 영상 검토: 검토 대상(성적·검토 대상에서 확정) 한 명씩 감지 구간 영상 확인 -->
+          <div class="review tab-panel" id="tab-video" role="tabpanel" hidden>
+            <section class="card rv-list" aria-label="수험자 목록">
+              <div class="row-between">
+                <h2 class="rv-title">수험자 목록</h2>
+                <span class="rv-count" data-rv-count>-</span>
+              </div>
+              <div class="rv-body">
+                <input class="rv-search" type="search" placeholder="이름 또는 수험번호 검색" aria-label="이름 또는 수험번호 검색" data-rv-search autocomplete="off" />
+                <div class="rv-people" data-rv-people></div>
+              </div>
+              <div class="rv-pager">
+                <button type="button" data-page="prev" aria-label="이전 페이지"><img src="../icon/chevron-left-small.svg" alt="" /></button>
+                <span data-rv-page>1 / 1</span>
+                <button type="button" data-page="next" aria-label="다음 페이지"><img src="../icon/chevron-left-small.svg" alt="" /></button>
+              </div>
+            </section>
+
+            <section class="card rv-main" aria-label="행동별 영상 검토" data-rv-main>
+              <div class="row-between">
+                <div class="rv-who">
+                  <h2 class="rv-title" data-rv-name>-</h2>
+                  <p class="rv-sub"><span data-rv-room>-</span><span data-rv-seat>-</span></p>
+                </div>
+                <span class="badge badge--blue" data-rv-state>검토 대기</span>
+              </div>
+              <div class="rv-video" data-rv-video>
+                <!-- [백엔드] 감독관 앱에서 전송받은 고사실 영상: GET /api/exams/{examId}/rooms/{room}/video 의 url 을 src 로 넣고 hidden 을 풂
+                     (영상이 오기 전·전송 중·실패면 지금처럼 검은 화면) — 자세한 연결 방법은 admin.js "수험생별 영상 검토" 주석 -->
+                <video class="rv-video__media" data-rv-player playsinline preload="metadata" hidden></video>
+                <a class="rv-video__full" href="webcam-full.html" aria-label="웹캠 전체화면으로 보기" data-rv-full><img src="../icon/full-screen.png" alt="" /></a>
+              </div>
+              <div class="rv-player">
+                <button class="btn rv-play" type="button" aria-label="재생" data-rv-play><img src="../icon/play-filled.svg" alt="" width="16" height="16" /></button>
+                <div class="rv-time">
+                  <span data-rv-time>00:00 / 00:00</span>
+                  <div class="rv-track" data-rv-track role="slider" aria-label="영상 재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" tabindex="0"><div class="rv-track__bar" data-rv-bar></div></div>
+                </div>
+              </div>
+              <div class="rv-marks">
+                <p class="rv-marks__title" data-rv-marks-title>감지 구간 · 0건</p>
+                <div class="rv-marks__list" data-rv-marks></div>
+              </div>
+              <div class="rv-foot">
+                <p class="rv-note" data-rv-note>자동 감지 구간을 확인한 뒤 검토를 완료하세요.</p>
+                <button class="btn btn--primary" type="button" style="color: #fefefe" data-rv-done>검토 완료</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+  <script>
+    // 탭: 전체 기록 ↔ 수험생별 영상 검토 (기본은 전체 기록, ?tab=video 면 영상 검토부터)
+    (function () {
+      const tabs = [...document.querySelectorAll(".tab")];
+      function show(key) {
+        tabs.forEach((t) => {
+          const on = t.dataset.tab === key;
+          t.setAttribute("aria-selected", String(on));
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+      }
+      tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tab)));
+      show(new URLSearchParams(location.search).get("tab") === "video" ? "video" : "all");
+    })();
+  </script>
+</body>
+</html>

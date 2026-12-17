@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" class="stackable">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수험생 정보 확인</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js"></script>
+</head>
+<body data-page="students">
+  <main class="stage student-info">
+    <div class="phase" data-phase="2" role="img" aria-label="3단계 중 2단계">
+      <span class="phase__dot"></span>
+      <span class="phase__dot"></span>
+      <span class="phase__dot"></span>
+      <span class="phase__active"></span>
+    </div>
+
+    <section class="student-info__panel">
+      <h1 class="title">수험생 정보를 확인해주세요</h1>
+
+      <div class="student-info__body">
+        <!-- 좌측: 자리 배치도 -->
+        <div class="seat-chart" id="seat-chart" role="img" aria-label="좌석 배치도"></div>
+
+        <!-- 우측: 수험생 정보 -->
+        <div class="student-info__table-wrap">
+          <div class="student-table">
+            <div class="student-table__row student-table__head">
+              <span>번호</span>
+              <span>이름</span>
+              <span>수험번호</span>
+              <span>입실 여부</span>
+              <span>안경 유무</span>
+            </div>
+            <div class="student-table__body" id="student-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="next-col">
+      <div class="hint-next">
+        <span class="hint-bubble">입력을 마치면 <br />눌러주세요</span>
+        <button type="button" class="nav-arrow nav-arrow--next" id="next-btn" aria-label="다음">
+          <img src="../icon/arrow-up.svg" alt="" />
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

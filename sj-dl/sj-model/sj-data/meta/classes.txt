@@ -1,0 +1,5 @@
+0 normal 정상
+1 note 쪽지
+2 passing 건네기
+3 looking_around 두리번거리기
+4 phone_use 휴대폰

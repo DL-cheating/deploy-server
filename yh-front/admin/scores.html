@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../protect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>성적·검토 대상</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .half {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 451px;
+      padding: 13px 18px;
+    }
+
+    /* 성적 수신: 제목·정보 줄 사이 모두 17px 고정, 높이는 옆 카드와 같게 (남는 공간은 위아래로 나눔) */
+    .half--spread {
+      justify-content: center;
+      gap: 17px;
+    }
+
+    .kv-group {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    /* 카드 제목은 왼쪽 끝, 버튼은 오른쪽 끝 (성적 수신 … 성적 파일 업로드) */
+    .half__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .half__head .btn {
+      padding: 5px 12px;
+    }
+
+    .kv {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kv dt {
+      flex-shrink: 0;
+      width: 72px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: #636974;
+    }
+
+    .kv dd {
+      flex: 1 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      white-space: pre-wrap;
+    }
+
+    .pass-hint {
+      font-size: 10px;
+      line-height: 14px;
+    }
+
+    .mode-on {
+      height: 34px;
+      border-color: #eaf1ff;
+      border-radius: 7px;
+      background: #eaf1ff;
+      color: #2862cd;
+    }
+
+    .cutline {
+      display: flex;
+      align-items: center;
+      width: 96px;
+      padding: 8px 12px;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      background: #fefefe;
+      font-size: 13px;
+      line-height: 18px;
+      color: #555d67;
+    }
+
+    .cutline input {
+      width: 2ch; /* 입력한 숫자의 실제 폭으로 스크립트가 갱신 */
+      margin-right: 3.6px; /* 숫자와 "점" 사이 (폭 여유 2px 는 글자 끝 잘림 방지용) */
+      color: #555d67;
+    }
+
+    .sc-table .thead {
+      padding: 11px 12px;
+    }
+
+    /* 매칭 결과: 4행까지 보이고 나머지는 표 안에서 세로 스크롤 (머리 40 + 4행 × 46 + 테두리 2) */
+    .sc-table {
+      max-height: 226px;
+      overflow-y: auto;
+    }
+
+    .sc-table .thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    /* 머리글과 행이 같은 칸 틀 → 배지 길이가 달라도 칸 위치 고정 */
+    .sc-table {
+      --cols: 40px 110px 70px 65px 65px 65px 65px;
+    }
+
+    .sc-table .thead > div,
+    .sc-table .tr > div {
+      display: grid;
+      grid-template-columns: var(--cols);
+      justify-content: space-between;
+      align-items: center;
+      width: 100%; /* 표 폭만큼: 칸 사이 간격이 고르게 벌어져 오른쪽 끝까지 */
+      padding: 0 10px;
+    }
+
+    .sc-table .thead > div > *,
+    .sc-table .tr > div > * {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .sc-table .thead > div > :first-child,
+    .sc-table .tr > div > :first-child {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .sc-table .tr {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      width: 100%;
+      padding: 11px 12px;
+    }
+
+    .sc-table .tr > div {
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .w39 { width: 39px; }
+    .w40 { width: 40px; }
+    .w65 { width: 65px; }
+    .w70 { width: 70px; }
+    .w110 { width: 110px; }
+
+    /* 검토 대상 포함/제외: 눌러서 바꿈 */
+    .sc-target {
+      cursor: pointer;
+    }
+
+    .sc-target:hover {
+      filter: brightness(0.96);
+    }
+
+    .seat {
+      height: 18px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside data-sidebar="scores"></aside>
+
+    <main class="screen scroll">
+      <div class="screen__body">
+        <div class="page-head">
+          <h1 class="page-title">성적·검토 대상</h1>
+          <button class="select head-ctrl" type="button" data-exam-picker><span class="head-ctrl__text">시험 선택</span><img src="../icon/chevron-down-gray.svg" alt="" /></button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label" style="width: 52px">명단 매칭</span><span class="stat__value" data-sum="matched">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">매칭 불일치</span><span class="stat__value c-red" data-sum="mismatch">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">성적 수신</span><span class="stat__value" data-sum="received">-</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat__row"><span class="stat__label">검토 대상</span><span class="stat__value c-blue" data-sum="targets">-</span></div>
+          </div>
+        </div>
+
+        <div class="halves" style="display: flex; align-items: stretch; justify-content: space-between">
+          <section class="card half half--spread">
+            <div class="half__head">
+              <h2 class="section-title section-title--16" style="line-height: 23px">성적 수신</h2>
+              <label class="btn" style="cursor: pointer">
+                <img src="../icon/upload-dark.svg" alt="" />성적 파일 업로드
+                <input type="file" accept=".csv,.tsv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-table-file hidden />
+              </label>
+            </div>
+            <div class="kv-group">
+              <dl class="kv"><dt>수신 시각</dt><dd data-sum="receivedAt">-</dd></dl>
+              <dl class="kv"><dt>매칭 확인</dt><dd data-sum="matchInfo">-</dd></dl>
+            </div>
+          </section>
+
+          <section class="card half">
+            <h2 class="section-title section-title--16" style="line-height: 23px">검토 대상 기준</h2>
+            <div style="display: flex; align-items: center; gap: 20px">
+              <button class="btn mode-on pre" type="button" aria-pressed="true" data-basis="cutline">●  합격선 기준</button>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span style="font-size: 13px; font-weight: 500; line-height: 18px">합격선</span>
+                <label class="cutline"><input value="800" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="합격선 점수" />점</label>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 5px">
+              <label class="btn pre" data-basis="list" style="align-self: flex-start; cursor: pointer">○  합격자 명단 업로드<input type="file" accept=".csv,.tsv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-table-file hidden /></label>
+              <p class="muted-12 nowrap pass-hint" hidden></p>
+            </div>
+          </section>
+        </div>
+
+        <section class="stack-11" style="gap: 12px"><!-- 표 ↔ 아랫줄(제외 안내·확정 버튼) 12px -->
+          <div class="stack-11">
+            <div class="row-between" style="gap: 10px">
+              <h2 class="section-title section-title--17" style="flex: 1 0 0">성적·명단 매칭 결과</h2>
+              <div class="dd" data-filter=".sc-table">
+                <button class="select" type="button">전체 매칭 상태<img src="../icon/chevron-down-gray.svg" alt="" /></button>
+                <div class="dd__menu" hidden>
+                  <button class="dd__opt badge badge--green">매칭 완료</button>
+                  <button class="dd__opt badge badge--red">명단 불일치</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table sc-table">
+              <div class="thead">
+                <div>
+                  <span class="cell w40">좌석</span>
+                  <span class="cell-c w110">수험번호</span>
+                  <span class="cell-c w70">이름</span>
+                  <span class="cell-c w65">수험실</span>
+                  <span class="cell-c w65">성적</span>
+                  <span class="cell-c w65">매칭 상태</span>
+                  <span class="cell-c w65">검토 대상</span>
+                </div>
+              </div>
+              <!-- 행은 admin.js 가 dummy/score/scores.json 으로 채움 -->
+            </div>
+          </div>
+
+          <div class="row-between">
+            <p class="muted-12 nowrap" data-sum="excludeNote">-</p>
+            <button class="btn btn--primary" type="button" style="color: #fefefe" data-sum="confirm">검토 대상 확정</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+  <script>
+    // 검토 대상 기준: 합격선 기준 ↔ 합격자 명단 업로드 (선택된 쪽이 ● + 파란 배경)
+    (function () {
+      const modes = [...document.querySelectorAll("[data-basis]")];
+      const hint = document.querySelector(".pass-hint");
+      function setMode(key) {
+        modes.forEach((m) => {
+          const on = m.dataset.basis === key;
+          m.classList.toggle("mode-on", on);
+          if (m.tagName === "BUTTON") m.setAttribute("aria-pressed", String(on));
+          const t = [...m.childNodes].find((n) => n.nodeType === 3 && n.nodeValue.trim());
+          t.nodeValue = t.nodeValue.replace(/^[●○]/, on ? "●" : "○");
+        });
+        document.dispatchEvent(new Event("basis-change")); // 표 다시 그리기 (admin.js)
+      }
+      document.querySelector('[data-basis="cutline"]').addEventListener("click", () => {
+        setMode("cutline");
+        hint.hidden = true;
+      });
+      // 합격선: 숫자만 입력 (한글 조합 입력 포함), 폭은 자릿수에 맞춤
+      const cut = document.querySelector(".cutline input");
+      const sizer = document.createElement("span"); // 숫자 폭 측정용 (숫자마다 폭이 달라서)
+      sizer.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:inherit";
+      cut.parentNode.appendChild(sizer);
+      function onlyDigits() {
+        const v = cut.value.replace(/\D/g, "").slice(0, 3);
+        if (v !== cut.value) cut.value = v;
+        sizer.textContent = v || "0";
+        cut.style.width = sizer.getBoundingClientRect().width + 2 + "px"; // +2: 캐럿 자리 + 글자 끝이 잘리지 않을 여유
+      }
+      cut.addEventListener("input", (e) => {
+        if (!e.isComposing) onlyDigits();
+      });
+      cut.addEventListener("compositionend", onlyDigits);
+      onlyDigits();
+      document.fonts.ready.then(onlyDigits); // 웹폰트 적용 후 폭 다시 측정
+
+      // 검토 대상 확정 → 같은 시험의 결과 리포트(수험생별 영상 검토)로
+      document.querySelector('[data-sum="confirm"]').addEventListener("click", () => {
+        const id = sessionStorage.getItem("exam");
+        location.href = "report.html?" + new URLSearchParams(id ? { exam: id, tab: "video" } : { tab: "video" });
+      });
+
+      // 합격자 명단 파일이 올바르게 선택되면 명단 기준으로 전환하고 파일 이름 표시
+      document.querySelector('[data-basis="list"] input').addEventListener("table-file", (e) => {
+        setMode("list");
+        hint.textContent = "업로드한 명단: " + e.detail.name;
+        hint.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
